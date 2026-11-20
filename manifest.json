@@ -1,0 +1,14 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 1,
+ "updated": "2026-11-20",
+ "base_url": "https://raw.githubusercontent.com/ITBN-Shows/sds-insurance-rules/main/",
+ "files": [
+  {
+   "treatment": "hgns",
+   "insurer_id": "medicare-lcd",
+   "path": "rules/hgns/medicare-lcd.json",
+   "last_checked": "2026-11-18"
+  }
+ ]
+}
