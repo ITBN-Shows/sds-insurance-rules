@@ -1,0 +1,136 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "file_updated": "2026-12-03",
+ "last_checked": "2026-12-03",
+ "service": "pap",
+ "service_name": "CPAP machine (positive airway pressure)",
+ "insurer_id": "cigna",
+ "insurer": "Cigna (commercial), reviewed by eviCore",
+ "policy": "eviCore Sleep Disordered Breathing Diagnosis and Treatment Guidelines V2.0.2026 (Cigna)",
+ "policy_number": "SL.TX.102.A V2.0.2026",
+ "policy_date": "effective 2026-11-05",
+ "source_url": "https://www.evicore.com/sites/default/files/clinical-guidelines/2026-07/Cigna_Sleep%20Disordered%20Breathing%20Diagnosis%20and%20Treatment%20Guidelines_%20V2.0.2026_eff11.05.2026_Pub07.20.2026.pdf",
+ "prior_auth": "Yes: all Cigna commercial sleep tests and PAP devices need precertification from eviCore (EviCore.com/Provider or 866.668.9250).",
+ "questions": {
+  "ahi": {
+   "q": "AHI from the qualifying sleep test (breathing pauses + shallow breaths per hour; RDI/REI on a home test)",
+   "type": "number"
+  },
+  "cigna_sym_5_14": {
+   "q": "Only matters if AHI is 5 to 14: is there documented sleepiness, fatigue, insomnia or poor sleep quality of life; waking breath-holding, gasping or choking; a bed partner reporting snoring or pauses; OR high blood pressure, mood disorder, thinking problems, coronary disease, heart failure, atrial fibrillation, type 2 diabetes or stroke?",
+   "type": "yesno"
+  },
+  "cigna_pap_eval": {
+   "q": "Was the CPAP ordered by the treating provider after a visit (in person or telehealth) where the breathing problem and CPAP treatment were discussed?",
+   "type": "yesno"
+  },
+  "pap_adherent": {
+   "q": "After starting: does the machine download show 4+ hours a night on at least 70% of nights in 30 days in a row?",
+   "type": "yesno"
+  },
+  "cigna_reeval": {
+   "q": "After starting: was the patient re-evaluated for symptoms within the first 3 months?",
+   "type": "yesno"
+  }
+ },
+ "criteria": [
+  {
+   "id": "dx",
+   "text": "Sleep test (home or lab) shows mainly obstructive AHI/REI 15 or more, or 5 to 14 with a documented symptom or condition from the list",
+   "op": "any_of",
+   "conds": [
+    {
+     "field": "ahi",
+     "op": ">=",
+     "value": 15
+    },
+    {
+     "op": "all_of",
+     "conds": [
+      {
+       "field": "ahi",
+       "op": "between",
+       "min": 5,
+       "max": 14.99
+      },
+      {
+       "field": "cigna_sym_5_14",
+       "op": "is_true"
+      }
+     ]
+    }
+   ],
+   "cite": "is ≥15 events per hour",
+   "doc": "Sleep test report",
+   "fix": "If AHI is 5 to 14, document the qualifying symptom or condition.",
+   "keywords": [
+    "AHI",
+    "REI",
+    "RDI",
+    "events per hour"
+   ],
+   "source_url": "https://www.evicore.com/sites/default/files/clinical-guidelines/2026-07/Cigna_Sleep%20Disordered%20Breathing%20Diagnosis%20and%20Treatment%20Guidelines_%20V2.0.2026_eff11.05.2026_Pub07.20.2026.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "order",
+   "text": "Ordered by the treating provider (MD, DO, NP, CNS or PA) after a visit where the breathing problem and CPAP were discussed",
+   "field": "cigna_pap_eval",
+   "op": "is_true",
+   "cite": "where sleep disordered breathing and PAP treatment have been discussed",
+   "doc": "Visit note and signed order",
+   "keywords": [
+    "order",
+    "evaluation",
+    "treating"
+   ],
+   "source_url": "https://www.evicore.com/sites/default/files/clinical-guidelines/2026-07/Cigna_Sleep%20Disordered%20Breathing%20Diagnosis%20and%20Treatment%20Guidelines_%20V2.0.2026_eff11.05.2026_Pub07.20.2026.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "adherence",
+   "text": "To buy the machine: 4+ hours a night on 70% of nights in 30 days in a row, any time in the first 3 months",
+   "field": "pap_adherent",
+   "op": "is_true",
+   "cite": "≥4 hours per night on 70% of nights during a consecutive thirty (30) day period",
+   "doc": "Machine usage download",
+   "fix": "If use is low, document mask refitting, education and instruction in the last 30 days to get an extension.",
+   "keywords": [
+    "compliance",
+    "adherence",
+    "4 hours",
+    "70%"
+   ],
+   "when": "later",
+   "source_url": "https://www.evicore.com/sites/default/files/clinical-guidelines/2026-07/Cigna_Sleep%20Disordered%20Breathing%20Diagnosis%20and%20Treatment%20Guidelines_%20V2.0.2026_eff11.05.2026_Pub07.20.2026.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "reeval",
+   "text": "Clinical re-evaluation of symptoms within the first 3 months of starting",
+   "field": "cigna_reeval",
+   "op": "is_true",
+   "doc": "Follow-up visit note",
+   "fix": "Book the follow-up within 3 months.",
+   "keywords": [
+    "re-evaluation",
+    "reevaluation"
+   ],
+   "when": "later",
+   "source_url": "https://www.evicore.com/sites/default/files/clinical-guidelines/2026-07/Cigna_Sleep%20Disordered%20Breathing%20Diagnosis%20and%20Treatment%20Guidelines_%20V2.0.2026_eff11.05.2026_Pub07.20.2026.pdf",
+   "last_updated": "2026-12-03"
+  }
+ ],
+ "documents": [
+  "Sleep test report",
+  "Visit note discussing the diagnosis and CPAP, and the signed order",
+  "Usage download and follow-up note (to convert rental to purchase)"
+ ],
+ "notes": [
+  "A failed first trial can be restarted after a visit that finds the cause and sets a support plan.",
+  "Replacement machine: needs continued benefit, use of 4+ h on 70% of nights, a supplier report that it can't be repaired, and no warranty.",
+  "Bilevel (E0470/E0471) has its own criteria; not covered by this check."
+ ],
+ "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
+}

@@ -15,9 +15,9 @@ Each skill fetches the latest file from this repository every time it runs. If i
 |---|---|---|---|---|
 | Medicare (traditional), by state | yes | yes | yes | yes |
 | Medicare Advantage (uses Medicare rules + check plan) | yes | yes | yes | yes |
-| UnitedHealthcare (commercial / Exchange) | yes | yes | - | yes |
+| UnitedHealthcare (commercial / Exchange) | yes | yes | - ([UHC policies](https://www.uhcprovider.com/en/policies-protocols/commercial-policies/commercial-medical-drug-policies.html)) | yes |
 | Anthem / Elevance and IBX (Carelon guideline) | yes | yes | yes | Anthem only |
-| Cigna (commercial, eviCore) | yes | yes | - | yes |
+| Cigna (commercial, eviCore) | yes | yes | yes | yes |
 | Ambetter / Centene | - | yes | - | - |
 
 ## What's here
