@@ -33,8 +33,8 @@
    "q": "Central + mixed apneas as a % of the total AHI",
    "type": "number"
   },
-  "dise_no_ccc": {
-   "q": "Does the sleep endoscopy (DISE: a camera look at the throat while sedated) show NO complete concentric (ring-shaped) collapse at the soft palate?",
+  "dise_clear": {
+   "q": "Does the sleep endoscopy (DISE: a camera look at the throat while sedated) show NO complete blockage and NO complete concentric (ring-shaped) collapse at the soft palate?",
    "type": "yesno"
   },
   "pap_failed": {
@@ -117,7 +117,7 @@
   {
    "id": "dise",
    "text": "No complete blockage or complete concentric collapse of the soft palate on DISE",
-   "field": "dise_no_ccc",
+   "field": "dise_clear",
    "op": "is_true",
    "doc": "DISE report",
    "keywords": [
@@ -152,7 +152,6 @@
  ],
  "notes": [
   "UHC Medicare Advantage uses a different policy.",
-  "All UHC commercial medical policies: https://www.uhcprovider.com/en/policies-protocols/commercial-policies/commercial-medical-drug-policies.html",
   "Repeat the sleep study after big weight change, heart changes or returning symptoms."
  ],
  "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
