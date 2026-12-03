@@ -2,6 +2,18 @@
  "fetch_check": "SDS-RULES-OK-7Q4M",
  "schema_version": 2,
  "updated": "2026-12-03",
+ "skill_versions": {
+  "prior-approvals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  },
+  "denial-appeals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  }
+ },
  "services": {
   "hst": "Home sleep test",
   "in-lab": "In-lab sleep study (including split-night)",

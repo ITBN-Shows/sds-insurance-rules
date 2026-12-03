@@ -159,5 +159,17 @@
   "From 1 Jan 2027 Medicare deleted the old home sleep test codes (95800, 95801, 95806, G0398, G0399, G0400); home tests are billed with the new device and reading codes 95843-95849 (CMS 2027 physician fee schedule file RVU27A). Requests and claims for 2027 dates should use the new codes.",
   "Approval dates can differ by health plan; check the plan's own page. Reasons a home test is unsuitable: age 17 or under; COPD with FEV1/FVC 0.7 or less and FEV1 under 80%; heart failure NYHA III-IV, or past VF/sustained VT without a defibrillator; can't apply the kit without help; suspected central apnea, narcolepsy, idiopathic hypersomnia, parasomnia, night seizures or limb movement disorder; 2 failed/poor home test nights, or a home test that missed apnea despite ongoing suspicion; on oxygen; stroke in the last 30 days; long-term opioids that can't be stopped; BMI over 33 with bicarbonate over 28; obesity hypoventilation."
  ],
+ "skill_versions": {
+  "prior-approvals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  },
+  "denial-appeals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  }
+ },
  "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
 }

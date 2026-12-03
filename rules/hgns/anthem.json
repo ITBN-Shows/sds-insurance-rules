@@ -115,5 +115,17 @@
   "The policy page lists further exclusions; check the policy before sending.",
   "Anthem runs state-specific sites; this is the policy at the link shown."
  ],
+ "skill_versions": {
+  "prior-approvals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  },
+  "denial-appeals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  }
+ },
  "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
 }

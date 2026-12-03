@@ -112,5 +112,17 @@
   "From 1 Jan 2027 Medicare deleted the old home sleep test codes (95800, 95801, 95806, G0398, G0399, G0400); home tests are billed with the new device and reading codes 95843-95849 (CMS 2027 physician fee schedule file RVU27A). Requests and claims for 2027 dates should use the new codes.",
   "CPAP rules: see the Cigna CPAP check."
  ],
+ "skill_versions": {
+  "prior-approvals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  },
+  "denial-appeals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  }
+ },
  "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
 }

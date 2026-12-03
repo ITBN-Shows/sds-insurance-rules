@@ -147,5 +147,17 @@
   "Repeat in-lab studies: symptoms persist despite proper treatment (after fixing mask/leak/pressure problems), or weight change of 10% or more.",
   "Not covered: in-lab studies for insomnia, depression or body-clock disorders; PAP-Nap daytime studies; actigraphy."
  ],
+ "skill_versions": {
+  "prior-approvals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  },
+  "denial-appeals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  }
+ },
  "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
 }

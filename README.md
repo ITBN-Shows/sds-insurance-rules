@@ -42,6 +42,10 @@ Each skill fetches the latest file from this repository every time it runs. If i
 
 Official sources only: CMS (Medicare Coverage Database, LCDs, NCDs and articles), insurers' and their review companies' published medical policies, FDA, and federal regulations. We do not include AASM content, AMA CPT code descriptions, X12 claim adjustment reason text, or proprietary criteria such as InterQual.
 
+## Skill updates
+
+Rules files carry `skill_versions`: the latest download of each skill (both 1.0, December 2026). To release a new skill version, raise `latest` in `authoring/author_rules.py` (and set `what` and the `download` link), regenerate, and merge. Every skill run then tells the doctor, in one line after the answer, that a newer download exists. It never blocks the answer, and if the skill can't reach GitHub it carries on.
+
 ## Important
 
 This is a screening aid, not medical, legal or billing advice. The insurer makes the coverage decision. Always check the linked official policy before you submit. Policies change; check `last_checked`.

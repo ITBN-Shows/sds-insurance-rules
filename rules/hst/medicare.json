@@ -141,5 +141,17 @@
   "PA": "Local rule: LCD L35050 (Novitas, rev. 2021-01-01) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdId=35050. Novitas covers home (Type III/IV) tests 'under special circumstances'; a negative home test in a high-risk patient should be followed by an in-lab study.",
   "*": "No state-specific Medicare sleep-test LCD was found for this state in our check; the national rule (NCD 240.4.1) applies. Confirm on the Medicare Coverage Database."
  },
+ "skill_versions": {
+  "prior-approvals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  },
+  "denial-appeals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  }
+ },
  "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
 }
