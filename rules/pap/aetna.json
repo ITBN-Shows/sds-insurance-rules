@@ -1,0 +1,141 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "file_updated": "2026-12-03",
+ "last_checked": "2026-12-03",
+ "service": "pap",
+ "service_name": "CPAP machine (positive airway pressure)",
+ "insurer_id": "aetna",
+ "insurer": "Aetna (commercial)",
+ "policy": "Clinical Policy Bulletin 0004, Obstructive Sleep Apnea in Adults",
+ "policy_number": "CPB 0004",
+ "policy_date": "last review 2026-10-06 (next review 2027-01-14)",
+ "source_url": "https://www.aetna.com/cpb/medical/data/1_99/0004.html",
+ "prior_auth": "Check Aetna's precertification list for the patient's plan; the policy bulletin itself does not say.",
+ "questions": {
+  "age": {
+   "q": "Patient's age in years (enter 90 if 90 or older)",
+   "type": "number"
+  },
+  "ahi": {
+   "q": "AHI from the qualifying sleep test (breathing pauses + shallow breaths per hour; RDI/REI on a home test)",
+   "type": "number"
+  },
+  "aetna_sym_5_14": {
+   "q": "Only matters if AHI is 5 to 14: past stroke; high blood pressure (over 140/90); ischemic heart disease; thinking problems, mood disorder or insomnia; daytime sleepiness (Epworth over 10); OR over 20 oxygen dips below 85% in a night (or any below 70%)?",
+   "type": "yesno"
+  },
+  "aetna_reeval": {
+   "q": "Continued use: did the treating doctor see the patient face to face and document that symptoms improved?",
+   "type": "yesno"
+  },
+  "pap_adherent": {
+   "q": "After starting: does the machine download show 4+ hours a night on at least 70% of nights in 30 days in a row?",
+   "type": "yesno"
+  }
+ },
+ "criteria": [
+  {
+   "id": "adult",
+   "text": "Adult (18 or older); this bulletin covers adults",
+   "field": "age",
+   "op": ">=",
+   "value": 18,
+   "keywords": [
+    "age"
+   ],
+   "source_url": "https://www.aetna.com/cpb/medical/data/1_99/0004.html",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "ahi",
+   "text": "Positive in-lab or home test (Type II, III, IV(A) or WatchPAT): AHI/RDI 15 or more (at least 30 events), OR 5 to 14 (at least 10 events) with stroke, high blood pressure over 140/90, ischemic heart disease, thinking/mood problems or insomnia, sleepiness (Epworth over 10), or marked oxygen dips",
+   "op": "any_of",
+   "conds": [
+    {
+     "field": "ahi",
+     "op": ">=",
+     "value": 15
+    },
+    {
+     "op": "all_of",
+     "conds": [
+      {
+       "field": "ahi",
+       "op": "between",
+       "min": 5,
+       "max": 14.99
+      },
+      {
+       "field": "aetna_sym_5_14",
+       "op": "is_true"
+      }
+     ]
+    }
+   ],
+   "doc": "Sleep test report (AHI, event count, recording at least 2 hours)",
+   "fix": "If AHI is 5 to 14, document the qualifying condition.",
+   "keywords": [
+    "AHI",
+    "RDI",
+    "events per hour"
+   ],
+   "source_url": "https://www.aetna.com/cpb/medical/data/1_99/0004.html",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "reeval",
+   "text": "Continued use: face-to-face re-evaluation by the treating doctor showing symptoms improved",
+   "field": "aetna_reeval",
+   "op": "is_true",
+   "doc": "Follow-up visit note",
+   "fix": "Book the follow-up visit and document improvement.",
+   "keywords": [
+    "re-evaluation",
+    "face-to-face"
+   ],
+   "when": "later",
+   "source_url": "https://www.aetna.com/cpb/medical/data/1_99/0004.html",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "adherence",
+   "text": "Continued use: 4+ hours a night on at least 70% of nights in 30 days in a row during the first use period",
+   "field": "pap_adherent",
+   "op": "is_true",
+   "doc": "Machine usage download",
+   "fix": "Fix mask/pressure problems early and get the download.",
+   "keywords": [
+    "compliance",
+    "adherence",
+    "4 hours",
+    "70%"
+   ],
+   "when": "later",
+   "source_url": "https://www.aetna.com/cpb/medical/data/1_99/0004.html",
+   "last_updated": "2026-12-03"
+  }
+ ],
+ "documents": [
+  "Sleep test report",
+  "Follow-up note",
+  "Usage download"
+ ],
+ "notes": [
+  "Bilevel (BiPAP) is covered if CPAP or auto-CPAP failed or wasn't tolerated with a well-fitted mask and documented failure of lower pressures; not covered by this check.",
+  "The AHI must come from at least 2 hours of recording."
+ ],
+ "skill_versions": {
+  "prior-approvals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  },
+  "denial-appeals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  }
+ },
+ "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
+}

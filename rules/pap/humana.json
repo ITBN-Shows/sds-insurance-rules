@@ -1,0 +1,122 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "file_updated": "2026-12-03",
+ "last_checked": "2026-12-03",
+ "service": "pap",
+ "service_name": "CPAP machine (positive airway pressure)",
+ "insurer_id": "humana",
+ "insurer": "Humana (commercial)",
+ "policy": "Medical Coverage Policy HUM-0434-029, OSA Nonsurgical Treatments",
+ "policy_number": "HUM-0434-029",
+ "policy_date": "effective 2024-04-25 (as posted)",
+ "source_url": "https://assets.humana.com/is/content/humana/Obstructive_Sleep_Apnea_and_Other_Sleep_Related_Breathing_Disorders_Nonsurgical_Treatmentspdf",
+ "prior_auth": "Check Humana's prior authorization list for the patient's plan.",
+ "questions": {
+  "age": {
+   "q": "Patient's age in years (enter 90 if 90 or older)",
+   "type": "number"
+  },
+  "ahi": {
+   "q": "AHI from the qualifying sleep test (breathing pauses + shallow breaths per hour; RDI/REI on a home test)",
+   "type": "number"
+  },
+  "humana_sym_5_14": {
+   "q": "Only matters if AHI is 5 to 14: witnessed pauses; heart or blood-vessel disease (e.g. heart failure, high blood pressure, ischemic heart disease, stroke); daytime sleepiness; thinking problems; insomnia; OR mood disorder?",
+   "type": "yesno"
+  },
+  "humana_adherent": {
+   "q": "After starting: does the download show 4+ hours a night on 5 days a week over 30 days, within the first 90 days?",
+   "type": "yesno"
+  }
+ },
+ "criteria": [
+  {
+   "id": "adult",
+   "text": "Adult (18 or older); children have separate criteria",
+   "field": "age",
+   "op": ">=",
+   "value": 18,
+   "keywords": [
+    "age"
+   ],
+   "source_url": "https://assets.humana.com/is/content/humana/Obstructive_Sleep_Apnea_and_Other_Sleep_Related_Breathing_Disorders_Nonsurgical_Treatmentspdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "ahi",
+   "text": "In-lab or home test AHI/RDI/REI 15 or more, OR 5 to 14 with witnessed pauses, heart/blood-vessel disease (heart failure, high blood pressure, ischemic heart disease, stroke), sleepiness, thinking problems, insomnia or mood disorder",
+   "op": "any_of",
+   "conds": [
+    {
+     "field": "ahi",
+     "op": ">=",
+     "value": 15
+    },
+    {
+     "op": "all_of",
+     "conds": [
+      {
+       "field": "ahi",
+       "op": "between",
+       "min": 5,
+       "max": 14.99
+      },
+      {
+       "field": "humana_sym_5_14",
+       "op": "is_true"
+      }
+     ]
+    }
+   ],
+   "doc": "Sleep test report",
+   "fix": "If AHI is 5 to 14, document the qualifying condition.",
+   "keywords": [
+    "AHI",
+    "RDI",
+    "REI",
+    "events per hour"
+   ],
+   "source_url": "https://assets.humana.com/is/content/humana/Obstructive_Sleep_Apnea_and_Other_Sleep_Related_Breathing_Disorders_Nonsurgical_Treatmentspdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "adherence",
+   "text": "Use of at least 4 hours a night, 5 days a week over 30 days (checked within the first 90 days; first approval is 90 days' rental)",
+   "field": "humana_adherent",
+   "op": "is_true",
+   "doc": "Machine usage download",
+   "fix": "Fix mask/pressure problems early and get the download.",
+   "keywords": [
+    "compliance",
+    "adherence",
+    "4 hours",
+    "90 days"
+   ],
+   "when": "later",
+   "source_url": "https://assets.humana.com/is/content/humana/Obstructive_Sleep_Apnea_and_Other_Sleep_Related_Breathing_Disorders_Nonsurgical_Treatmentspdf",
+   "last_updated": "2026-12-03"
+  }
+ ],
+ "documents": [
+  "Sleep test report",
+  "Usage download"
+ ],
+ "notes": [
+  "Bilevel (BiPAP/VPAP) needs failed CPAP/APAP (e.g. claustrophobia, can't breathe through the nose, pressure discomfort over 10 cm H2O); not covered by this check.",
+  "Humana Medicare Advantage: Humana's own policy says these criteria may not apply to Medicare members; use the Humana Medicare Advantage option (Medicare rules)."
+ ],
+ "skill_versions": {
+  "prior-approvals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  },
+  "denial-appeals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  }
+ },
+ "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
+}

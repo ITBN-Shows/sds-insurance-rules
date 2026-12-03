@@ -1,0 +1,180 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "file_updated": "2026-12-03",
+ "last_checked": "2026-12-03",
+ "service": "hgns",
+ "service_name": "Inspire implant (hypoglossal nerve stimulation)",
+ "insurer_id": "humana",
+ "insurer": "Humana (commercial)",
+ "policy": "Medical Coverage Policy HUM-0419-031, OSA Surgical Treatments",
+ "policy_number": "HUM-0419-031",
+ "policy_date": "effective 2023-06-22 (as posted)",
+ "source_url": "https://assets.humana.com/is/content/humana/Obstructive_Sleep_Apnea_and_Other_Sleep_Related_Breathing_Disorders_Surgical_Treatmentspdf",
+ "prior_auth": "Check Humana's prior authorization list for the patient's plan.",
+ "questions": {
+  "age": {
+   "q": "Patient's age in years (enter 90 if 90 or older)",
+   "type": "number"
+  },
+  "no_contraindication": {
+   "q": "Do none of the policy's listed exclusions apply (see the rule text)?",
+   "type": "yesno"
+  },
+  "dise_no_ccc": {
+   "q": "Does the sleep endoscopy (DISE: a camera look at the throat while sedated) show NO complete concentric (ring-shaped) collapse at the soft palate?",
+   "type": "yesno"
+  },
+  "test_months": {
+   "q": "Months between the qualifying sleep test and the first implant consult",
+   "type": "number"
+  },
+  "ahi": {
+   "q": "AHI from the qualifying sleep test (breathing pauses + shallow breaths per hour; RDI/REI on a home test)",
+   "type": "number"
+  },
+  "central_mixed_pct": {
+   "q": "Central + mixed apneas as a % of the total AHI",
+   "type": "number"
+  },
+  "bmi": {
+   "q": "BMI (body mass index)",
+   "type": "number"
+  },
+  "humana_pap_failed": {
+   "q": "Did the patient use PAP for at least 1 month (over 4 h a night, 5 nights a week) and it still failed (AHI over 15), OR does PAP fail or is not tolerated despite efforts to improve use?",
+   "type": "yesno"
+  }
+ },
+ "criteria": [
+  {
+   "id": "age",
+   "text": "Age 18 or older",
+   "field": "age",
+   "op": ">=",
+   "value": 18,
+   "keywords": [
+    "age"
+   ],
+   "source_url": "https://assets.humana.com/is/content/humana/Obstructive_Sleep_Apnea_and_Other_Sleep_Related_Breathing_Disorders_Surgical_Treatmentspdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "contra",
+   "text": "No contraindications (e.g. tonsils size 3-4, compromised nerve control of the airway, pregnancy, can't use the remote, MRI needs the device doesn't allow, interacting implanted device)",
+   "field": "no_contraindication",
+   "op": "is_true",
+   "keywords": [
+    "contraindication"
+   ],
+   "source_url": "https://assets.humana.com/is/content/humana/Obstructive_Sleep_Apnea_and_Other_Sleep_Related_Breathing_Disorders_Surgical_Treatmentspdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "dise",
+   "text": "No complete concentric collapse at the soft palate on DISE",
+   "field": "dise_no_ccc",
+   "op": "is_true",
+   "doc": "DISE report",
+   "keywords": [
+    "DISE",
+    "concentric"
+   ],
+   "source_url": "https://assets.humana.com/is/content/humana/Obstructive_Sleep_Apnea_and_Other_Sleep_Related_Breathing_Disorders_Surgical_Treatmentspdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "recent",
+   "text": "Sleep study within 24 months of the first implant consultation",
+   "field": "test_months",
+   "op": "<=",
+   "value": 24,
+   "doc": "Sleep study report with date",
+   "keywords": [
+    "24 months"
+   ],
+   "source_url": "https://assets.humana.com/is/content/humana/Obstructive_Sleep_Apnea_and_Other_Sleep_Related_Breathing_Disorders_Surgical_Treatmentspdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "ahi",
+   "text": "AHI 15 to 100",
+   "field": "ahi",
+   "op": "between",
+   "min": 15,
+   "max": 100,
+   "doc": "Sleep study report",
+   "keywords": [
+    "AHI"
+   ],
+   "source_url": "https://assets.humana.com/is/content/humana/Obstructive_Sleep_Apnea_and_Other_Sleep_Related_Breathing_Disorders_Surgical_Treatmentspdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "central",
+   "text": "Central + mixed apneas under 25%",
+   "field": "central_mixed_pct",
+   "op": "<",
+   "value": 25,
+   "doc": "Sleep study report",
+   "keywords": [
+    "central",
+    "mixed"
+   ],
+   "source_url": "https://assets.humana.com/is/content/humana/Obstructive_Sleep_Apnea_and_Other_Sleep_Related_Breathing_Disorders_Surgical_Treatmentspdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "bmi",
+   "text": "BMI 40 or under",
+   "field": "bmi",
+   "op": "<=",
+   "value": 40,
+   "doc": "Current height, weight and BMI",
+   "keywords": [
+    "BMI"
+   ],
+   "source_url": "https://assets.humana.com/is/content/humana/Obstructive_Sleep_Apnea_and_Other_Sleep_Related_Breathing_Disorders_Surgical_Treatmentspdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "pap",
+   "text": "At least 1 month of PAP use (over 4 h a night, 5 nights a week) and then failure (AHI over 15), or failure/intolerance despite efforts to improve use",
+   "field": "humana_pap_failed",
+   "op": "is_true",
+   "doc": "PAP download and notes",
+   "keywords": [
+    "PAP",
+    "CPAP",
+    "compliance",
+    "intoleran"
+   ],
+   "source_url": "https://assets.humana.com/is/content/humana/Obstructive_Sleep_Apnea_and_Other_Sleep_Related_Breathing_Disorders_Surgical_Treatmentspdf",
+   "last_updated": "2026-12-03"
+  }
+ ],
+ "documents": [
+  "Sleep study report (AHI, central + mixed %, date)",
+  "PAP download and notes",
+  "DISE report",
+  "Current height, weight and BMI"
+ ],
+ "notes": [
+  "Commercial plans: every apnea surgery request is reviewed by a Humana medical director.",
+  "Down syndrome, age 13-18: separate criteria (AHI 10-50); not covered by this check.",
+  "Humana Medicare Advantage: Humana's own policy says these criteria may not apply to Medicare members; use the Humana Medicare Advantage option (Medicare rules)."
+ ],
+ "skill_versions": {
+  "prior-approvals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  },
+  "denial-appeals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  }
+ },
+ "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
+}

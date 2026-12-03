@@ -1,0 +1,243 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "file_updated": "2026-12-03",
+ "last_checked": "2026-12-03",
+ "service": "hgns",
+ "service_name": "Inspire implant (hypoglossal nerve stimulation)",
+ "insurer_id": "priority-health",
+ "insurer": "Priority Health (Michigan)",
+ "policy": "Medical Policy 91333-R31, Sleep Apnea: Obstructive & Central (Inspire section)",
+ "policy_number": "91333-R31",
+ "policy_date": "effective 2024-02-21 (reviewed 2025-02)",
+ "source_url": "https://www.priorityhealth.com/-/media/priorityhealth/documents/medical-policies/91333.pdf?la=en",
+ "prior_auth": "Yes: Priority Health requires prior authorization for the implant.",
+ "questions": {
+  "age": {
+   "q": "Patient's age in years (enter 90 if 90 or older)",
+   "type": "number"
+  },
+  "bmi": {
+   "q": "BMI (body mass index)",
+   "type": "number"
+  },
+  "test_months": {
+   "q": "Months between the qualifying sleep test and the first implant consult",
+   "type": "number"
+  },
+  "ahi": {
+   "q": "AHI from the qualifying sleep test (breathing pauses + shallow breaths per hour; RDI/REI on a home test)",
+   "type": "number"
+  },
+  "central_mixed_pct": {
+   "q": "Central + mixed apneas as a % of the total AHI",
+   "type": "number"
+  },
+  "pap_failed": {
+   "q": "CPAP failed or was not tolerated, as the rule text defines it?",
+   "type": "yesno"
+  },
+  "shared_decision": {
+   "q": "Is a shared decision-making conversation documented (patient and doctors agreed CPAP isn't working and discussed options)?",
+   "type": "yesno"
+  },
+  "mad_failed_or_ci": {
+   "q": "Was a mouth guard (mandibular advancement device) tried and failed, OR is it unsuitable (jaw joint or gum disease, too few teeth, limited jaw movement, or AHI over 30)?",
+   "type": "yesno"
+  },
+  "dise_no_ccc": {
+   "q": "Does the sleep endoscopy (DISE: a camera look at the throat while sedated) show NO complete concentric (ring-shaped) collapse at the soft palate?",
+   "type": "yesno"
+  },
+  "anatomy_ok": {
+   "q": "Is there no anatomy that would stop the implant working (e.g. tonsils size 3 or 4)?",
+   "type": "yesno"
+  },
+  "no_contraindication": {
+   "q": "Do none of the policy's listed exclusions apply (see the rule text)?",
+   "type": "yesno"
+  }
+ },
+ "criteria": [
+  {
+   "id": "age",
+   "text": "Age 18 or older",
+   "field": "age",
+   "op": ">=",
+   "value": 18,
+   "keywords": [
+    "age"
+   ],
+   "source_url": "https://www.priorityhealth.com/-/media/priorityhealth/documents/medical-policies/91333.pdf?la=en",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "bmi",
+   "text": "BMI under 35",
+   "field": "bmi",
+   "op": "<",
+   "value": 35,
+   "cite": "Body Mass Index (BMI) < 35 kg/m2",
+   "doc": "Current height, weight and BMI",
+   "keywords": [
+    "BMI"
+   ],
+   "source_url": "https://www.priorityhealth.com/-/media/priorityhealth/documents/medical-policies/91333.pdf?la=en",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "recent",
+   "text": "Diagnosed on an in-lab or validated home sleep test within 24 months of the first implant consultation",
+   "field": "test_months",
+   "op": "<=",
+   "value": 24,
+   "doc": "Sleep study report with date",
+   "keywords": [
+    "24 months"
+   ],
+   "source_url": "https://www.priorityhealth.com/-/media/priorityhealth/documents/medical-policies/91333.pdf?la=en",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "ahi",
+   "text": "AHI 15 to 65",
+   "field": "ahi",
+   "op": "between",
+   "min": 15,
+   "max": 65,
+   "cite": "Apnea Hypopnea Index (AHI) between 15 and 65 events/h",
+   "doc": "Sleep study report",
+   "keywords": [
+    "AHI"
+   ],
+   "source_url": "https://www.priorityhealth.com/-/media/priorityhealth/documents/medical-policies/91333.pdf?la=en",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "central",
+   "text": "Central + mixed apneas under 25%",
+   "field": "central_mixed_pct",
+   "op": "<",
+   "value": 25,
+   "cite": "< 25% central and mixed apneas",
+   "doc": "Sleep study report",
+   "keywords": [
+    "central",
+    "mixed"
+   ],
+   "source_url": "https://www.priorityhealth.com/-/media/priorityhealth/documents/medical-policies/91333.pdf?la=en",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "pap",
+   "text": "CPAP failure (AHI over 15 despite use) or intolerance (under 4 hours a night, 5 nights a week, or machine returned)",
+   "field": "pap_failed",
+   "op": "is_true",
+   "doc": "CPAP download or notes",
+   "keywords": [
+    "CPAP",
+    "PAP",
+    "intoleran"
+   ],
+   "source_url": "https://www.priorityhealth.com/-/media/priorityhealth/documents/medical-policies/91333.pdf?la=en",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "shared",
+   "text": "Shared decision with a sleep expert that CPAP isn't tolerated, documented by the referring and implanting doctors",
+   "field": "shared_decision",
+   "op": "is_true",
+   "doc": "Shared decision-making notes",
+   "keywords": [
+    "shared decision"
+   ],
+   "source_url": "https://www.priorityhealth.com/-/media/priorityhealth/documents/medical-policies/91333.pdf?la=en",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "mad",
+   "text": "Mouth guard (mandibular advancement device) tried and failed, or unsuitable (e.g. jaw joint or gum disease, too few teeth, limited jaw movement, AHI over 30)",
+   "field": "mad_failed_or_ci",
+   "op": "is_true",
+   "doc": "Dental or sleep notes",
+   "keywords": [
+    "oral appliance",
+    "mandibular"
+   ],
+   "source_url": "https://www.priorityhealth.com/-/media/priorityhealth/documents/medical-policies/91333.pdf?la=en",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "dise",
+   "text": "No complete concentric collapse at the soft palate on DISE",
+   "field": "dise_no_ccc",
+   "op": "is_true",
+   "doc": "DISE report",
+   "keywords": [
+    "DISE",
+    "concentric"
+   ],
+   "source_url": "https://www.priorityhealth.com/-/media/priorityhealth/documents/medical-policies/91333.pdf?la=en",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "anatomy",
+   "text": "No other anatomy that would stop the device working (e.g. tonsils size 3 or 4)",
+   "field": "anatomy_ok",
+   "op": "is_true",
+   "doc": "Exam note",
+   "keywords": [
+    "tonsil",
+    "anatomy"
+   ],
+   "source_url": "https://www.priorityhealth.com/-/media/priorityhealth/documents/medical-policies/91333.pdf?la=en",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "contra",
+   "text": "None of the listed contraindications (e.g. nerve-muscle disease, hypoglossal nerve palsy, severe lung disease, pulmonary hypertension, severe valve disease, heart failure NYHA III-IV, heart attack or severe rhythm problem in 6 months, uncontrolled blood pressure, pregnancy, can't use the remote, serious mental illness)",
+   "field": "no_contraindication",
+   "op": "is_true",
+   "keywords": [
+    "contraindication"
+   ],
+   "source_url": "https://www.priorityhealth.com/-/media/priorityhealth/documents/medical-policies/91333.pdf?la=en",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "surgeon",
+   "text": "Implanted by an ENT surgeon trained by the device maker",
+   "op": "manual",
+   "keywords": [
+    "surgeon",
+    "qualified"
+   ],
+   "source_url": "https://www.priorityhealth.com/-/media/priorityhealth/documents/medical-policies/91333.pdf?la=en",
+   "last_updated": "2026-12-03"
+  }
+ ],
+ "documents": [
+  "Sleep study report (AHI, central + mixed %, date)",
+  "CPAP download or notes",
+  "Shared decision-making notes",
+  "Oral appliance trial or contraindication notes",
+  "DISE report",
+  "Current height, weight and BMI"
+ ],
+ "notes": [
+  "Prior authorization is required for the implant (64582, 64583)."
+ ],
+ "skill_versions": {
+  "prior-approvals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  },
+  "denial-appeals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  }
+ },
+ "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
+}

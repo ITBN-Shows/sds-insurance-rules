@@ -1,0 +1,119 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "file_updated": "2026-12-03",
+ "last_checked": "2026-12-03",
+ "service": "hst",
+ "service_name": "Home sleep test",
+ "insurer_id": "bcbstx",
+ "insurer": "Blue Cross Blue Shield of Texas (commercial)",
+ "policy": "Medical Policy MED204.005, Diagnosis of Obstructive Sleep Apnea Syndrome",
+ "policy_number": "MED204.005",
+ "policy_date": "effective 2026-10-01",
+ "source_url": "https://medicalpolicy.bcbstx.com/content/dam/bcbs/medicalpolicy/pdf/medicine/MED204.005_2026-10-01.pdf",
+ "prior_auth": "Check BCBSTX's prior authorization list for the patient's plan; the policy itself does not say.",
+ "questions": {
+  "age": {
+   "q": "Patient's age in years (enter 90 if 90 or older)",
+   "type": "number"
+  },
+  "hcsc_high_risk": {
+   "q": "Does the patient have ALL four: habitual snoring, witnessed breathing pauses, excessive daytime sleepiness, AND BMI over 35?",
+   "type": "yesno"
+  },
+  "bariatric_planned": {
+   "q": "Is the patient scheduled for weight-loss (bariatric) surgery?",
+   "type": "yesno"
+  },
+  "hcsc_comorbid": {
+   "q": "Does ANY of these apply: central sleep apnea, heart failure, chronic lung disease, obesity hypoventilation, nerve-muscle disorder with sleep symptoms, harmful parasomnia, or narcolepsy?",
+   "type": "yesno"
+  }
+ },
+ "criteria": [
+  {
+   "id": "adult",
+   "text": "Adult (18 or older)",
+   "field": "age",
+   "op": ">=",
+   "value": 18,
+   "keywords": [
+    "age"
+   ],
+   "source_url": "https://medicalpolicy.bcbstx.com/content/dam/bcbs/medicalpolicy/pdf/medicine/MED204.005_2026-10-01.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "risk",
+   "text": "High risk of sleep apnea (ALL four: habitual snoring, witnessed pauses, daytime sleepiness, BMI over 35), OR screening before planned weight-loss surgery",
+   "op": "any_of",
+   "conds": [
+    {
+     "field": "hcsc_high_risk",
+     "op": "is_true"
+    },
+    {
+     "field": "bariatric_planned",
+     "op": "is_true"
+    }
+   ],
+   "cite": "may be considered medically necessary in adults who are at high-risk for obstructive sleep apnea (OSA)",
+   "doc": "Visit note documenting all four findings",
+   "fix": "If the patient doesn't meet all four, BCBSTX allows an in-lab study instead.",
+   "keywords": [
+    "high-risk",
+    "snoring",
+    "BMI",
+    "bariatric"
+   ],
+   "source_url": "https://medicalpolicy.bcbstx.com/content/dam/bcbs/medicalpolicy/pdf/medicine/MED204.005_2026-10-01.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "no_comorbid",
+   "text": "No condition that changes breathing or needs other treatment (central apnea, heart failure, chronic lung disease, obesity hypoventilation, nerve-muscle disorder with sleep symptoms, harmful parasomnia, narcolepsy)",
+   "field": "hcsc_comorbid",
+   "op": "is_false",
+   "fix": "If one applies, request an in-lab study.",
+   "keywords": [
+    "comorbid"
+   ],
+   "source_url": "https://medicalpolicy.bcbstx.com/content/dam/bcbs/medicalpolicy/pdf/medicine/MED204.005_2026-10-01.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "device",
+   "text": "At least 3 channels: nasal pressure, chest and belly effort bands and oximetry; or peripheral arterial tone, oximetry and actigraphy",
+   "op": "manual",
+   "doc": "Test report naming the channels",
+   "keywords": [
+    "channel",
+    "device"
+   ],
+   "source_url": "https://medicalpolicy.bcbstx.com/content/dam/bcbs/medicalpolicy/pdf/medicine/MED204.005_2026-10-01.pdf",
+   "last_updated": "2026-12-03"
+  }
+ ],
+ "documents": [
+  "Visit note with snoring, witnessed pauses, sleepiness and BMI",
+  "Home test report"
+ ],
+ "notes": [
+  "Repeat home test: to check surgery or an oral appliance, or to re-check the diagnosis and the need for CPAP.",
+  "From 1 Jan 2027 Medicare deleted the old home sleep test codes (95800, 95801, 95806, G0398, G0399, G0400); home tests are billed with the new device and reading codes 95843-95849 (CMS 2027 physician fee schedule file RVU27A). Requests and claims for 2027 dates should use the new codes.",
+  "BCBSTX posts the same policy number on its sister Blue plans' sites; this is the Texas copy."
+ ],
+ "skill_versions": {
+  "prior-approvals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  },
+  "denial-appeals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  }
+ },
+ "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
+}

@@ -1,0 +1,113 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "file_updated": "2026-12-03",
+ "last_checked": "2026-12-03",
+ "service": "pap",
+ "service_name": "CPAP machine (positive airway pressure)",
+ "insurer_id": "bcbstx",
+ "insurer": "Blue Cross Blue Shield of Texas (commercial)",
+ "policy": "Medical Policy MED204.006, Medical Management of Sleep Related Breathing Disorders",
+ "policy_number": "MED204.006",
+ "policy_date": "effective 2026-05-15",
+ "source_url": "https://medicalpolicy.bcbstx.com/content/dam/bcbs/medicalpolicy/pdf/medicine/MED204.006_2026-05-15.pdf",
+ "prior_auth": "Check BCBSTX's prior authorization list for the patient's plan; the policy itself does not say.",
+ "questions": {
+  "age": {
+   "q": "Patient's age in years (enter 90 if 90 or older)",
+   "type": "number"
+  },
+  "ahi": {
+   "q": "AHI from the qualifying sleep test (breathing pauses + shallow breaths per hour; RDI/REI on a home test)",
+   "type": "number"
+  },
+  "hcsc_sym_5_14": {
+   "q": "Only matters if AHI is 5 to 14: are qualifying symptoms documented as the policy lists them (e.g. excessive daytime sleepiness)?",
+   "type": "yesno"
+  }
+ },
+ "criteria": [
+  {
+   "id": "adult",
+   "text": "Adult (18 or older); this check covers adults",
+   "field": "age",
+   "op": ">=",
+   "value": 18,
+   "keywords": [
+    "age"
+   ],
+   "source_url": "https://medicalpolicy.bcbstx.com/content/dam/bcbs/medicalpolicy/pdf/medicine/MED204.006_2026-05-15.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "ahi",
+   "text": "Clinically significant sleep apnea: AHI/RDI/REI 15 or more, or 5 or more with symptoms (home or lab test)",
+   "op": "any_of",
+   "conds": [
+    {
+     "field": "ahi",
+     "op": ">=",
+     "value": 15
+    },
+    {
+     "op": "all_of",
+     "conds": [
+      {
+       "field": "ahi",
+       "op": "between",
+       "min": 5,
+       "max": 14.99
+      },
+      {
+       "field": "hcsc_sym_5_14",
+       "op": "is_true"
+      }
+     ]
+    }
+   ],
+   "cite": "CPAP may be considered medically necessary in adult or pediatric individuals with clinically significant OSA.",
+   "doc": "Sleep test report",
+   "fix": "If AHI is 5 to 14, document the symptoms.",
+   "keywords": [
+    "AHI",
+    "RDI",
+    "REI",
+    "events per hour"
+   ],
+   "source_url": "https://medicalpolicy.bcbstx.com/content/dam/bcbs/medicalpolicy/pdf/medicine/MED204.006_2026-05-15.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "apap",
+   "text": "Auto-CPAP (APAP): no contraindication to APAP",
+   "op": "manual",
+   "keywords": [
+    "APAP",
+    "auto"
+   ],
+   "source_url": "https://medicalpolicy.bcbstx.com/content/dam/bcbs/medicalpolicy/pdf/medicine/MED204.006_2026-05-15.pdf",
+   "last_updated": "2026-12-03"
+  }
+ ],
+ "documents": [
+  "Sleep test report",
+  "Visit note with symptoms"
+ ],
+ "notes": [
+  "Use check (policy guidance): symptoms and machine use reviewed at 90 days, with at least 4 hours a night on 5+ nights a week.",
+  "The policy also covers APAP titration after significant weight change or symptoms suggesting re-titration."
+ ],
+ "skill_versions": {
+  "prior-approvals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  },
+  "denial-appeals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  }
+ },
+ "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
+}

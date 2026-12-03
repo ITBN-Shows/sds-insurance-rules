@@ -1,0 +1,105 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "file_updated": "2026-12-03",
+ "last_checked": "2026-12-03",
+ "service": "hst",
+ "service_name": "Home sleep test",
+ "insurer_id": "aetna",
+ "insurer": "Aetna (commercial)",
+ "policy": "Clinical Policy Bulletin 0004, Obstructive Sleep Apnea in Adults",
+ "policy_number": "CPB 0004",
+ "policy_date": "last review 2026-10-06 (next review 2027-01-14)",
+ "source_url": "https://www.aetna.com/cpb/medical/data/1_99/0004.html",
+ "prior_auth": "Check Aetna's precertification list for the patient's plan; the policy bulletin itself does not say.",
+ "questions": {
+  "age": {
+   "q": "Patient's age in years (enter 90 if 90 or older)",
+   "type": "number"
+  },
+  "suspected_osa": {
+   "q": "Do the notes document symptoms or findings that suggest obstructive sleep apnea (e.g. snoring, witnessed pauses, daytime sleepiness)?",
+   "type": "yesno"
+  },
+  "aetna_inlab_reason": {
+   "q": "Does ANY of these apply: moderate-severe lung disease; nerve-muscle disease; stroke with lasting breathing effects; epilepsy; heart failure (NYHA III-IV or LVEF under 45%); pulmonary hypertension; long-term opioids; BMI over 45 or obesity hypoventilation; another sleep disorder (limb movements, unusual parasomnia, severe insomnia, narcolepsy, central or complex apnea); a home test that was negative or technically inadequate; low chance of apnea (BMI under 30, Mallampati 1-2, no snoring, small neck); can't safely use home equipment; or the patient is being assessed for an Inspire implant?",
+   "type": "yesno"
+  }
+ },
+ "criteria": [
+  {
+   "id": "adult",
+   "text": "Adult (18 or older); this bulletin covers adults",
+   "field": "age",
+   "op": ">=",
+   "value": 18,
+   "keywords": [
+    "age"
+   ],
+   "source_url": "https://www.aetna.com/cpb/medical/data/1_99/0004.html",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "signs",
+   "text": "Symptoms suggestive of sleep apnea, as part of a full sleep evaluation",
+   "field": "suspected_osa",
+   "op": "is_true",
+   "doc": "Sleep evaluation note with symptoms",
+   "fix": "Document the symptoms and the sleep evaluation.",
+   "keywords": [
+    "symptom",
+    "suspected",
+    "evaluation"
+   ],
+   "source_url": "https://www.aetna.com/cpb/medical/data/1_99/0004.html",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "no_inlab_reason",
+   "text": "None of the reasons an in-lab study is needed instead (attended in-lab study needed: moderate-severe lung disease, nerve-muscle disease, stroke with breathing effects, epilepsy, heart failure (NYHA III-IV or LVEF under 45%), pulmonary hypertension, long-term opioids, BMI over 45 or obesity hypoventilation; another sleep disorder (limb movements, unusual parasomnia, severe insomnia, narcolepsy, central/complex apnea); negative or technically inadequate home test; low chance of apnea; can't use home equipment safely; or meets Inspire criteria)",
+   "field": "aetna_inlab_reason",
+   "op": "is_false",
+   "fix": "If one applies, request an in-lab study instead.",
+   "keywords": [
+    "attended",
+    "comorbid"
+   ],
+   "source_url": "https://www.aetna.com/cpb/medical/data/1_99/0004.html",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "device",
+   "text": "Type II, Type III, Type IV(A) with airflow plus 2 more channels giving an AHI, or a 3+ channel device with oximetry, actigraphy and peripheral arterial tone (e.g. WatchPAT); devices that don't give AHI and oxygen levels are not covered",
+   "op": "manual",
+   "doc": "Test report naming the device",
+   "keywords": [
+    "device",
+    "Type IV",
+    "channel"
+   ],
+   "source_url": "https://www.aetna.com/cpb/medical/data/1_99/0004.html",
+   "last_updated": "2026-12-03"
+  }
+ ],
+ "documents": [
+  "Sleep evaluation note with symptoms",
+  "Home test report (device type, AHI, oxygen)"
+ ],
+ "notes": [
+  "Repeat home testing over several nights in a row: \"Repeat home sleep testing on multiple consecutive nights has no proven value.\"",
+  "From 1 Jan 2027 Medicare deleted the old home sleep test codes (95800, 95801, 95806, G0398, G0399, G0400); home tests are billed with the new device and reading codes 95843-95849 (CMS 2027 physician fee schedule file RVU27A). Requests and claims for 2027 dates should use the new codes."
+ ],
+ "skill_versions": {
+  "prior-approvals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  },
+  "denial-appeals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  }
+ },
+ "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
+}

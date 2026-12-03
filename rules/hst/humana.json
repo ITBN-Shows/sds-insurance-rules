@@ -1,0 +1,123 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "file_updated": "2026-12-03",
+ "last_checked": "2026-12-03",
+ "service": "hst",
+ "service_name": "Home sleep test",
+ "insurer_id": "humana",
+ "insurer": "Humana (commercial)",
+ "policy": "Medical Coverage Policy HUM-0381-027, Sleep Studies, Adult",
+ "policy_number": "HUM-0381-027",
+ "policy_date": "effective 2024-02-29 (as posted)",
+ "source_url": "https://assets.humana.com/is/content/humana/Sleep_Studies,_Adultspdf",
+ "prior_auth": "Check Humana's prior authorization list for the patient's plan.",
+ "questions": {
+  "age": {
+   "q": "Patient's age in years (enter 90 if 90 or older)",
+   "type": "number"
+  },
+  "humana_sx": {
+   "q": "Excessive daytime sleepiness PLUS one of: Epworth 10 or more; sleepiness while driving; loud snoring; witnessed pauses, choking or gasping?",
+   "type": "yesno"
+  },
+  "humana_comorbid": {
+   "q": "Does ANY of these apply: moderate-severe lung disease (COPD with FEV1 under 60%, home oxygen or CO2 45+; asthma at night or uncontrolled); nerve-muscle disease affecting the lungs; heart failure NYHA III-IV or LVEF under 45%, pulmonary hypertension, or an uncontrolled heart rhythm problem?",
+   "type": "yesno"
+  },
+  "can_use_kit": {
+   "q": "Can the patient (or a carer) use the home test kit safely: memory, hand use and mobility are adequate?",
+   "type": "yesno"
+  }
+ },
+ "criteria": [
+  {
+   "id": "adult",
+   "text": "Adult (18 or older)",
+   "field": "age",
+   "op": ">=",
+   "value": 18,
+   "keywords": [
+    "age"
+   ],
+   "source_url": "https://assets.humana.com/is/content/humana/Sleep_Studies,_Adultspdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "sx",
+   "text": "Daytime sleepiness plus one of: Epworth 10 or more, sleepiness while driving, loud snoring, witnessed pauses/choking/gasping",
+   "field": "humana_sx",
+   "op": "is_true",
+   "cite": "score of 10 or greater",
+   "doc": "Visit note with symptoms and Epworth score",
+   "fix": "Document the sleepiness and the second finding.",
+   "keywords": [
+    "sleepiness",
+    "Epworth",
+    "snoring",
+    "symptom"
+   ],
+   "source_url": "https://assets.humana.com/is/content/humana/Sleep_Studies,_Adultspdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "no_comorbid",
+   "text": "None of the conditions that make a home test inaccurate (moderate-severe lung disease, nerve-muscle disease affecting the lungs, heart failure NYHA III-IV or LVEF under 45%, pulmonary hypertension, uncontrolled rhythm problem)",
+   "field": "humana_comorbid",
+   "op": "is_false",
+   "fix": "If one applies, request an in-lab study.",
+   "keywords": [
+    "comorbid"
+   ],
+   "source_url": "https://assets.humana.com/is/content/humana/Sleep_Studies,_Adultspdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "kit",
+   "text": "Patient or carer can use the equipment at home",
+   "field": "can_use_kit",
+   "op": "is_true",
+   "keywords": [
+    "dexterity",
+    "mobility"
+   ],
+   "source_url": "https://assets.humana.com/is/content/humana/Sleep_Studies,_Adultspdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "device",
+   "text": "Type II, III, or Type IV with 3+ channels (heart rate, oxygen, breathing), or a peripheral arterial tone device; read by a qualified doctor",
+   "op": "manual",
+   "doc": "Test report",
+   "keywords": [
+    "device",
+    "Type IV",
+    "qualified"
+   ],
+   "source_url": "https://assets.humana.com/is/content/humana/Sleep_Studies,_Adultspdf",
+   "last_updated": "2026-12-03"
+  }
+ ],
+ "documents": [
+  "Visit note with symptoms",
+  "Home test report"
+ ],
+ "notes": [
+  "Repeat home test: after oral appliance adjustment, after apnea surgery, or after a 10% weight change with ongoing symptoms.",
+  "Humana Medicare Advantage: Humana's own policy says these criteria may not apply to Medicare members; use the Humana Medicare Advantage option (Medicare rules).",
+  "From 1 Jan 2027 Medicare deleted the old home sleep test codes (95800, 95801, 95806, G0398, G0399, G0400); home tests are billed with the new device and reading codes 95843-95849 (CMS 2027 physician fee schedule file RVU27A). Requests and claims for 2027 dates should use the new codes."
+ ],
+ "skill_versions": {
+  "prior-approvals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  },
+  "denial-appeals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  }
+ },
+ "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
+}

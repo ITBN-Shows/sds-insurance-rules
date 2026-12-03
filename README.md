@@ -16,9 +16,15 @@ Each skill fetches the latest file from this repository every time it runs. If i
 | Medicare (traditional), by state | yes | yes | yes | yes |
 | Medicare Advantage (uses Medicare rules + check plan) | yes | yes | yes | yes |
 | UnitedHealthcare (commercial / Exchange) | yes | yes | - ([UHC policies](https://www.uhcprovider.com/en/policies-protocols/commercial-policies/commercial-medical-drug-policies.html)) | yes |
-| Anthem / Elevance and IBX (Carelon guideline) | yes | yes | yes | Anthem only |
+| Anthem / Elevance (Carelon guideline) | yes | yes | yes | yes |
+| Independence Blue Cross (Carelon guideline) | yes | yes | yes | yes |
 | Cigna (commercial, eviCore) | yes | yes | yes | yes |
-| Ambetter / Centene | - | yes | - | - |
+| Ambetter / Centene | - | yes | - | yes |
+| Aetna (commercial) | yes | yes | yes | yes |
+| Blue Cross Blue Shield of Texas | yes | yes | yes (starting criteria) | yes |
+| Humana (commercial) | yes | yes | yes | yes |
+| Humana Medicare Advantage (uses Medicare rules + check plan) | yes | yes | yes | yes |
+| Priority Health (Michigan) | yes | - (InterQual) | - (InterQual) | yes |
 
 ## What's here
 
