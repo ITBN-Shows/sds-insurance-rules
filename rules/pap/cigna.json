@@ -132,5 +132,17 @@
   "Replacement machine: needs continued benefit, use of 4+ h on 70% of nights, a supplier report that it can't be repaired, and no warranty.",
   "Bilevel (E0470/E0471) has its own criteria; not covered by this check."
  ],
+ "skill_versions": {
+  "prior-approvals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  },
+  "denial-appeals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  }
+ },
  "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
 }

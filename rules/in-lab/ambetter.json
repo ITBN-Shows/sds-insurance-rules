@@ -169,5 +169,17 @@
   "Repeat studies: no more than 2 studies per rolling year, plus a reason (e.g. 10% weight change, after airway surgery, symptoms despite 4+ h on 70% of nights).",
   "Ambetter plans are state-specific; some states post their own copy of this policy. Medicare plans use MC.CP.MP.248."
  ],
+ "skill_versions": {
+  "prior-approvals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  },
+  "denial-appeals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  }
+ },
  "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
 }

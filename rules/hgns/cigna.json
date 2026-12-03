@@ -132,5 +132,17 @@
   "For the Genio device Cigna uses age 22+, AHI 15-65 and BMI 32 or under.",
   "Cigna's sleep test rules are in the eviCore Sleep Disordered Breathing guideline (see the home test and in-lab files)."
  ],
+ "skill_versions": {
+  "prior-approvals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  },
+  "denial-appeals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  }
+ },
  "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
 }

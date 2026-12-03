@@ -166,5 +166,17 @@
   "Reasons a home test is unsuitable: age 17 or under; COPD with FEV1/FVC 0.7 or less and FEV1 under 80%; heart failure NYHA III-IV, or past VF/sustained VT without a defibrillator; can't apply the kit without help; suspected central apnea, narcolepsy, idiopathic hypersomnia, parasomnia, night seizures or limb movement disorder; 2 failed/poor home test nights, or a home test that missed apnea despite ongoing suspicion; on oxygen; stroke in the last 30 days; long-term opioids that can't be stopped; BMI over 33 with bicarbonate over 28; obesity hypoventilation.",
   "Repeat tests: only after treatment or a clinical change (e.g. 10% weight loss, after airway surgery, before an Inspire implant if no study in 18 months)."
  ],
+ "skill_versions": {
+  "prior-approvals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  },
+  "denial-appeals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  }
+ },
  "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
 }
