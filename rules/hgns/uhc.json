@@ -1,0 +1,158 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "file_updated": "2026-12-03",
+ "last_checked": "2026-12-03",
+ "service": "hgns",
+ "service_name": "Inspire implant (hypoglossal nerve stimulation)",
+ "insurer_id": "uhc",
+ "insurer": "UnitedHealthcare (commercial and Individual Exchange)",
+ "policy": "Medical Policy 2026T0525VV, Obstructive and Central Sleep Apnea Treatment",
+ "policy_number": "2026T0525VV",
+ "policy_date": "2026-11-01",
+ "source_url": "https://uhcprovider.com/content/dam/provider/docs/public/policies/index/commercial/obstructive-sleep-apnea-treatment-11012026.pdf",
+ "prior_auth": "Check UHC's prior authorization list for the patient's plan; the policy itself does not say.",
+ "questions": {
+  "age": {
+   "q": "Patient's age in years (enter 90 if 90 or older)",
+   "type": "number"
+  },
+  "bmi": {
+   "q": "BMI (body mass index)",
+   "type": "number"
+  },
+  "ahi": {
+   "q": "AHI from the qualifying sleep test (breathing pauses + shallow breaths per hour; RDI/REI on a home test)",
+   "type": "number"
+  },
+  "attended_psg": {
+   "q": "Was the AHI measured on an overnight in-lab sleep study (attended)?",
+   "type": "yesno"
+  },
+  "central_mixed_pct": {
+   "q": "Central + mixed apneas as a % of the total AHI",
+   "type": "number"
+  },
+  "dise_no_ccc": {
+   "q": "Does the sleep endoscopy (DISE: a camera look at the throat while sedated) show NO complete concentric (ring-shaped) collapse at the soft palate?",
+   "type": "yesno"
+  },
+  "pap_failed": {
+   "q": "CPAP failed or was not tolerated, as the rule text defines it?",
+   "type": "yesno"
+  }
+ },
+ "criteria": [
+  {
+   "id": "adult",
+   "text": "Adult (policy says 'adult'; 18+ assumed)",
+   "field": "age",
+   "op": ">=",
+   "value": 18,
+   "keywords": [
+    "adult"
+   ],
+   "source_url": "https://uhcprovider.com/content/dam/provider/docs/public/policies/index/commercial/obstructive-sleep-apnea-treatment-11012026.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "bmi",
+   "text": "BMI 40 or under",
+   "field": "bmi",
+   "op": "<=",
+   "value": 40,
+   "cite": "≤ 40 kg/m²",
+   "doc": "Current height, weight and BMI",
+   "keywords": [
+    "BMI"
+   ],
+   "source_url": "https://uhcprovider.com/content/dam/provider/docs/public/policies/index/commercial/obstructive-sleep-apnea-treatment-11012026.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "ahi",
+   "text": "AHI 15 to 100",
+   "field": "ahi",
+   "op": "between",
+   "min": 15,
+   "max": 100,
+   "cite": "≥ 15 and ≤ 100",
+   "doc": "Sleep study report",
+   "keywords": [
+    "AHI"
+   ],
+   "source_url": "https://uhcprovider.com/content/dam/provider/docs/public/policies/index/commercial/obstructive-sleep-apnea-treatment-11012026.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "psg",
+   "text": "AHI and central/mixed % come from an attended in-lab sleep study",
+   "field": "attended_psg",
+   "op": "is_true",
+   "doc": "In-lab study report",
+   "fix": "If only a home test exists, get an in-lab study.",
+   "keywords": [
+    "attended",
+    "polysomnograph",
+    "in-lab"
+   ],
+   "source_url": "https://uhcprovider.com/content/dam/provider/docs/public/policies/index/commercial/obstructive-sleep-apnea-treatment-11012026.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "central",
+   "text": "Central + mixed apneas under 25% of total AHI",
+   "field": "central_mixed_pct",
+   "op": "<",
+   "value": 25,
+   "cite": "< 25% for central and mixed Apneas",
+   "doc": "Sleep study report",
+   "keywords": [
+    "central",
+    "mixed"
+   ],
+   "source_url": "https://uhcprovider.com/content/dam/provider/docs/public/policies/index/commercial/obstructive-sleep-apnea-treatment-11012026.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "dise",
+   "text": "No complete blockage or complete concentric collapse of the soft palate on DISE",
+   "field": "dise_no_ccc",
+   "op": "is_true",
+   "doc": "DISE report",
+   "keywords": [
+    "DISE",
+    "concentric"
+   ],
+   "source_url": "https://uhcprovider.com/content/dam/provider/docs/public/policies/index/commercial/obstructive-sleep-apnea-treatment-11012026.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "pap",
+   "text": "PAP didn't work, or the patient refused or couldn't tolerate it",
+   "field": "pap_failed",
+   "op": "is_true",
+   "cite": "no therapeutic efficacy or individual's refusal or intolerance",
+   "doc": "Notes and machine download",
+   "keywords": [
+    "PAP",
+    "CPAP",
+    "intoleran",
+    "refus"
+   ],
+   "source_url": "https://uhcprovider.com/content/dam/provider/docs/public/policies/index/commercial/obstructive-sleep-apnea-treatment-11012026.pdf",
+   "last_updated": "2026-12-03"
+  }
+ ],
+ "documents": [
+  "Attended in-lab sleep study report (AHI, central + mixed %)",
+  "Notes showing PAP did not work, was refused or not tolerated",
+  "DISE report",
+  "Current height, weight and BMI"
+ ],
+ "notes": [
+  "UHC Medicare Advantage uses a different policy.",
+  "Repeat the sleep study after big weight change, heart changes or returning symptoms."
+ ],
+ "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
+}

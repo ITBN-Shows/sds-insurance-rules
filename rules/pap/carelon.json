@@ -1,0 +1,126 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "file_updated": "2026-12-03",
+ "last_checked": "2026-12-03",
+ "service": "pap",
+ "service_name": "CPAP machine (positive airway pressure)",
+ "insurer_id": "carelon",
+ "insurer": "Carelon Medical Benefits Management (reviews for Anthem/Elevance and other plans)",
+ "policy": "Carelon Clinical Appropriateness Guideline: Sleep Disorder Management (SDM01-1126.1-v2)",
+ "policy_number": "SDM01-1126.1-v2",
+ "policy_date": "2026-11-15",
+ "source_url": "https://guidelines.carelonmedicalbenefitsmanagement.com/sleep-disorder-management-2026-11-15/",
+ "prior_auth": "Usually yes: Carelon reviews sleep tests and CPAP for plans that use it. Check the plan's prior authorization list.",
+ "questions": {
+  "age": {
+   "q": "Patient's age in years (enter 90 if 90 or older)",
+   "type": "number"
+  },
+  "ahi": {
+   "q": "AHI from the qualifying sleep test (breathing pauses + shallow breaths per hour; RDI/REI on a home test)",
+   "type": "number"
+  },
+  "symptoms_5_14": {
+   "q": "Only matters if AHI is 5 to 14: is there documented excessive daytime sleepiness, impaired thinking, mood disorder or insomnia, OR high blood pressure, heart disease (ischemic) or a past stroke?",
+   "type": "yesno"
+  },
+  "pap_setting_ok": {
+   "q": "Has the CPAP pressure been set (titration), or is an auto-CPAP (APAP) planned with none of the APAP exclusions in the rule text?",
+   "type": "yesno"
+  },
+  "pap_benefit": {
+   "q": "Continued use: does the download show 4+ hours on 70% of nights in any 30 days in a row in the last 90 days, OR has the treating doctor written that the patient benefits at current use?",
+   "type": "yesno"
+  }
+ },
+ "criteria": [
+  {
+   "id": "adult",
+   "text": "Adult (18 or older)",
+   "field": "age",
+   "op": ">=",
+   "value": 18,
+   "keywords": [
+    "age"
+   ],
+   "source_url": "https://guidelines.carelonmedicalbenefitsmanagement.com/sleep-disorder-management-2026-11-15/",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "ahi",
+   "text": "Sleep test AHI 15 or more, or 5 to 14 with daytime sleepiness, thinking problems, mood disorder, insomnia, high blood pressure, ischemic heart disease or past stroke",
+   "op": "any_of",
+   "conds": [
+    {
+     "field": "ahi",
+     "op": ">=",
+     "value": 15
+    },
+    {
+     "op": "all_of",
+     "conds": [
+      {
+       "field": "ahi",
+       "op": "between",
+       "min": 5,
+       "max": 14.99
+      },
+      {
+       "field": "symptoms_5_14",
+       "op": "is_true"
+      }
+     ]
+    }
+   ],
+   "doc": "Sleep test report",
+   "fix": "If AHI is 5 to 14, document the qualifying symptom or condition.",
+   "keywords": [
+    "AHI",
+    "events per hour"
+   ],
+   "source_url": "https://guidelines.carelonmedicalbenefitsmanagement.com/sleep-disorder-management-2026-11-15/",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "setting",
+   "text": "CPAP pressure set by titration, or auto-CPAP with none of the APAP exclusions (heart failure; COPD with FEV1/FVC 0.7 or less and FEV1 under 80%; long-term opioids; oxygen 24 h a day; central apnea; nerve-muscle disease; obesity hypoventilation)",
+   "field": "pap_setting_ok",
+   "op": "is_true",
+   "doc": "Titration report, or note confirming no APAP exclusions",
+   "keywords": [
+    "titration",
+    "APAP",
+    "auto"
+   ],
+   "source_url": "https://guidelines.carelonmedicalbenefitsmanagement.com/sleep-disorder-management-2026-11-15/",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "continued",
+   "text": "Every 90 days in year 1, then yearly: 4+ hours on 70% of nights in 30 days in a row within the last 90 days, OR the treating doctor attests the patient benefits",
+   "field": "pap_benefit",
+   "op": "is_true",
+   "doc": "Usage download or treating doctor's note",
+   "fix": "Fix mask/pressure problems early and document benefit.",
+   "keywords": [
+    "compliance",
+    "adherence",
+    "4 hours",
+    "70%"
+   ],
+   "when": "later",
+   "source_url": "https://guidelines.carelonmedicalbenefitsmanagement.com/sleep-disorder-management-2026-11-15/",
+   "last_updated": "2026-12-03"
+  }
+ ],
+ "documents": [
+  "Sleep test report",
+  "Titration report or APAP note",
+  "Usage downloads every 90 days in the first year"
+ ],
+ "notes": [
+  "Bilevel (BPAP) has its own criteria (e.g. CPAP/APAP failed); not covered by this check."
+ ],
+ "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
+}

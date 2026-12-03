@@ -1,0 +1,173 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "file_updated": "2026-12-03",
+ "last_checked": "2026-12-03",
+ "service": "in-lab",
+ "service_name": "In-lab sleep study (including split-night)",
+ "insurer_id": "ambetter",
+ "insurer": "Ambetter / Centene (non-Medicare plans)",
+ "policy": "Clinical Policy CP.MP.248, Facility-based Sleep Studies for Obstructive Sleep Apnea",
+ "policy_number": "CP.MP.248",
+ "policy_date": "last revised 2025-10",
+ "source_url": "https://www.ambetterhealth.com/content/dam/centene/iowa-total-care/Ambetter/clinical-policies/CP.MP.248.pdf",
+ "prior_auth": "Check the state Ambetter plan's prior authorization list; some states route sleep studies to an outside reviewer.",
+ "questions": {
+  "age": {
+   "q": "Patient's age in years (enter 90 if 90 or older)",
+   "type": "number"
+  },
+  "suspected_osa": {
+   "q": "Do the notes document symptoms or findings that suggest obstructive sleep apnea (e.g. snoring, witnessed pauses, daytime sleepiness)?",
+   "type": "yesno"
+  },
+  "hst_unavailable": {
+   "q": "Home testing not available, or the patient can't use the home kit and has no one to help?",
+   "type": "yesno"
+  },
+  "prior_hst_negative": {
+   "q": "Did a home sleep test in the last 12 months come back negative or inconclusive?",
+   "type": "yesno"
+  },
+  "opioids_3mo": {
+   "q": "Taking opioid pain medicines for more than 3 months?",
+   "type": "yesno"
+  },
+  "low_pretest": {
+   "q": "Low chance of sleep apnea: normal BMI under 30, low-risk throat look (Mallampati 1-2), no snoring and small neck (under 17 in men / 16 in women)?",
+   "type": "yesno"
+  },
+  "mission_critical": {
+   "q": "Safety-critical job (e.g. pilot, bus, truck or rideshare driver, train operator, police)?",
+   "type": "yesno"
+  },
+  "bmi": {
+   "q": "BMI (body mass index)",
+   "type": "number"
+  },
+  "risk_factor": {
+   "q": "Any of: moderate-severe chronic lung disease; heart failure NYHA III-IV; past ventricular fibrillation or sustained VT without an implanted defibrillator; nerve-muscle disease (e.g. stroke effects, epilepsy, Parkinson's, ALS); a non-breathing sleep disorder needing assessment (e.g. severe insomnia); hypoventilation?",
+   "type": "yesno"
+  },
+  "sx_sleepy": {
+   "q": "Daytime sleepiness documented (e.g. Epworth over 10, unplanned napping, sleepiness that gets in the way of daily life)?",
+   "type": "yesno"
+  },
+  "sx_snore_loud": {
+   "q": "Habitual loud snoring?",
+   "type": "yesno"
+  },
+  "sx_observed": {
+   "q": "Observed pauses in breathing, or waking up gasping or choking?",
+   "type": "yesno"
+  },
+  "sx_htn": {
+   "q": "Diagnosed high blood pressure?",
+   "type": "yesno"
+  }
+ },
+ "criteria": [
+  {
+   "id": "adult",
+   "text": "Adult (18 or older)",
+   "field": "age",
+   "op": ">=",
+   "value": 18,
+   "keywords": [
+    "age"
+   ],
+   "source_url": "https://www.ambetterhealth.com/content/dam/centene/iowa-total-care/Ambetter/clinical-policies/CP.MP.248.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "signs",
+   "text": "Obstructive sleep apnea is suspected",
+   "field": "suspected_osa",
+   "op": "is_true",
+   "cite": "Member/enrollee has suspected OSA.",
+   "doc": "Visit note with symptoms",
+   "keywords": [
+    "suspected"
+   ],
+   "source_url": "https://www.ambetterhealth.com/content/dam/centene/iowa-total-care/Ambetter/clinical-policies/CP.MP.248.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "reason",
+   "text": "A reason a home test is not right: home testing unavailable or can't be used without help; prior home test negative or inadequate (for diagnosis or auto-CPAP); long-term opioid use; low chance of apnea (BMI under 30, Mallampati 1-2, no snoring, small neck); safety-critical job; BMI 50+; OR a listed risk factor (lung, heart, rhythm, nerve-muscle, other sleep disorder, hypoventilation) PLUS daytime sleepiness PLUS 2 of loud snoring / witnessed pauses or gasping / high blood pressure",
+   "op": "any_of",
+   "conds": [
+    {
+     "field": "hst_unavailable",
+     "op": "is_true"
+    },
+    {
+     "field": "prior_hst_negative",
+     "op": "is_true"
+    },
+    {
+     "field": "opioids_3mo",
+     "op": "is_true"
+    },
+    {
+     "field": "low_pretest",
+     "op": "is_true"
+    },
+    {
+     "field": "mission_critical",
+     "op": "is_true"
+    },
+    {
+     "field": "bmi",
+     "op": ">=",
+     "value": 50
+    },
+    {
+     "op": "all_of",
+     "conds": [
+      {
+       "field": "risk_factor",
+       "op": "is_true"
+      },
+      {
+       "field": "sx_sleepy",
+       "op": "is_true"
+      },
+      {
+       "op": "count_true",
+       "fields": [
+        "sx_snore_loud",
+        "sx_observed",
+        "sx_htn"
+       ],
+       "min": 2
+      }
+     ]
+    }
+   ],
+   "cite": "Member/enrollee has a BMI of ≥ 50 kg/m2",
+   "doc": "Notes documenting the specific reason (and symptoms if using the risk-factor route)",
+   "fix": "If no reason applies, request a home test.",
+   "keywords": [
+    "home",
+    "HSAT",
+    "facility",
+    "in-lab",
+    "setting",
+    "risk factor"
+   ],
+   "source_url": "https://www.ambetterhealth.com/content/dam/centene/iowa-total-care/Ambetter/clinical-policies/CP.MP.248.pdf",
+   "last_updated": "2026-12-03"
+  }
+ ],
+ "documents": [
+  "Visit note with symptoms",
+  "Documentation of the reason a home test isn't suitable"
+ ],
+ "notes": [
+  "Titration in the lab: allowed if the in-lab criteria are met and home auto-CPAP titration hasn't been tried, or home auto-CPAP failed (with download).",
+  "Repeat studies: no more than 2 studies per rolling year, plus a reason (e.g. 10% weight change, after airway surgery, symptoms despite 4+ h on 70% of nights).",
+  "Ambetter plans are state-specific; some states post their own copy of this policy. Medicare plans use MC.CP.MP.248."
+ ],
+ "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
+}

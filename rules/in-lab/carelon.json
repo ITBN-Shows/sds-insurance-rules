@@ -1,0 +1,170 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "file_updated": "2026-12-03",
+ "last_checked": "2026-12-03",
+ "service": "in-lab",
+ "service_name": "In-lab sleep study (including split-night)",
+ "insurer_id": "carelon",
+ "insurer": "Carelon Medical Benefits Management (reviews for Anthem/Elevance and other plans)",
+ "policy": "Carelon Clinical Appropriateness Guideline: Sleep Disorder Management (SDM01-1126.1-v2)",
+ "policy_number": "SDM01-1126.1-v2",
+ "policy_date": "2026-11-15",
+ "source_url": "https://guidelines.carelonmedicalbenefitsmanagement.com/sleep-disorder-management-2026-11-15/",
+ "prior_auth": "Usually yes: Carelon reviews sleep tests and CPAP for plans that use it. Check the plan's prior authorization list.",
+ "questions": {
+  "observed_apneas": {
+   "q": "Has someone seen the patient stop breathing in their sleep?",
+   "type": "yesno"
+  },
+  "sx_sleepy": {
+   "q": "Daytime sleepiness documented (e.g. Epworth over 10, unplanned napping, sleepiness that gets in the way of daily life)?",
+   "type": "yesno"
+  },
+  "sx_snore_gasp": {
+   "q": "Habitual snoring, or waking up gasping or choking?",
+   "type": "yesno"
+  },
+  "sx_resistant_htn": {
+   "q": "High blood pressure needing 3 or more medicines?",
+   "type": "yesno"
+  },
+  "sx_obesity_neck": {
+   "q": "BMI over 30, or neck over 17 in (men) / 16 in (women)?",
+   "type": "yesno"
+  },
+  "sx_airway": {
+   "q": "Face/jaw or upper-airway soft-tissue problem (e.g. large tonsils/adenoids) or nerve-muscle disease?",
+   "type": "yesno"
+  },
+  "cardio_history": {
+   "q": "Past stroke (over 30 days ago), mini-stroke (TIA), coronary artery disease, or sustained fast/slow heart rhythm problem?",
+   "type": "yesno"
+  },
+  "unexplained_cardiac": {
+   "q": "Unexplained right heart failure, high red cell count (polycythemia), lung high blood pressure, or rhythm problems only during sleep?",
+   "type": "yesno"
+  },
+  "age": {
+   "q": "Patient's age in years (enter 90 if 90 or older)",
+   "type": "number"
+  },
+  "hsat_contraindication": {
+   "q": "Does ANY of the reasons listed in the rule text apply that make a home test unsuitable?",
+   "type": "yesno"
+  },
+  "other_sleep_disorder": {
+   "q": "Is a sleep problem OTHER than obstructive apnea suspected (e.g. narcolepsy, central apnea, periodic limb movements, harmful sleep behaviours, seizures at night)?",
+   "type": "yesno"
+  }
+ },
+ "criteria": [
+  {
+   "id": "reason",
+   "text": "EITHER suspected obstructive apnea (as Carelon defines it) AND a reason a home test is unsuitable, OR another sleep disorder is suspected (central apnea, narcolepsy, night seizures, harmful parasomnia, idiopathic hypersomnia, limb movement disorder)",
+   "op": "any_of",
+   "conds": [
+    {
+     "op": "all_of",
+     "conds": [
+      {
+       "op": "any_of",
+       "conds": [
+        {
+         "op": "any_of",
+         "conds": [
+          {
+           "field": "observed_apneas",
+           "op": "is_true"
+          },
+          {
+           "op": "count_true",
+           "fields": [
+            "sx_sleepy",
+            "sx_snore_gasp",
+            "sx_resistant_htn",
+            "sx_obesity_neck",
+            "sx_airway"
+           ],
+           "min": 2
+          },
+          {
+           "op": "all_of",
+           "conds": [
+            {
+             "field": "cardio_history",
+             "op": "is_true"
+            },
+            {
+             "op": "count_true",
+             "fields": [
+              "sx_sleepy",
+              "sx_snore_gasp",
+              "sx_resistant_htn",
+              "sx_obesity_neck",
+              "sx_airway"
+             ],
+             "min": 1
+            }
+           ]
+          },
+          {
+           "field": "unexplained_cardiac",
+           "op": "is_true"
+          }
+         ]
+        },
+        {
+         "field": "age",
+         "op": "<=",
+         "value": 17
+        }
+       ]
+      },
+      {
+       "field": "hsat_contraindication",
+       "op": "is_true"
+      }
+     ]
+    },
+    {
+     "field": "other_sleep_disorder",
+     "op": "is_true"
+    }
+   ],
+   "cite": "FEV1/FVC less than or equal to 0.7",
+   "doc": "Notes documenting the symptoms and the specific reason a home test is unsuitable",
+   "fix": "If no reason applies, Carelon expects a home test.",
+   "keywords": [
+    "home",
+    "HSAT",
+    "contraindication",
+    "in-lab",
+    "site",
+    "setting"
+   ],
+   "source_url": "https://guidelines.carelonmedicalbenefitsmanagement.com/sleep-disorder-management-2026-11-15/",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "split",
+   "text": "Split-night allowed when AHI is over 20 in the first 2 hours; otherwise a second titration night or temporary auto-CPAP",
+   "op": "manual",
+   "keywords": [
+    "split",
+    "titration"
+   ],
+   "source_url": "https://guidelines.carelonmedicalbenefitsmanagement.com/sleep-disorder-management-2026-11-15/",
+   "last_updated": "2026-12-03"
+  }
+ ],
+ "documents": [
+  "Visit note with symptoms and findings",
+  "Evidence of the reason a home test is unsuitable (e.g. lung function results, echo, medicine list, prior home test report)"
+ ],
+ "notes": [
+  "Reasons a home test is unsuitable: age 17 or under; COPD with FEV1/FVC 0.7 or less and FEV1 under 80%; heart failure NYHA III-IV, or past VF/sustained VT without a defibrillator; can't apply the kit without help; suspected central apnea, narcolepsy, idiopathic hypersomnia, parasomnia, night seizures or limb movement disorder; 2 failed/poor home test nights, or a home test that missed apnea despite ongoing suspicion; on oxygen; stroke in the last 30 days; long-term opioids that can't be stopped; BMI over 33 with bicarbonate over 28; obesity hypoventilation.",
+  "Repeat tests: only after treatment or a clinical change (e.g. 10% weight loss, after airway surgery, before an Inspire implant if no study in 18 months)."
+ ],
+ "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
+}

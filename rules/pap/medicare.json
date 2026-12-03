@@ -1,0 +1,159 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "file_updated": "2026-12-03",
+ "last_checked": "2026-12-03",
+ "service": "pap",
+ "service_name": "CPAP machine (positive airway pressure)",
+ "insurer_id": "medicare",
+ "insurer": "Medicare (traditional)",
+ "policy": "LCD L33718, Positive Airway Pressure (PAP) Devices for OSA (DME MACs), with Policy Article A52467",
+ "policy_number": "L33718",
+ "policy_date": "LCD rev. effective 2024-01-01; article A52467 rev. 2021-08-08",
+ "source_url": "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?LCDId=33718",
+ "prior_auth": "Not required for traditional Medicare.",
+ "questions": {
+  "f2f_eval": {
+   "q": "Did the treating clinician see the patient (in person or approved telehealth) and assess sleep apnea symptoms BEFORE the sleep test?",
+   "type": "yesno"
+  },
+  "ahi": {
+   "q": "AHI from the qualifying sleep test (breathing pauses + shallow breaths per hour; RDI/REI on a home test)",
+   "type": "number"
+  },
+  "symptoms_5_14": {
+   "q": "Only matters if AHI is 5 to 14: is there documented excessive daytime sleepiness, impaired thinking, mood disorder or insomnia, OR high blood pressure, heart disease (ischemic) or a past stroke?",
+   "type": "yesno"
+  },
+  "pap_adherent": {
+   "q": "After starting: does the machine download show 4+ hours a night on at least 70% of nights in 30 days in a row?",
+   "type": "yesno"
+  },
+  "reeval_done": {
+   "q": "After starting: was the patient re-seen between day 31 and day 91, with better symptoms and the usage data reviewed?",
+   "type": "yesno"
+  }
+ },
+ "criteria": [
+  {
+   "id": "f2f",
+   "text": "In-person (or approved telehealth) visit with the treating clinician BEFORE the sleep test, assessing for sleep apnea",
+   "field": "f2f_eval",
+   "op": "is_true",
+   "cite": "prior to the sleep test",
+   "doc": "Visit note dated before the test: symptoms, Epworth or similar, BMI, neck size, airway and heart-lung exam",
+   "fix": "The visit must come before the test. If it didn't, a new visit and new test are needed.",
+   "keywords": [
+    "face-to-face",
+    "in-person",
+    "evaluation",
+    "prior to"
+   ],
+   "source_url": "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?LCDId=33718",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "ahi",
+   "text": "Sleep test AHI/RDI 15 or more (at least 30 events), or 5 to 14 (at least 10 events) with documented symptoms or heart/blood pressure/stroke history",
+   "op": "any_of",
+   "conds": [
+    {
+     "field": "ahi",
+     "op": ">=",
+     "value": 15
+    },
+    {
+     "op": "all_of",
+     "conds": [
+      {
+       "field": "ahi",
+       "op": "between",
+       "min": 5,
+       "max": 14.99
+      },
+      {
+       "field": "symptoms_5_14",
+       "op": "is_true"
+      }
+     ]
+    }
+   ],
+   "cite": "greater than or equal to 15 events per hour with a minimum of 30 events",
+   "doc": "Sleep test report showing AHI/RDI and event count",
+   "fix": "If AHI is 5 to 14, document the qualifying symptom or condition in the note.",
+   "keywords": [
+    "AHI",
+    "RDI",
+    "events per hour",
+    "apnea-hypopnea"
+   ],
+   "source_url": "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?LCDId=33718",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "test",
+   "text": "Test was FDA-approved, ordered by the treating clinician, and done by a Medicare sleep-test provider; if under 2 hours of recording, the 30/10 event minimum still applies",
+   "op": "manual",
+   "cite": "approved by the Food and Drug Administration (FDA) as a diagnostic device",
+   "doc": "Test report and order",
+   "keywords": [
+    "sleep test",
+    "FDA"
+   ],
+   "source_url": "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?LCDId=33718",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "adherence",
+   "text": "Within the first 3 months: 4+ hours a night on 70% of nights in 30 days in a row",
+   "field": "pap_adherent",
+   "op": "is_true",
+   "cite": "≥4 hours per night on 70% of nights during a consecutive thirty (30) day period",
+   "doc": "Machine download reviewed and kept in the chart",
+   "fix": "If usage is low, fix mask/pressure problems early; a failed trial needs a new visit and an in-lab study to re-qualify.",
+   "keywords": [
+    "adherence",
+    "compliance",
+    "4 hours",
+    "70%"
+   ],
+   "when": "later",
+   "source_url": "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?LCDId=33718",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "reeval",
+   "text": "Re-seen between day 31 and day 91 after starting, noting better symptoms and reviewing the usage data",
+   "field": "reeval_done",
+   "op": "is_true",
+   "cite": "no sooner than the 31st day but no later than the 91st day",
+   "doc": "Re-evaluation note",
+   "fix": "Book the follow-up visit for weeks 5-12.",
+   "keywords": [
+    "re-evaluation",
+    "reevaluation",
+    "31st",
+    "91st"
+   ],
+   "when": "later",
+   "source_url": "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?LCDId=33718",
+   "last_updated": "2026-12-03"
+  }
+ ],
+ "documents": [
+  "Pre-test visit note (dated before the test)",
+  "Sleep test report (AHI/RDI, event count)",
+  "Standard written order to the supplier: patient, order date, item, quantity, clinician name/NPI, signature",
+  "Day 31-91 re-evaluation note",
+  "Machine usage download reviewed by the clinician"
+ ],
+ "notes": [
+  "Traditional Medicare does not pre-approve CPAP; the supplier bills it and these rules decide payment.",
+  "Patients who fail the 12-week trial can re-qualify after a new in-person visit and an in-lab (Type I) sleep study.",
+  "Bilevel without backup rate (E0470) also needs CPAP tried and shown not to work."
+ ],
+ "states": [
+  "*"
+ ],
+ "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
+}

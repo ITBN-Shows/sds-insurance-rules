@@ -1,0 +1,227 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "updated": "2026-12-03",
+ "services": {
+  "hst": "Home sleep test",
+  "in-lab": "In-lab sleep study (including split-night)",
+  "pap": "CPAP machine (positive airway pressure)",
+  "hgns": "Inspire implant (hypoglossal nerve stimulation)"
+ },
+ "insurers": {
+  "medicare": {
+   "name": "Medicare (traditional)",
+   "uses": {},
+   "plan_type": "medicare"
+  },
+  "medicare-advantage": {
+   "name": "Medicare Advantage plan",
+   "uses": {
+    "*": "medicare"
+   },
+   "plan_type": "medicare-advantage",
+   "notes": [
+    "Medicare Advantage plans must cover what traditional Medicare covers, but many use their own criteria and prior approval. Check the plan's own policy; these are the traditional Medicare rules for the state."
+   ]
+  },
+  "uhc": {
+   "name": "UnitedHealthcare (commercial / Exchange)",
+   "uses": {}
+  },
+  "anthem": {
+   "name": "Anthem / Elevance",
+   "uses": {
+    "hst": "carelon",
+    "in-lab": "carelon",
+    "pap": "carelon"
+   },
+   "notes": [
+    "Anthem sleep tests and CPAP are reviewed by Carelon; check that the patient's Anthem plan uses Carelon."
+   ]
+  },
+  "ibx": {
+   "name": "Independence Blue Cross (IBX)",
+   "uses": {
+    "hst": "carelon",
+    "in-lab": "carelon",
+    "pap": "carelon"
+   },
+   "notes": [
+    "IBX posts Carelon's Sleep Disorder Management guideline on its policy site; check the plan's own page for its dates."
+   ]
+  },
+  "cigna": {
+   "name": "Cigna (commercial)",
+   "uses": {}
+  },
+  "ambetter": {
+   "name": "Ambetter / Centene",
+   "uses": {},
+   "plan_type": "individual"
+  }
+ },
+ "files": [
+  {
+   "service": "hst",
+   "insurer": "medicare",
+   "path": "rules/hst/medicare.json",
+   "states": [
+    "*"
+   ],
+   "policy_date": "NCD from 2009-03-03; local LCD dates by state"
+  },
+  {
+   "service": "in-lab",
+   "insurer": "medicare",
+   "path": "rules/in-lab/medicare.json",
+   "states": [
+    "*"
+   ],
+   "policy_date": "NCD from 2009-03-03; local LCD dates by state"
+  },
+  {
+   "service": "pap",
+   "insurer": "medicare",
+   "path": "rules/pap/medicare.json",
+   "states": [
+    "*"
+   ],
+   "policy_date": "LCD rev. effective 2024-01-01; article A52467 rev. 2021-08-08"
+  },
+  {
+   "service": "hgns",
+   "insurer": "medicare",
+   "path": "rules/hgns/medicare.json",
+   "states": [
+    "CO",
+    "NM",
+    "OK",
+    "TX",
+    "AR",
+    "LA",
+    "MS",
+    "DE",
+    "DC",
+    "MD",
+    "NJ",
+    "PA",
+    "KY",
+    "OH",
+    "IL",
+    "MN",
+    "WI",
+    "CT",
+    "ME",
+    "MA",
+    "NH",
+    "NY",
+    "RI",
+    "VT",
+    "FL",
+    "PR",
+    "VI",
+    "CA",
+    "HI",
+    "NV",
+    "AK",
+    "ID",
+    "OR",
+    "WA",
+    "AZ",
+    "MT",
+    "ND",
+    "SD",
+    "UT",
+    "WY",
+    "AS",
+    "GU",
+    "MP",
+    "IA",
+    "KS",
+    "MO",
+    "NE",
+    "IN",
+    "MI"
+   ],
+   "policy_date": "L38385 from 2020-03-15; others revised 2025-10 to 2026-04"
+  },
+  {
+   "service": "hgns",
+   "insurer": "medicare",
+   "path": "rules/hgns/medicare-palmetto.json",
+   "states": [
+    "AL",
+    "GA",
+    "TN",
+    "NC",
+    "SC",
+    "VA",
+    "WV"
+   ],
+   "policy_date": "rev. 2026-05-14"
+  },
+  {
+   "service": "hst",
+   "insurer": "uhc",
+   "path": "rules/hst/uhc.json",
+   "states": [],
+   "policy_date": "2026-07-01"
+  },
+  {
+   "service": "in-lab",
+   "insurer": "uhc",
+   "path": "rules/in-lab/uhc.json",
+   "states": [],
+   "policy_date": "2026-07-01"
+  },
+  {
+   "service": "hgns",
+   "insurer": "uhc",
+   "path": "rules/hgns/uhc.json",
+   "states": [],
+   "policy_date": "2026-11-01"
+  },
+  {
+   "service": "hst",
+   "insurer": "carelon",
+   "path": "rules/hst/carelon.json",
+   "states": [],
+   "policy_date": "2026-11-15"
+  },
+  {
+   "service": "in-lab",
+   "insurer": "carelon",
+   "path": "rules/in-lab/carelon.json",
+   "states": [],
+   "policy_date": "2026-11-15"
+  },
+  {
+   "service": "pap",
+   "insurer": "carelon",
+   "path": "rules/pap/carelon.json",
+   "states": [],
+   "policy_date": "2026-11-15"
+  },
+  {
+   "service": "hgns",
+   "insurer": "anthem",
+   "path": "rules/hgns/anthem.json",
+   "states": [],
+   "policy_date": "published 2025-10-01 (last review 2025-08-07)"
+  },
+  {
+   "service": "hgns",
+   "insurer": "cigna",
+   "path": "rules/hgns/cigna.json",
+   "states": [],
+   "policy_date": "2026-06-15 (next review 2026-12-15)"
+  },
+  {
+   "service": "in-lab",
+   "insurer": "ambetter",
+   "path": "rules/in-lab/ambetter.json",
+   "states": [],
+   "policy_date": "last revised 2025-10"
+  }
+ ]
+}

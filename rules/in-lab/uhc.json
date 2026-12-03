@@ -1,0 +1,151 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "file_updated": "2026-12-03",
+ "last_checked": "2026-12-03",
+ "service": "in-lab",
+ "service_name": "In-lab sleep study (including split-night)",
+ "insurer_id": "uhc",
+ "insurer": "UnitedHealthcare (commercial and Individual Exchange)",
+ "policy": "Medical Policy 2026T0334SS, Sleep Studies",
+ "policy_number": "2026T0334SS",
+ "policy_date": "2026-07-01",
+ "source_url": "https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-medical-drug/sleep-studies.pdf",
+ "prior_auth": "Check UHC's prior authorization list for the patient's plan; the policy itself does not say.",
+ "questions": {
+  "suspected_osa": {
+   "q": "Do the notes document symptoms or findings that suggest obstructive sleep apnea (e.g. snoring, witnessed pauses, daytime sleepiness)?",
+   "type": "yesno"
+  },
+  "prior_hst_negative": {
+   "q": "Did a home sleep test in the last 12 months come back negative or inconclusive?",
+   "type": "yesno"
+  },
+  "lung_severe": {
+   "q": "Significant chronic lung disease (FEV1 under 60% of predicted)?",
+   "type": "yesno"
+  },
+  "neuro_progressive": {
+   "q": "Progressive nerve or muscle disease (e.g. Parkinson's, ALS, myotonic dystrophy, MS with lung problems, stroke with lasting effects)?",
+   "type": "yesno"
+  },
+  "heart_failure": {
+   "q": "Moderate to severe heart failure (NYHA class III or IV, or ejection fraction 40% or under)?",
+   "type": "yesno"
+  },
+  "bmi": {
+   "q": "BMI (body mass index)",
+   "type": "number"
+  },
+  "ohs": {
+   "q": "Obesity hypoventilation syndrome (too little breathing causing high CO2)?",
+   "type": "yesno"
+  },
+  "seizures": {
+   "q": "Ongoing epileptic seizures with sleep symptoms?",
+   "type": "yesno"
+  },
+  "opioids_3mo": {
+   "q": "Taking opioid pain medicines for more than 3 months?",
+   "type": "yesno"
+  },
+  "other_sleep_disorder": {
+   "q": "Is a sleep problem OTHER than obstructive apnea suspected (e.g. narcolepsy, central apnea, periodic limb movements, harmful sleep behaviours, seizures at night)?",
+   "type": "yesno"
+  }
+ },
+ "criteria": [
+  {
+   "id": "reason",
+   "text": "A reason a home test won't do: (1) suspected obstructive apnea AND a home test in the last 12 months was negative or inconclusive, or a condition that rules out home testing (FEV1 under 60%, progressive nerve-muscle disease, heart failure NYHA III-IV or EF 40% or under, BMI 50+, obesity hypoventilation, ongoing seizures, opioids over 3 months); OR (2) another sleep disorder is suspected (limb movements, restless legs not responding to treatment, harmful sleep behaviours, narcolepsy, central apnea, central apnea check before an Inspire implant)",
+   "op": "any_of",
+   "conds": [
+    {
+     "op": "all_of",
+     "conds": [
+      {
+       "field": "suspected_osa",
+       "op": "is_true"
+      },
+      {
+       "op": "any_of",
+       "conds": [
+        {
+         "field": "prior_hst_negative",
+         "op": "is_true"
+        },
+        {
+         "field": "lung_severe",
+         "op": "is_true"
+        },
+        {
+         "field": "neuro_progressive",
+         "op": "is_true"
+        },
+        {
+         "field": "heart_failure",
+         "op": "is_true"
+        },
+        {
+         "field": "bmi",
+         "op": ">=",
+         "value": 50
+        },
+        {
+         "field": "ohs",
+         "op": "is_true"
+        },
+        {
+         "field": "seizures",
+         "op": "is_true"
+        },
+        {
+         "field": "opioids_3mo",
+         "op": "is_true"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "field": "other_sleep_disorder",
+     "op": "is_true"
+    }
+   ],
+   "cite": "negative or indeterminate",
+   "doc": "Prior home test report, or notes documenting the qualifying condition (e.g. lung function test, echo)",
+   "fix": "If none applies, UHC expects a home test first.",
+   "keywords": [
+    "home",
+    "HSAT",
+    "comorbid",
+    "in-lab",
+    "attended",
+    "site of service",
+    "setting"
+   ],
+   "source_url": "https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-medical-drug/sleep-studies.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "split",
+   "text": "Split-night study is allowed whenever the in-lab criteria above are met; a full-night titration needs a confirmed diagnosis",
+   "op": "manual",
+   "keywords": [
+    "split",
+    "titration"
+   ],
+   "source_url": "https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-medical-drug/sleep-studies.pdf",
+   "last_updated": "2026-12-03"
+  }
+ ],
+ "documents": [
+  "Notes showing why a home test won't do (prior home test report, lung function, echo, BMI, medicine list)",
+  "Visit note with symptoms"
+ ],
+ "notes": [
+  "Repeat in-lab studies: symptoms persist despite proper treatment (after fixing mask/leak/pressure problems), or weight change of 10% or more.",
+  "Not covered: in-lab studies for insomnia, depression or body-clock disorders; PAP-Nap daytime studies; actigraphy."
+ ],
+ "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
+}
