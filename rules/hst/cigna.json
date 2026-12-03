@@ -1,0 +1,116 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "file_updated": "2026-12-03",
+ "last_checked": "2026-12-03",
+ "service": "hst",
+ "service_name": "Home sleep test",
+ "insurer_id": "cigna",
+ "insurer": "Cigna (commercial), reviewed by eviCore",
+ "policy": "eviCore Sleep Disordered Breathing Diagnosis and Treatment Guidelines V2.0.2026 (Cigna)",
+ "policy_number": "SL.GG V2.0.2026",
+ "policy_date": "effective 2026-11-05",
+ "source_url": "https://www.evicore.com/sites/default/files/clinical-guidelines/2026-07/Cigna_Sleep%20Disordered%20Breathing%20Diagnosis%20and%20Treatment%20Guidelines_%20V2.0.2026_eff11.05.2026_Pub07.20.2026.pdf",
+ "prior_auth": "Yes: all Cigna commercial sleep tests and PAP devices need precertification from eviCore (EviCore.com/Provider or 866.668.9250).",
+ "questions": {
+  "age": {
+   "q": "Patient's age in years (enter 90 if 90 or older)",
+   "type": "number"
+  },
+  "cigna_pretest": {
+   "q": "Concern for sleep apnea from ONE or more of: unexplained daytime sleepiness or tiredness hurting quality of life; snoring, choking or gasping in sleep; witnessed pauses; waking breath-holding or short of breath; prior sleep apnea diagnosis; blood pressure needing 3+ medicines; low oxygen seen at night; atrial fibrillation; systolic heart failure; stroke or TIA in the last 6 months?",
+   "type": "yesno"
+  },
+  "cigna_eval": {
+   "q": "Does the clinical evaluation (in person or telehealth) include a sleep history, a sleep questionnaire result (or enough history to work one out), a physical exam (weight, neck, throat), prior sleep studies (or a documented attempt to get them), and a blood gas or serum bicarbonate within the last year?",
+   "type": "yesno"
+  },
+  "cigna_hsat_bad": {
+   "q": "Does ANY of these apply: low-risk STOP-BANG or Berlin result; patient can't safely use home equipment (mobility, dexterity, memory); a prior home test was non-diagnostic (AHI under 5) or technically inadequate (under 4 hours of good oxygen and airflow data)?",
+   "type": "yesno"
+  }
+ },
+ "criteria": [
+  {
+   "id": "adult",
+   "text": "Adult (18 or older)",
+   "field": "age",
+   "op": ">=",
+   "value": 18,
+   "keywords": [
+    "adult"
+   ],
+   "source_url": "https://www.evicore.com/sites/default/files/clinical-guidelines/2026-07/Cigna_Sleep%20Disordered%20Breathing%20Diagnosis%20and%20Treatment%20Guidelines_%20V2.0.2026_eff11.05.2026_Pub07.20.2026.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "concern",
+   "text": "Clinical evaluation raises concern for sleep apnea (one or more listed symptoms or conditions)",
+   "field": "cigna_pretest",
+   "op": "is_true",
+   "cite": "HSAT is medically necessary when clinical evaluation leads to concern for OSA",
+   "doc": "Evaluation note listing the symptoms",
+   "fix": "Document the symptoms that raise the concern.",
+   "keywords": [
+    "concern",
+    "symptom"
+   ],
+   "source_url": "https://www.evicore.com/sites/default/files/clinical-guidelines/2026-07/Cigna_Sleep%20Disordered%20Breathing%20Diagnosis%20and%20Treatment%20Guidelines_%20V2.0.2026_eff11.05.2026_Pub07.20.2026.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "eval",
+   "text": "Clinical evaluation by the treating provider covers sleep history, questionnaire (or proxy), exam (weight, neck, throat), prior studies, and a blood gas or serum bicarbonate within 1 year",
+   "field": "cigna_eval",
+   "op": "is_true",
+   "cite": "ABG or serum bicarbonate performed within one year",
+   "doc": "Evaluation note with each element; lab result for bicarbonate or blood gas",
+   "fix": "Add the missing element; a bicarbonate blood test within the last year is often the one missing.",
+   "keywords": [
+    "evaluation",
+    "bicarbonate",
+    "questionnaire",
+    "history"
+   ],
+   "source_url": "https://www.evicore.com/sites/default/files/clinical-guidelines/2026-07/Cigna_Sleep%20Disordered%20Breathing%20Diagnosis%20and%20Treatment%20Guidelines_%20V2.0.2026_eff11.05.2026_Pub07.20.2026.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "hsat_ok",
+   "text": "None of the reasons a home test is not appropriate (if one applies, request an in-lab study)",
+   "field": "cigna_hsat_bad",
+   "op": "is_false",
+   "keywords": [
+    "inadequate",
+    "non-diagnostic"
+   ],
+   "source_url": "https://www.evicore.com/sites/default/files/clinical-guidelines/2026-07/Cigna_Sleep%20Disordered%20Breathing%20Diagnosis%20and%20Treatment%20Guidelines_%20V2.0.2026_eff11.05.2026_Pub07.20.2026.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "device",
+   "text": "FDA-cleared device that records oxygen and heart rate, shows raw data and calculates REI; ordered by a treating provider and read by a board-certified sleep doctor",
+   "op": "manual",
+   "doc": "Test report",
+   "keywords": [
+    "device",
+    "oximetry",
+    "board-certified"
+   ],
+   "source_url": "https://www.evicore.com/sites/default/files/clinical-guidelines/2026-07/Cigna_Sleep%20Disordered%20Breathing%20Diagnosis%20and%20Treatment%20Guidelines_%20V2.0.2026_eff11.05.2026_Pub07.20.2026.pdf",
+   "last_updated": "2026-12-03"
+  }
+ ],
+ "documents": [
+  "Evaluation note (history, questionnaire, exam, prior studies)",
+  "Blood gas or serum bicarbonate result within 1 year",
+  "Home test report"
+ ],
+ "notes": [
+  "Atrial fibrillation alone does not justify an in-lab study.",
+  "If parasomnia or limb movements are suspected and sleep apnea is too, Cigna wants a home test first.",
+  "From 1 Jan 2027 Medicare deleted the old home sleep test codes (95800, 95801, 95806, G0398, G0399, G0400); home tests are billed with the new device and reading codes 95843-95849 (CMS 2027 physician fee schedule file RVU27A). Requests and claims for 2027 dates should use the new codes.",
+  "Split-night, repeat-test and CPAP sections of this guideline are not encoded yet."
+ ],
+ "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
+}

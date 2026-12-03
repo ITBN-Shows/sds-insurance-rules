@@ -17,7 +17,7 @@ Each skill fetches the latest file from this repository every time it runs. If i
 | Medicare Advantage (uses Medicare rules + check plan) | yes | yes | yes | yes |
 | UnitedHealthcare (commercial / Exchange) | yes | yes | - | yes |
 | Anthem / Elevance and IBX (Carelon guideline) | yes | yes | yes | Anthem only |
-| Cigna (commercial) | - | - | - | yes |
+| Cigna (commercial, eviCore) | yes | yes | - | yes |
 | Ambetter / Centene | - | yes | - | - |
 
 ## What's here
