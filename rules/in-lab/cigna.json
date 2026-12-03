@@ -1,0 +1,119 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "file_updated": "2026-12-03",
+ "last_checked": "2026-12-03",
+ "service": "in-lab",
+ "service_name": "In-lab sleep study (including split-night)",
+ "insurer_id": "cigna",
+ "insurer": "Cigna (commercial), reviewed by eviCore",
+ "policy": "eviCore Sleep Disordered Breathing Diagnosis and Treatment Guidelines V2.0.2026 (Cigna)",
+ "policy_number": "SL.GG V2.0.2026",
+ "policy_date": "effective 2026-11-05",
+ "source_url": "https://www.evicore.com/sites/default/files/clinical-guidelines/2026-07/Cigna_Sleep%20Disordered%20Breathing%20Diagnosis%20and%20Treatment%20Guidelines_%20V2.0.2026_eff11.05.2026_Pub07.20.2026.pdf",
+ "prior_auth": "Yes: all Cigna commercial sleep tests and PAP devices need precertification from eviCore (EviCore.com/Provider or 866.668.9250).",
+ "questions": {
+  "age": {
+   "q": "Patient's age in years (enter 90 if 90 or older)",
+   "type": "number"
+  },
+  "cigna_eval": {
+   "q": "Does the clinical evaluation (in person or telehealth) include a sleep history, a sleep questionnaire result (or enough history to work one out), a physical exam (weight, neck, throat), prior sleep studies (or a documented attempt to get them), and a blood gas or serum bicarbonate within the last year?",
+   "type": "yesno"
+  },
+  "cigna_hsat_bad": {
+   "q": "Does ANY of these apply: low-risk STOP-BANG or Berlin result; patient can't safely use home equipment (mobility, dexterity, memory); a prior home test was non-diagnostic (AHI under 5) or technically inadequate (under 4 hours of good oxygen and airflow data)?",
+   "type": "yesno"
+  },
+  "bmi": {
+   "q": "BMI (body mass index)",
+   "type": "number"
+  },
+  "cigna_inlab_condition": {
+   "q": "Does ANY of these apply: BMI 30+ with high CO2 (awake PCO2 45+ or VBG 50+) or bicarbonate 27+ and concern for obesity hypoventilation; moderate-severe lung disease with night oxygen use, PO2 under 60, PCO2 45+ or FEV1 69% or under; nerve disease that stops home testing or raises central apnea/hypoventilation concern; moderate-severe heart failure with lung congestion or LVEF under 45%; pulmonary hypertension (mPAP over 20, or echo TR velocity 2.9+); severe chronic insomnia (ISI 22+); daily long-acting opioid (or daily opioid with central apnea concern); another critical illness that prevents home testing?",
+   "type": "yesno"
+  },
+  "other_sleep_disorder": {
+   "q": "Is a sleep problem OTHER than obstructive apnea suspected (e.g. narcolepsy, central apnea, periodic limb movements, harmful sleep behaviours, seizures at night)?",
+   "type": "yesno"
+  }
+ },
+ "criteria": [
+  {
+   "id": "adult",
+   "text": "Adult (18 or older)",
+   "field": "age",
+   "op": ">=",
+   "value": 18,
+   "keywords": [
+    "adult"
+   ],
+   "source_url": "https://www.evicore.com/sites/default/files/clinical-guidelines/2026-07/Cigna_Sleep%20Disordered%20Breathing%20Diagnosis%20and%20Treatment%20Guidelines_%20V2.0.2026_eff11.05.2026_Pub07.20.2026.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "eval",
+   "text": "Clinical evaluation by the treating provider covers sleep history, questionnaire (or proxy), exam (weight, neck, throat), prior studies, and a blood gas or serum bicarbonate within 1 year",
+   "field": "cigna_eval",
+   "op": "is_true",
+   "cite": "ABG or serum bicarbonate performed within one year",
+   "doc": "Evaluation note with each element; lab result for bicarbonate or blood gas",
+   "fix": "Add the missing element; a bicarbonate blood test within the last year is often the one missing.",
+   "keywords": [
+    "evaluation",
+    "bicarbonate",
+    "questionnaire",
+    "history"
+   ],
+   "source_url": "https://www.evicore.com/sites/default/files/clinical-guidelines/2026-07/Cigna_Sleep%20Disordered%20Breathing%20Diagnosis%20and%20Treatment%20Guidelines_%20V2.0.2026_eff11.05.2026_Pub07.20.2026.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "reason",
+   "text": "A reason a home test won't do: a home test is not appropriate (low-risk questionnaire, can't use the kit, prior home test non-diagnostic or under 4 hours of good data); BMI 45+; a listed condition (obesity hypoventilation signs, lung disease, nerve disease, heart failure, pulmonary hypertension, severe insomnia, long-acting opioids, other critical illness); OR a non-apnea disorder (injurious parasomnia, REM behaviour disorder, limb movement disorder, narcolepsy or idiopathic hypersomnia)",
+   "op": "any_of",
+   "conds": [
+    {
+     "field": "cigna_hsat_bad",
+     "op": "is_true"
+    },
+    {
+     "field": "bmi",
+     "op": ">=",
+     "value": 45
+    },
+    {
+     "field": "cigna_inlab_condition",
+     "op": "is_true"
+    },
+    {
+     "field": "other_sleep_disorder",
+     "op": "is_true"
+    }
+   ],
+   "cite": "less than 4 hours of adequate oximetry and flow data",
+   "doc": "Records proving the specific reason (prior test report, labs, echo, lung tests, medicine list)",
+   "fix": "If no reason applies, Cigna expects a home test.",
+   "keywords": [
+    "home",
+    "HSAT",
+    "in-lab",
+    "attended",
+    "setting",
+    "site"
+   ],
+   "source_url": "https://www.evicore.com/sites/default/files/clinical-guidelines/2026-07/Cigna_Sleep%20Disordered%20Breathing%20Diagnosis%20and%20Treatment%20Guidelines_%20V2.0.2026_eff11.05.2026_Pub07.20.2026.pdf",
+   "last_updated": "2026-12-03"
+  }
+ ],
+ "documents": [
+  "Evaluation note and bicarbonate or blood gas result",
+  "Records proving the reason for an in-lab study"
+ ],
+ "notes": [
+  "Atrial fibrillation alone does not justify an in-lab study.",
+  "Repeat studies are not covered without a reason that meets the guideline.",
+  "Split-night, repeat-test and CPAP sections of this guideline are not encoded yet."
+ ],
+ "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
+}

@@ -13,7 +13,7 @@
 - UnitedHealthcare 2026T0525VV Obstructive and Central Sleep Apnea Treatment (effective 1 Nov 2026). It has no CPAP criteria (those sit in UHC's equipment policy, not yet read).
 - Carelon Sleep Disorder Management SDM01-1126.1-v2 (effective 15 Nov 2026): https://guidelines.carelonmedicalbenefitsmanagement.com/sleep-disorder-management-2026-11-15/ . The oral appliance and Inspire sections were only summarised, so they are not encoded.
 - Anthem SURG.00129 (published 1 Oct 2025) for Inspire.
-- Cigna Medical Coverage Policy 0158 (effective 15 Jun 2026) for Inspire. Cigna's sleep test and CPAP guideline (eviCore / Evernorth) could not be opened by our reader; not yet included.
+- Cigna Medical Coverage Policy 0158 (effective 15 Jun 2026) for Inspire. Cigna sleep tests: eviCore Sleep Disordered Breathing Diagnosis and Treatment Guidelines V2.0.2026 (effective 5 Nov 2026), found via https://www.evicore.com/cigna . Home test and in-lab rules encoded from the verbatim general section (SL-1.0); split-night, repeat-test and CPAP sections (SL-2.1, SL-2.6, SL-4.2) not yet read verbatim, so not encoded. Cigna precertification: all sleep tests and PAP devices go through eviCore (Cigna's sleep management page, read 3 Dec 2026).
 - Centene CP.MP.248 Facility-based Sleep Studies for OSA (last revised Oct 2025), Ambetter copy. No separate Centene home test, CPAP or Inspire policy was found yet.
 
 ## Appeal rules

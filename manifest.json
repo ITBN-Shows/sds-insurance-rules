@@ -97,6 +97,20 @@
    "last_checked": "2026-12-03"
   },
   {
+   "service": "hst",
+   "insurer": "cigna",
+   "path": "rules/hst/cigna.json",
+   "policy_date": "effective 2026-11-05",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "service": "in-lab",
+   "insurer": "cigna",
+   "path": "rules/in-lab/cigna.json",
+   "policy_date": "effective 2026-11-05",
+   "last_checked": "2026-12-03"
+  },
+  {
    "service": "in-lab",
    "insurer": "ambetter",
    "path": "rules/in-lab/ambetter.json",
