@@ -1,13 +1,13 @@
 name: Weekly rules check
 on:
   schedule:
-    - cron: "0 13 * * 1"   # Mondays 13:00 UTC
+    - cron: "0 13 * * 1"   # Mondays 13:00 UTC (8am Eastern)
   workflow_dispatch:
   pull_request:
 permissions:
   contents: read
 jobs:
-  check:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -16,7 +16,83 @@ jobs:
           python-version: "3.12"
       - name: Validate rules files
         run: python3 tools/validate.py
+      - name: Validate alert change log
+        run: python3 tools/build_alert.py --check
+      - name: Test alert email and page watcher
+        run: python3 tools/test_alerts.py
+
+  links:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Check policy links and stale rules
-        if: github.event_name != 'pull_request'
         shell: bash
         run: python3 tools/check_links.py | tee -a "$GITHUB_STEP_SUMMARY"
+
+  watch:
+    # Spots changes to the official policy pages. Changed pages are listed in a GitHub issue for review;
+    # a reviewed change becomes a rules update plus an entry in alerts/changes.json (which feeds the email).
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    concurrency: rules-main-writes
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet pypdf==5.1.0
+      - name: Restore last week's page text
+        uses: actions/cache/restore@v4
+        with:
+          path: .watch-cache
+          key: watch-${{ github.run_id }}
+          restore-keys: watch-
+      - name: Check policy pages for changes
+        id: watch
+        shell: bash
+        run: |
+          python3 tools/watch_sources.py | tee watch_out.txt
+          grep -E '^(changed|failed)=' watch_out.txt >> "$GITHUB_OUTPUT"
+          cat watch_report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Save this week's page text
+        uses: actions/cache/save@v4
+        with:
+          path: .watch-cache
+          key: watch-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: watch-report
+          path: watch_report.md
+          retention-days: 30
+      - name: Open a review issue
+        if: steps.watch.outputs.changed != '0' || steps.watch.outputs.failed != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          {
+            cat watch_issue.md
+            echo
+            echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          } > issue_body.md
+          gh api "repos/${{ github.repository }}/issues" \
+            -f title="Policy pages to review: week of $(date -u +%F)" \
+            -F body=@issue_body.md
+      - name: Save fingerprints
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add alerts/watch_state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Weekly policy page check $(date -u +%F)"
+            git pull --rebase --quiet origin "${{ github.ref_name }}"
+            git push origin "HEAD:${{ github.ref_name }}"
+          fi

@@ -1,0 +1,65 @@
+# Weekly rule-change alert email
+
+Doctors sign up on sleep-show.com (Kit form, tag **SDS Alerts**, with their state). Each week they get one
+email listing insurer rule changes for sleep testing, CPAP and Inspire: a national section plus a "Your state"
+section that Kit fills in for each reader.
+
+## How a week works
+
+1. **Monday 13:00 UTC: page check** (`.github/workflows/weekly-check.yml`, job `watch`).
+   `tools/watch_sources.py` reads every official policy page the rules link to and compares it with last week.
+   Changed or unreadable pages are listed in a GitHub issue ("Policy pages to review"). The full line-by-line
+   differences are in the run's `watch-report` download. Only fingerprints and date phrases are stored in the
+   repo (`alerts/watch_state.json`), never policy text.
+2. **Review.** For each real change: update the rules file (via `authoring/author_rules.py`) and add an entry to
+   `alerts/changes.json` (below), in one pull request. Formatting-only page changes need nothing.
+3. **Merging that pull request** (and every Tuesday at 13:00 UTC) runs `.github/workflows/alert-draft.yml`.
+   `tools/build_alert.py` puts every change not yet sent into ONE Kit draft broadcast to the SDS Alerts tag. If
+   last week's draft was never sent, it is updated instead of making a second one.
+4. **Approve and send in Kit.** For the first 5 weeks Swapnil reviews and sends each draft. After that,
+   `"auto_send": true` in `alerts/config.json` schedules each alert automatically.
+5. Next run, the builder sees the broadcast was sent and marks those entries `"sent"`.
+
+No unsent changes means no email that week.
+
+## A change entry (`alerts/changes.json`)
+
+```json
+{
+ "id": "2026-12-08-cigna-hst-age",
+ "date": "2026-12-08",
+ "insurer": "Cigna",
+ "service": "hst",
+ "states": ["*"],
+ "macs": [],
+ "headline": "Cigna now allows home sleep tests from age 13",
+ "what_changed": "The minimum age for a home sleep test dropped from 18 to 13.",
+ "what_to_do": "For patients aged 13 to 17, you can now request a home test instead of an in-lab study.",
+ "effective": "2027-01-01",
+ "source_url": "https://www.evicore.com/..."
+}
+```
+
+- `service`: `hst`, `in-lab`, `pap`, `hgns`, or `all`.
+- Where it applies: `"states": ["*"]` for every state, or a list of two-letter states (e.g. `["TX"]`), and/or
+  `"macs"` for a Medicare local rule (names as in `state_mac.json`, e.g. `"Novitas JH"`). Not both `*` and a list.
+- Plain English, numbers stated exactly, one action. Official sources only; no AASM or CPT text.
+- `status` and `broadcast_id` are filled in by the builder. Leave them out.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `config.json` | Kit tag, state field, template, from address, auto-send switch, skills download page |
+| `changes.json` | The change log the email is built from |
+| `state_mac.json` | Each state's Medicare contractor (CMS "Who are the MACs") and state names |
+| `watch_state.json` | Fingerprints of each policy page (written by the Monday check) |
+
+## Secrets
+
+`KIT_API_KEY`: Kit API v4 key (Kit > Settings > Developer). Add it under the repository's
+Settings > Secrets and variables > Actions. Without it the draft step stops with a clear message.
+
+## Test
+
+`python3 tools/test_alerts.py` (no network needed).

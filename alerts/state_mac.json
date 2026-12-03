@@ -1,0 +1,32 @@
+{
+ "source_url": "https://www.cms.gov/medicare/coding-billing/medicare-administrative-contractors-macs/who-are-macs",
+ "last_checked": "2026-12-03",
+ "note": "Medicare Part A/B contractor (MAC) for each state. Medicare's local coverage rules (LCDs) are set per contractor, so a Medicare local change goes to every state the contractor covers.",
+ "macs": {
+  "Noridian JE": ["CA", "HI", "NV", "AS", "GU", "MP"],
+  "Noridian JF": ["AK", "AZ", "ID", "MT", "ND", "OR", "SD", "UT", "WA", "WY"],
+  "Novitas JH": ["AR", "CO", "LA", "MS", "NM", "OK", "TX"],
+  "Novitas JL": ["DE", "DC", "MD", "NJ", "PA"],
+  "WPS J5": ["IA", "KS", "MO", "NE"],
+  "WPS J8": ["IN", "MI"],
+  "NGS J6": ["IL", "MN", "WI"],
+  "NGS JK": ["CT", "ME", "MA", "NH", "RI", "VT", "NY"],
+  "CGS J15": ["KY", "OH"],
+  "Palmetto JJ": ["AL", "GA", "TN"],
+  "Palmetto JM": ["NC", "SC", "VA", "WV"],
+  "First Coast JN": ["FL", "PR", "VI"]
+ },
+ "state_names": {
+  "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California", "CO": "Colorado",
+  "CT": "Connecticut", "DE": "Delaware", "DC": "District of Columbia", "FL": "Florida", "GA": "Georgia",
+  "HI": "Hawaii", "ID": "Idaho", "IL": "Illinois", "IN": "Indiana", "IA": "Iowa", "KS": "Kansas",
+  "KY": "Kentucky", "LA": "Louisiana", "ME": "Maine", "MD": "Maryland", "MA": "Massachusetts",
+  "MI": "Michigan", "MN": "Minnesota", "MS": "Mississippi", "MO": "Missouri", "MT": "Montana",
+  "NE": "Nebraska", "NV": "Nevada", "NH": "New Hampshire", "NJ": "New Jersey", "NM": "New Mexico",
+  "NY": "New York", "NC": "North Carolina", "ND": "North Dakota", "OH": "Ohio", "OK": "Oklahoma",
+  "OR": "Oregon", "PA": "Pennsylvania", "RI": "Rhode Island", "SC": "South Carolina", "SD": "South Dakota",
+  "TN": "Tennessee", "TX": "Texas", "UT": "Utah", "VT": "Vermont", "VA": "Virginia", "WA": "Washington",
+  "WV": "West Virginia", "WI": "Wisconsin", "WY": "Wyoming", "PR": "Puerto Rico", "VI": "U.S. Virgin Islands",
+  "GU": "Guam", "AS": "American Samoa", "MP": "Northern Mariana Islands"
+ }
+}

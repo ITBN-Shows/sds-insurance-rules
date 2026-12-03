@@ -1,0 +1,8 @@
+.watch-cache/
+watch_report.md
+watch_issue.md
+watch_out.txt
+issue_body.md
+alert_preview.html
+alerts/preview.html
+__pycache__/
