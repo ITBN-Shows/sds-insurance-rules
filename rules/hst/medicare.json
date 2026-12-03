@@ -1,0 +1,145 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "file_updated": "2026-12-03",
+ "last_checked": "2026-12-03",
+ "service": "hst",
+ "service_name": "Home sleep test",
+ "insurer_id": "medicare",
+ "insurer": "Medicare (traditional)",
+ "policy": "National Coverage Determination 240.4.1, Sleep Testing for OSA, plus the local LCD for the state",
+ "policy_number": "NCD 240.4.1",
+ "policy_date": "NCD from 2009-03-03; local LCD dates by state",
+ "source_url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=330",
+ "prior_auth": "Not required for traditional Medicare.",
+ "questions": {
+  "suspected_osa": {
+   "q": "Do the notes document symptoms or findings that suggest obstructive sleep apnea (e.g. snoring, witnessed pauses, daytime sleepiness)?",
+   "type": "yesno"
+  },
+  "f2f_eval": {
+   "q": "Did the treating clinician see the patient (in person or approved telehealth) and assess sleep apnea symptoms BEFORE the sleep test?",
+   "type": "yesno"
+  },
+  "no_hst_comorbidity": {
+   "q": "Does the patient have NONE of these: moderate-severe lung disease, nerve-muscle disease affecting breathing, congestive heart failure?",
+   "type": "yesno"
+  }
+ },
+ "criteria": [
+  {
+   "id": "signs",
+   "text": "Clinical signs and symptoms point to obstructive sleep apnea",
+   "field": "suspected_osa",
+   "op": "is_true",
+   "cite": "clinical signs and symptoms indicative of OSA",
+   "doc": "Visit note listing the sleep apnea symptoms and exam findings",
+   "fix": "Add the symptoms and exam findings (snoring, witnessed pauses, sleepiness, BMI, neck size) to the note.",
+   "keywords": [
+    "symptom",
+    "signs",
+    "indicative",
+    "pretest"
+   ],
+   "source_url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=330",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "eval",
+   "text": "Treating clinician evaluated the patient before the test (comprehensive sleep evaluation)",
+   "field": "f2f_eval",
+   "op": "is_true",
+   "cite": "performed in conjunction with a comprehensive sleep evaluation",
+   "doc": "Pre-test evaluation note, signed and dated before the test",
+   "fix": "Make sure the evaluation note is dated before the test and signed by the treating clinician.",
+   "keywords": [
+    "evaluation",
+    "face-to-face",
+    "face to face"
+   ],
+   "source_url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=330",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "comorb",
+   "text": "No condition that rules out a home test (moderate-severe lung disease, nerve-muscle disease, heart failure)",
+   "field": "no_hst_comorbidity",
+   "op": "is_true",
+   "cite": "Home sleep testing is not covered for persons with comorbidities",
+   "doc": "Problem list / note ruling these out",
+   "fix": "If one of these applies, request an in-lab study instead.",
+   "keywords": [
+    "comorbid",
+    "pulmonary",
+    "neuromuscular",
+    "heart failure"
+   ],
+   "source_url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=330",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "device",
+   "text": "Device and order: ordered by the treating clinician; device records 3+ channels including airflow (Type II, III or IV)",
+   "op": "manual",
+   "cite": "three or more channels, one of which is airflow",
+   "doc": "Signed order; test report naming the device type and channels",
+   "fix": "Use an FDA-cleared device with at least airflow, effort and oxygen channels.",
+   "keywords": [
+    "channel",
+    "airflow",
+    "order",
+    "device"
+   ],
+   "source_url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=330",
+   "last_updated": "2026-12-03"
+  }
+ ],
+ "documents": [
+  "Signed order from the treating clinician",
+  "Pre-test evaluation note with symptoms, BMI, neck size and exam",
+  "Home test report showing device type, channels and AHI/RDI",
+  "Interpreting doctor's signed report"
+ ],
+ "notes": [
+  "Traditional Medicare has no prior approval step for sleep tests; these rules decide whether the claim is paid.",
+  "From 1 Jan 2027 Medicare deleted the old home sleep test codes (95800, 95801, 95806, G0398, G0399, G0400); home tests are billed with the new device and reading codes 95843-95849 (CMS 2027 physician fee schedule file RVU27A). Requests and claims for 2027 dates should use the new codes.",
+  "Some LCDs (e.g. CGS, WPS) list who may interpret and which accreditations count; check your state's LCD below."
+ ],
+ "states": [
+  "*"
+ ],
+ "by_state": {
+  "IA": "Local rule: LCD L36839 (WPS, rev. 2025-06-26) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdId=36839. WPS: home tests only as part of a comprehensive sleep evaluation.",
+  "KS": "Local rule: LCD L36839 (WPS, rev. 2025-06-26) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdId=36839. WPS: home tests only as part of a comprehensive sleep evaluation.",
+  "MO": "Local rule: LCD L36839 (WPS, rev. 2025-06-26) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdId=36839. WPS: home tests only as part of a comprehensive sleep evaluation.",
+  "NE": "Local rule: LCD L36839 (WPS, rev. 2025-06-26) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdId=36839. WPS: home tests only as part of a comprehensive sleep evaluation.",
+  "IN": "Local rule: LCD L36839 (WPS, rev. 2025-06-26) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdId=36839. WPS: home tests only as part of a comprehensive sleep evaluation.",
+  "MI": "Local rule: LCD L36839 (WPS, rev. 2025-06-26) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdId=36839. WPS: home tests only as part of a comprehensive sleep evaluation.",
+  "FL": "Local rule: LCD L33405 (First Coast, rev. 2020-07-01) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdId=33405. First Coast also requires a face-to-face evaluation before testing that records an Epworth score, BMI, neck size and an airway/heart-lung exam.",
+  "PR": "Local rule: LCD L33405 (First Coast, rev. 2020-07-01) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdId=33405. First Coast also requires a face-to-face evaluation before testing that records an Epworth score, BMI, neck size and an airway/heart-lung exam.",
+  "VI": "Local rule: LCD L33405 (First Coast, rev. 2020-07-01) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdId=33405. First Coast also requires a face-to-face evaluation before testing that records an Epworth score, BMI, neck size and an airway/heart-lung exam.",
+  "AL": "Local rule: LCD L36593 (Palmetto GBA, rev. 2025-03-20) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdid=36593. Palmetto: home tests only for suspected obstructive apnea; in-lab studies must record 6 or more hours with sleep staged.",
+  "GA": "Local rule: LCD L36593 (Palmetto GBA, rev. 2025-03-20) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdid=36593. Palmetto: home tests only for suspected obstructive apnea; in-lab studies must record 6 or more hours with sleep staged.",
+  "TN": "Local rule: LCD L36593 (Palmetto GBA, rev. 2025-03-20) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdid=36593. Palmetto: home tests only for suspected obstructive apnea; in-lab studies must record 6 or more hours with sleep staged.",
+  "NC": "Local rule: LCD L36593 (Palmetto GBA, rev. 2025-03-20) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdid=36593. Palmetto: home tests only for suspected obstructive apnea; in-lab studies must record 6 or more hours with sleep staged.",
+  "SC": "Local rule: LCD L36593 (Palmetto GBA, rev. 2025-03-20) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdid=36593. Palmetto: home tests only for suspected obstructive apnea; in-lab studies must record 6 or more hours with sleep staged.",
+  "VA": "Local rule: LCD L36593 (Palmetto GBA, rev. 2025-03-20) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdid=36593. Palmetto: home tests only for suspected obstructive apnea; in-lab studies must record 6 or more hours with sleep staged.",
+  "WV": "Local rule: LCD L36593 (Palmetto GBA, rev. 2025-03-20) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdid=36593. Palmetto: home tests only for suspected obstructive apnea; in-lab studies must record 6 or more hours with sleep staged.",
+  "KY": "Local rule: LCD L36902 (CGS, rev. 2026-03-05) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdId=36902. CGS: home tests only with a high pretest probability of moderate to severe obstructive apnea; more than one home test a year is not expected.",
+  "OH": "Local rule: LCD L36902 (CGS, rev. 2026-03-05) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdId=36902. CGS: home tests only with a high pretest probability of moderate to severe obstructive apnea; more than one home test a year is not expected.",
+  "CO": "Local rule: LCD L35050 (Novitas, rev. 2021-01-01) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdId=35050. Novitas covers home (Type III/IV) tests 'under special circumstances'; a negative home test in a high-risk patient should be followed by an in-lab study.",
+  "NM": "Local rule: LCD L35050 (Novitas, rev. 2021-01-01) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdId=35050. Novitas covers home (Type III/IV) tests 'under special circumstances'; a negative home test in a high-risk patient should be followed by an in-lab study.",
+  "OK": "Local rule: LCD L35050 (Novitas, rev. 2021-01-01) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdId=35050. Novitas covers home (Type III/IV) tests 'under special circumstances'; a negative home test in a high-risk patient should be followed by an in-lab study.",
+  "TX": "Local rule: LCD L35050 (Novitas, rev. 2021-01-01) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdId=35050. Novitas covers home (Type III/IV) tests 'under special circumstances'; a negative home test in a high-risk patient should be followed by an in-lab study.",
+  "AR": "Local rule: LCD L35050 (Novitas, rev. 2021-01-01) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdId=35050. Novitas covers home (Type III/IV) tests 'under special circumstances'; a negative home test in a high-risk patient should be followed by an in-lab study.",
+  "LA": "Local rule: LCD L35050 (Novitas, rev. 2021-01-01) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdId=35050. Novitas covers home (Type III/IV) tests 'under special circumstances'; a negative home test in a high-risk patient should be followed by an in-lab study.",
+  "MS": "Local rule: LCD L35050 (Novitas, rev. 2021-01-01) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdId=35050. Novitas covers home (Type III/IV) tests 'under special circumstances'; a negative home test in a high-risk patient should be followed by an in-lab study.",
+  "DE": "Local rule: LCD L35050 (Novitas, rev. 2021-01-01) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdId=35050. Novitas covers home (Type III/IV) tests 'under special circumstances'; a negative home test in a high-risk patient should be followed by an in-lab study.",
+  "DC": "Local rule: LCD L35050 (Novitas, rev. 2021-01-01) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdId=35050. Novitas covers home (Type III/IV) tests 'under special circumstances'; a negative home test in a high-risk patient should be followed by an in-lab study.",
+  "MD": "Local rule: LCD L35050 (Novitas, rev. 2021-01-01) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdId=35050. Novitas covers home (Type III/IV) tests 'under special circumstances'; a negative home test in a high-risk patient should be followed by an in-lab study.",
+  "NJ": "Local rule: LCD L35050 (Novitas, rev. 2021-01-01) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdId=35050. Novitas covers home (Type III/IV) tests 'under special circumstances'; a negative home test in a high-risk patient should be followed by an in-lab study.",
+  "PA": "Local rule: LCD L35050 (Novitas, rev. 2021-01-01) https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdId=35050. Novitas covers home (Type III/IV) tests 'under special circumstances'; a negative home test in a high-risk patient should be followed by an in-lab study.",
+  "*": "No state-specific Medicare sleep-test LCD was found for this state in our check; the national rule (NCD 240.4.1) applies. Confirm on the Medicare Coverage Database."
+ },
+ "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
+}

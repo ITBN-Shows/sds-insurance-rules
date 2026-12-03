@@ -1,14 +1,107 @@
 {
  "fetch_check": "SDS-RULES-OK-7Q4M",
- "schema_version": 1,
- "updated": "2026-11-20",
+ "schema_version": 2,
+ "updated": "2026-12-03",
  "base_url": "https://raw.githubusercontent.com/ITBN-Shows/sds-insurance-rules/main/",
+ "index": "rules/index.json",
  "files": [
   {
-   "treatment": "hgns",
-   "insurer_id": "medicare-lcd",
-   "path": "rules/hgns/medicare-lcd.json",
-   "last_checked": "2026-11-18"
+   "service": "hst",
+   "insurer": "medicare",
+   "path": "rules/hst/medicare.json",
+   "policy_date": "NCD from 2009-03-03; local LCD dates by state",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "service": "in-lab",
+   "insurer": "medicare",
+   "path": "rules/in-lab/medicare.json",
+   "policy_date": "NCD from 2009-03-03; local LCD dates by state",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "service": "pap",
+   "insurer": "medicare",
+   "path": "rules/pap/medicare.json",
+   "policy_date": "LCD rev. effective 2024-01-01; article A52467 rev. 2021-08-08",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "service": "hgns",
+   "insurer": "medicare",
+   "path": "rules/hgns/medicare.json",
+   "policy_date": "L38385 from 2020-03-15; others revised 2025-10 to 2026-04",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "service": "hgns",
+   "insurer": "medicare",
+   "path": "rules/hgns/medicare-palmetto.json",
+   "policy_date": "rev. 2026-05-14",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "service": "hst",
+   "insurer": "uhc",
+   "path": "rules/hst/uhc.json",
+   "policy_date": "2026-07-01",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "service": "in-lab",
+   "insurer": "uhc",
+   "path": "rules/in-lab/uhc.json",
+   "policy_date": "2026-07-01",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "service": "hgns",
+   "insurer": "uhc",
+   "path": "rules/hgns/uhc.json",
+   "policy_date": "2026-11-01",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "service": "hst",
+   "insurer": "carelon",
+   "path": "rules/hst/carelon.json",
+   "policy_date": "2026-11-15",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "service": "in-lab",
+   "insurer": "carelon",
+   "path": "rules/in-lab/carelon.json",
+   "policy_date": "2026-11-15",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "service": "pap",
+   "insurer": "carelon",
+   "path": "rules/pap/carelon.json",
+   "policy_date": "2026-11-15",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "service": "hgns",
+   "insurer": "anthem",
+   "path": "rules/hgns/anthem.json",
+   "policy_date": "published 2025-10-01 (last review 2025-08-07)",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "service": "hgns",
+   "insurer": "cigna",
+   "path": "rules/hgns/cigna.json",
+   "policy_date": "2026-06-15 (next review 2026-12-15)",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "service": "in-lab",
+   "insurer": "ambetter",
+   "path": "rules/in-lab/ambetter.json",
+   "policy_date": "last revised 2025-10",
+   "last_checked": "2026-12-03"
   }
  ]
 }

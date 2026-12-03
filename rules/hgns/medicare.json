@@ -1,0 +1,270 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "file_updated": "2026-12-03",
+ "last_checked": "2026-12-03",
+ "service": "hgns",
+ "service_name": "Inspire implant (hypoglossal nerve stimulation)",
+ "insurer_id": "medicare",
+ "insurer": "Medicare (traditional)",
+ "policy": "LCDs L38385 (Novitas), L38307 (CGS), L38387 (NGS), L38398 (First Coast), L38310 (Noridian), L38528 (WPS): same criteria",
+ "policy_number": "L38385 and others",
+ "policy_date": "L38385 from 2020-03-15; others revised 2025-10 to 2026-04",
+ "source_url": "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?LCDId=38385",
+ "prior_auth": "Not required for traditional Medicare, except in states in the WISeR pilot.",
+ "questions": {
+  "age": {
+   "q": "Patient's age in years (enter 90 if 90 or older)",
+   "type": "number"
+  },
+  "bmi": {
+   "q": "BMI (body mass index)",
+   "type": "number"
+  },
+  "test_months": {
+   "q": "Months between the qualifying sleep test and the first implant consult",
+   "type": "number"
+  },
+  "central_mixed_pct": {
+   "q": "Central + mixed apneas as a % of the total AHI",
+   "type": "number"
+  },
+  "ahi": {
+   "q": "AHI from the qualifying sleep test (breathing pauses + shallow breaths per hour; RDI/REI on a home test)",
+   "type": "number"
+  },
+  "pap_failed": {
+   "q": "CPAP failed or was not tolerated, as the rule text defines it?",
+   "type": "yesno"
+  },
+  "shared_decision": {
+   "q": "Is a shared decision-making conversation documented (patient and doctors agreed CPAP isn't working and discussed options)?",
+   "type": "yesno"
+  },
+  "dise_no_ccc": {
+   "q": "Does the sleep endoscopy (DISE: a camera look at the throat while sedated) show NO complete concentric (ring-shaped) collapse at the soft palate?",
+   "type": "yesno"
+  },
+  "anatomy_ok": {
+   "q": "Is there no anatomy that would stop the implant working (e.g. tonsils size 3 or 4)?",
+   "type": "yesno"
+  },
+  "no_contraindication": {
+   "q": "Do none of the policy's listed exclusions apply (see the rule text)?",
+   "type": "yesno"
+  }
+ },
+ "criteria": [
+  {
+   "id": "age",
+   "text": "Age 22 or older",
+   "field": "age",
+   "op": ">=",
+   "value": 22,
+   "cite": "22 years of age or older",
+   "keywords": [
+    "age"
+   ],
+   "source_url": "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?LCDId=38385",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "bmi",
+   "text": "BMI under 35",
+   "field": "bmi",
+   "op": "<",
+   "value": 35,
+   "cite": "less than 35 kg/m2",
+   "doc": "Current height, weight and BMI",
+   "fix": "Weight loss to get BMI under 35 before re-requesting.",
+   "keywords": [
+    "BMI",
+    "body mass"
+   ],
+   "source_url": "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?LCDId=38385",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "psg_time",
+   "text": "Sleep study (PSG) within 24 months of the first implant consult",
+   "field": "test_months",
+   "op": "<=",
+   "value": 24,
+   "cite": "within 24 months of first consultation",
+   "doc": "Dated sleep study report",
+   "fix": "Repeat the sleep study if it is older than 24 months.",
+   "keywords": [
+    "24 months",
+    "polysomnograph",
+    "PSG"
+   ],
+   "source_url": "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?LCDId=38385",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "central",
+   "text": "Central + mixed apneas under 25% of total AHI",
+   "field": "central_mixed_pct",
+   "op": "<",
+   "value": 25,
+   "cite": "less than 25% of the total AHI",
+   "doc": "Sleep study report with central and mixed counts",
+   "keywords": [
+    "central",
+    "mixed"
+   ],
+   "source_url": "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?LCDId=38385",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "ahi",
+   "text": "AHI 15 to 65 events per hour",
+   "field": "ahi",
+   "op": "between",
+   "min": 15,
+   "max": 65,
+   "cite": "15 to 65 events per hour",
+   "doc": "Sleep study report",
+   "keywords": [
+    "AHI",
+    "apnea-hypopnea"
+   ],
+   "source_url": "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?LCDId=38385",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "pap",
+   "text": "CPAP failure (AHI over 15 despite use) or intolerance (under 4 h a night, 5 nights a week, or machine returned)",
+   "field": "pap_failed",
+   "op": "is_true",
+   "doc": "CPAP download or notes showing failure, intolerance or a returned machine",
+   "fix": "Add the machine download and notes of mask/pressure changes tried.",
+   "keywords": [
+    "CPAP",
+    "PAP",
+    "intoleran",
+    "failure"
+   ],
+   "source_url": "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?LCDId=38385",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "sdm",
+   "text": "Shared decision-making between the patient and a sleep expert documented",
+   "field": "shared_decision",
+   "op": "is_true",
+   "doc": "Shared decision-making note",
+   "fix": "Add a note of the shared decision conversation.",
+   "keywords": [
+    "shared decision"
+   ],
+   "source_url": "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?LCDId=38385",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "dise",
+   "text": "No complete concentric collapse at the soft palate on sleep endoscopy (DISE)",
+   "field": "dise_no_ccc",
+   "op": "is_true",
+   "doc": "DISE report",
+   "keywords": [
+    "DISE",
+    "endoscopy",
+    "concentric"
+   ],
+   "source_url": "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?LCDId=38385",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "anatomy",
+   "text": "No other anatomy that would stop the device working (e.g. tonsils size 3 or 4)",
+   "field": "anatomy_ok",
+   "op": "is_true",
+   "doc": "Exam notes on tonsils and airway",
+   "keywords": [
+    "tonsil",
+    "anatom"
+   ],
+   "source_url": "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?LCDId=38385",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "contra",
+   "text": "None of the LCD's exclusions (e.g. nerve-muscle disease, hypoglossal nerve palsy, severe lung or heart disease, NYHA III-IV heart failure, heart attack or severe arrhythmia in last 6 months, uncontrolled blood pressure, pregnancy, can't use the remote)",
+   "field": "no_contraindication",
+   "op": "is_true",
+   "doc": "Notes ruling out each exclusion",
+   "keywords": [
+    "contraindicat",
+    "exclusion"
+   ],
+   "source_url": "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?LCDId=38385",
+   "last_updated": "2026-12-03"
+  }
+ ],
+ "documents": [
+  "Sleep study (PSG) report within 24 months of the first implant consult, with AHI and central + mixed %",
+  "CPAP download or notes showing failure, intolerance or a returned machine",
+  "Shared decision-making note",
+  "DISE report; the person doing DISE must hold the device maker's certification",
+  "Exam notes on tonsils and airway, and notes ruling out each exclusion",
+  "Surgeon: ENT with documented device training",
+  "Current height, weight and BMI"
+ ],
+ "notes": [
+  "WPS (L38528: IA, KS, MO, NE, IN, MI) also wants shared decision-making documented by both the referring and implanting doctor.",
+  "Medicare's prior-authorisation pilot (WISeR) covers this implant in some states; check whether yours is included."
+ ],
+ "states": [
+  "CO",
+  "NM",
+  "OK",
+  "TX",
+  "AR",
+  "LA",
+  "MS",
+  "DE",
+  "DC",
+  "MD",
+  "NJ",
+  "PA",
+  "KY",
+  "OH",
+  "IL",
+  "MN",
+  "WI",
+  "CT",
+  "ME",
+  "MA",
+  "NH",
+  "NY",
+  "RI",
+  "VT",
+  "FL",
+  "PR",
+  "VI",
+  "CA",
+  "HI",
+  "NV",
+  "AK",
+  "ID",
+  "OR",
+  "WA",
+  "AZ",
+  "MT",
+  "ND",
+  "SD",
+  "UT",
+  "WY",
+  "AS",
+  "GU",
+  "MP",
+  "IA",
+  "KS",
+  "MO",
+  "NE",
+  "IN",
+  "MI"
+ ],
+ "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
+}

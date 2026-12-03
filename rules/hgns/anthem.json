@@ -1,0 +1,119 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "file_updated": "2026-12-03",
+ "last_checked": "2026-12-03",
+ "service": "hgns",
+ "service_name": "Inspire implant (hypoglossal nerve stimulation)",
+ "insurer_id": "anthem",
+ "insurer": "Anthem Blue Cross (Elevance)",
+ "policy": "Medical Policy SURG.00129, Oral, Pharyngeal and Maxillofacial Surgical Treatment for OSA or Snoring (HNS section)",
+ "policy_number": "SURG.00129",
+ "policy_date": "published 2025-10-01 (last review 2025-08-07)",
+ "source_url": "https://www.anthem.com/medpolicies/abc/active/mp_pw_a050503.html",
+ "prior_auth": "Check Anthem's prior authorization list for the patient's plan.",
+ "questions": {
+  "ahi": {
+   "q": "AHI from the qualifying sleep test (breathing pauses + shallow breaths per hour; RDI/REI on a home test)",
+   "type": "number"
+  },
+  "central_mixed_pct": {
+   "q": "Central + mixed apneas as a % of the total AHI",
+   "type": "number"
+  },
+  "bmi": {
+   "q": "BMI (body mass index)",
+   "type": "number"
+  },
+  "pap_failed": {
+   "q": "CPAP failed or was not tolerated, as the rule text defines it?",
+   "type": "yesno"
+  },
+  "dise_no_ccc": {
+   "q": "Does the sleep endoscopy (DISE: a camera look at the throat while sedated) show NO complete concentric (ring-shaped) collapse at the soft palate?",
+   "type": "yesno"
+  }
+ },
+ "criteria": [
+  {
+   "id": "ahi",
+   "text": "AHI (or RDI) 15 to 65",
+   "field": "ahi",
+   "op": "between",
+   "min": 15,
+   "max": 65,
+   "doc": "Sleep study report",
+   "keywords": [
+    "AHI"
+   ],
+   "source_url": "https://www.anthem.com/medpolicies/abc/active/mp_pw_a050503.html",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "central",
+   "text": "Central or mixed apneas under 25% of total AHI",
+   "field": "central_mixed_pct",
+   "op": "<",
+   "value": 25,
+   "doc": "Sleep study report",
+   "keywords": [
+    "central"
+   ],
+   "source_url": "https://www.anthem.com/medpolicies/abc/active/mp_pw_a050503.html",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "bmi",
+   "text": "BMI 32 or under",
+   "field": "bmi",
+   "op": "<=",
+   "value": 32,
+   "doc": "Current height, weight and BMI",
+   "keywords": [
+    "BMI"
+   ],
+   "source_url": "https://www.anthem.com/medpolicies/abc/active/mp_pw_a050503.html",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "pap",
+   "text": "PAP failure (AHI over 15 while using PAP over 4 h a night on at least 70% of nights) or intolerance despite adjustments over at least 1 month",
+   "field": "pap_failed",
+   "op": "is_true",
+   "cite": "Inability to tolerate CPAP despite adjustments over at least a 1 month period",
+   "doc": "PAP download or intolerance notes covering at least 1 month",
+   "keywords": [
+    "PAP",
+    "CPAP",
+    "intoleran",
+    "70%"
+   ],
+   "source_url": "https://www.anthem.com/medpolicies/abc/active/mp_pw_a050503.html",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "dise",
+   "text": "No complete concentric collapse at the soft palate on DISE",
+   "field": "dise_no_ccc",
+   "op": "is_true",
+   "doc": "DISE report",
+   "keywords": [
+    "DISE",
+    "concentric"
+   ],
+   "source_url": "https://www.anthem.com/medpolicies/abc/active/mp_pw_a050503.html",
+   "last_updated": "2026-12-03"
+  }
+ ],
+ "documents": [
+  "Sleep study report with AHI and central + mixed %",
+  "PAP download or 1+ month of intolerance notes",
+  "DISE report",
+  "Current height, weight and BMI"
+ ],
+ "notes": [
+  "The policy page lists further exclusions; check the policy before sending.",
+  "Anthem runs state-specific sites; this is the policy at the link shown."
+ ],
+ "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
+}

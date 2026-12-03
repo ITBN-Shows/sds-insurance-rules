@@ -1,0 +1,163 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "file_updated": "2026-12-03",
+ "last_checked": "2026-12-03",
+ "service": "hst",
+ "service_name": "Home sleep test",
+ "insurer_id": "carelon",
+ "insurer": "Carelon Medical Benefits Management (reviews for Anthem/Elevance and other plans)",
+ "policy": "Carelon Clinical Appropriateness Guideline: Sleep Disorder Management (SDM01-1126.1-v2)",
+ "policy_number": "SDM01-1126.1-v2",
+ "policy_date": "2026-11-15",
+ "source_url": "https://guidelines.carelonmedicalbenefitsmanagement.com/sleep-disorder-management-2026-11-15/",
+ "prior_auth": "Usually yes: Carelon reviews sleep tests and CPAP for plans that use it. Check the plan's prior authorization list.",
+ "questions": {
+  "age": {
+   "q": "Patient's age in years (enter 90 if 90 or older)",
+   "type": "number"
+  },
+  "observed_apneas": {
+   "q": "Has someone seen the patient stop breathing in their sleep?",
+   "type": "yesno"
+  },
+  "sx_sleepy": {
+   "q": "Daytime sleepiness documented (e.g. Epworth over 10, unplanned napping, sleepiness that gets in the way of daily life)?",
+   "type": "yesno"
+  },
+  "sx_snore_gasp": {
+   "q": "Habitual snoring, or waking up gasping or choking?",
+   "type": "yesno"
+  },
+  "sx_resistant_htn": {
+   "q": "High blood pressure needing 3 or more medicines?",
+   "type": "yesno"
+  },
+  "sx_obesity_neck": {
+   "q": "BMI over 30, or neck over 17 in (men) / 16 in (women)?",
+   "type": "yesno"
+  },
+  "sx_airway": {
+   "q": "Face/jaw or upper-airway soft-tissue problem (e.g. large tonsils/adenoids) or nerve-muscle disease?",
+   "type": "yesno"
+  },
+  "cardio_history": {
+   "q": "Past stroke (over 30 days ago), mini-stroke (TIA), coronary artery disease, or sustained fast/slow heart rhythm problem?",
+   "type": "yesno"
+  },
+  "unexplained_cardiac": {
+   "q": "Unexplained right heart failure, high red cell count (polycythemia), lung high blood pressure, or rhythm problems only during sleep?",
+   "type": "yesno"
+  },
+  "hsat_contraindication": {
+   "q": "Does ANY of the reasons listed in the rule text apply that make a home test unsuitable?",
+   "type": "yesno"
+  }
+ },
+ "criteria": [
+  {
+   "id": "adult",
+   "text": "Adult (18 or older); home tests are not for age 17 or under",
+   "field": "age",
+   "op": ">=",
+   "value": 18,
+   "keywords": [
+    "age",
+    "pediatric"
+   ],
+   "source_url": "https://guidelines.carelonmedicalbenefitsmanagement.com/sleep-disorder-management-2026-11-15/",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "suspect",
+   "text": "Suspected obstructive apnea, by ONE of: witnessed breathing pauses; OR 2 of these 5 (daytime sleepiness/Epworth over 10; habitual snoring or gasping; blood pressure needing 3+ medicines; BMI over 30 or large neck; airway/face anatomy problem or nerve-muscle disease); OR past stroke/TIA/coronary disease/rhythm problem plus 1 of the 5; OR unexplained right heart failure, polycythemia, lung hypertension or sleep-only rhythm problems",
+   "op": "any_of",
+   "conds": [
+    {
+     "field": "observed_apneas",
+     "op": "is_true"
+    },
+    {
+     "op": "count_true",
+     "fields": [
+      "sx_sleepy",
+      "sx_snore_gasp",
+      "sx_resistant_htn",
+      "sx_obesity_neck",
+      "sx_airway"
+     ],
+     "min": 2
+    },
+    {
+     "op": "all_of",
+     "conds": [
+      {
+       "field": "cardio_history",
+       "op": "is_true"
+      },
+      {
+       "op": "count_true",
+       "fields": [
+        "sx_sleepy",
+        "sx_snore_gasp",
+        "sx_resistant_htn",
+        "sx_obesity_neck",
+        "sx_airway"
+       ],
+       "min": 1
+      }
+     ]
+    },
+    {
+     "field": "unexplained_cardiac",
+     "op": "is_true"
+    }
+   ],
+   "cite": "Epworth sleepiness scale score greater than 10",
+   "doc": "Visit note listing these findings",
+   "fix": "Document each finding (Epworth score, BMI/neck, blood pressure medicines, witnessed pauses).",
+   "keywords": [
+    "suspected",
+    "symptom",
+    "Epworth",
+    "snoring"
+   ],
+   "source_url": "https://guidelines.carelonmedicalbenefitsmanagement.com/sleep-disorder-management-2026-11-15/",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "no_contra",
+   "text": "None of the reasons that make a home test unsuitable (if one applies, request an in-lab study instead)",
+   "field": "hsat_contraindication",
+   "op": "is_false",
+   "keywords": [
+    "contraindication"
+   ],
+   "source_url": "https://guidelines.carelonmedicalbenefitsmanagement.com/sleep-disorder-management-2026-11-15/",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "device",
+   "text": "Type II or III device (Type IV is not covered)",
+   "op": "manual",
+   "cite": "not medically necessary in all clinical scenarios",
+   "doc": "Test report naming the device type",
+   "keywords": [
+    "Type IV",
+    "device",
+    "channel"
+   ],
+   "source_url": "https://guidelines.carelonmedicalbenefitsmanagement.com/sleep-disorder-management-2026-11-15/",
+   "last_updated": "2026-12-03"
+  }
+ ],
+ "documents": [
+  "Visit note with symptoms and findings (Epworth, BMI/neck, blood pressure medicines, history)"
+ ],
+ "notes": [
+  "Severity bands Carelon uses: mild AHI 5-14, moderate 15-30, severe over 30.",
+  "From 1 Jan 2027 Medicare deleted the old home sleep test codes (95800, 95801, 95806, G0398, G0399, G0400); home tests are billed with the new device and reading codes 95843-95849 (CMS 2027 physician fee schedule file RVU27A). Requests and claims for 2027 dates should use the new codes.",
+  "Approval dates can differ by health plan; check the plan's own page. Reasons a home test is unsuitable: age 17 or under; COPD with FEV1/FVC 0.7 or less and FEV1 under 80%; heart failure NYHA III-IV, or past VF/sustained VT without a defibrillator; can't apply the kit without help; suspected central apnea, narcolepsy, idiopathic hypersomnia, parasomnia, night seizures or limb movement disorder; 2 failed/poor home test nights, or a home test that missed apnea despite ongoing suspicion; on oxygen; stroke in the last 30 days; long-term opioids that can't be stopped; BMI over 33 with bicarbonate over 28; obesity hypoventilation."
+ ],
+ "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
+}

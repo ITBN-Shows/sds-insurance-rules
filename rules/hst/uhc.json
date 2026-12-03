@@ -1,0 +1,64 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "file_updated": "2026-12-03",
+ "last_checked": "2026-12-03",
+ "service": "hst",
+ "service_name": "Home sleep test",
+ "insurer_id": "uhc",
+ "insurer": "UnitedHealthcare (commercial and Individual Exchange)",
+ "policy": "Medical Policy 2026T0334SS, Sleep Studies",
+ "policy_number": "2026T0334SS",
+ "policy_date": "2026-07-01",
+ "source_url": "https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-medical-drug/sleep-studies.pdf",
+ "prior_auth": "Check UHC's prior authorization list for the patient's plan; the policy itself does not say.",
+ "questions": {
+  "age": {
+   "q": "Patient's age in years (enter 90 if 90 or older)",
+   "type": "number"
+  },
+  "suspected_osa": {
+   "q": "Do the notes document symptoms or findings that suggest obstructive sleep apnea (e.g. snoring, witnessed pauses, daytime sleepiness)?",
+   "type": "yesno"
+  }
+ },
+ "criteria": [
+  {
+   "id": "adult",
+   "text": "Adult (18 or older)",
+   "field": "age",
+   "op": ">=",
+   "value": 18,
+   "cite": "evaluating adults with suspected Obstructive Sleep Apnea",
+   "keywords": [
+    "adult"
+   ],
+   "source_url": "https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-medical-drug/sleep-studies.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "signs",
+   "text": "Obstructive sleep apnea is suspected",
+   "field": "suspected_osa",
+   "op": "is_true",
+   "cite": "evaluating adults with suspected Obstructive Sleep Apnea",
+   "doc": "Visit note with symptoms",
+   "fix": "Document the symptoms in the note.",
+   "keywords": [
+    "suspected",
+    "symptom"
+   ],
+   "source_url": "https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-medical-drug/sleep-studies.pdf",
+   "last_updated": "2026-12-03"
+  }
+ ],
+ "documents": [
+  "Visit note with the sleep apnea symptoms",
+  "Home test report"
+ ],
+ "notes": [
+  "If the home test is negative or inconclusive, UHC wants an in-lab study next, not a second home test.",
+  "From 1 Jan 2027 Medicare deleted the old home sleep test codes (95800, 95801, 95806, G0398, G0399, G0400); home tests are billed with the new device and reading codes 95843-95849 (CMS 2027 physician fee schedule file RVU27A). Requests and claims for 2027 dates should use the new codes."
+ ],
+ "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
+}

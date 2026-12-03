@@ -1,0 +1,136 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "file_updated": "2026-12-03",
+ "last_checked": "2026-12-03",
+ "service": "hgns",
+ "service_name": "Inspire implant (hypoglossal nerve stimulation)",
+ "insurer_id": "cigna",
+ "insurer": "Cigna (commercial)",
+ "policy": "Medical Coverage Policy 0158, Surgical Treatments for OSA (Inspire)",
+ "policy_number": "0158",
+ "policy_date": "2026-06-15 (next review 2026-12-15)",
+ "source_url": "https://static.cigna.com/assets/chcp/pdf/coveragePolicies/medical/mm_0158_coveragepositioncriteria_obstructive_sleep_apnea_diag_trtment_svc.pdf",
+ "prior_auth": "Yes: Cigna sleep services go through Evernorth/eviCore review.",
+ "questions": {
+  "age": {
+   "q": "Patient's age in years (enter 90 if 90 or older)",
+   "type": "number"
+  },
+  "ahi": {
+   "q": "AHI from the qualifying sleep test (breathing pauses + shallow breaths per hour; RDI/REI on a home test)",
+   "type": "number"
+  },
+  "bmi": {
+   "q": "BMI (body mass index)",
+   "type": "number"
+  },
+  "central_mixed_pct": {
+   "q": "Central + mixed apneas as a % of the total AHI",
+   "type": "number"
+  },
+  "dise_no_ccc": {
+   "q": "Does the sleep endoscopy (DISE: a camera look at the throat while sedated) show NO complete concentric (ring-shaped) collapse at the soft palate?",
+   "type": "yesno"
+  },
+  "pap_failed": {
+   "q": "CPAP failed or was not tolerated, as the rule text defines it?",
+   "type": "yesno"
+  }
+ },
+ "criteria": [
+  {
+   "id": "age",
+   "text": "Age 18 or older (Inspire)",
+   "field": "age",
+   "op": ">=",
+   "value": 18,
+   "keywords": [
+    "age"
+   ],
+   "source_url": "https://static.cigna.com/assets/chcp/pdf/coveragePolicies/medical/mm_0158_coveragepositioncriteria_obstructive_sleep_apnea_diag_trtment_svc.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "ahi",
+   "text": "AHI 15 to 100 on a sleep study (Inspire)",
+   "field": "ahi",
+   "op": "between",
+   "min": 15,
+   "max": 100,
+   "doc": "Sleep study report",
+   "keywords": [
+    "AHI"
+   ],
+   "source_url": "https://static.cigna.com/assets/chcp/pdf/coveragePolicies/medical/mm_0158_coveragepositioncriteria_obstructive_sleep_apnea_diag_trtment_svc.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "bmi",
+   "text": "BMI 40 or under (Inspire)",
+   "field": "bmi",
+   "op": "<=",
+   "value": 40,
+   "doc": "Current height, weight and BMI",
+   "keywords": [
+    "BMI"
+   ],
+   "source_url": "https://static.cigna.com/assets/chcp/pdf/coveragePolicies/medical/mm_0158_coveragepositioncriteria_obstructive_sleep_apnea_diag_trtment_svc.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "central",
+   "text": "Central + mixed apneas 25% or less of total AHI",
+   "field": "central_mixed_pct",
+   "op": "<=",
+   "value": 25,
+   "doc": "Sleep study report",
+   "keywords": [
+    "central"
+   ],
+   "source_url": "https://static.cigna.com/assets/chcp/pdf/coveragePolicies/medical/mm_0158_coveragepositioncriteria_obstructive_sleep_apnea_diag_trtment_svc.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "dise",
+   "text": "No complete concentric collapse at the soft palate on DISE",
+   "field": "dise_no_ccc",
+   "op": "is_true",
+   "cite": "absence of a complete concentric collapse at the soft palate level",
+   "doc": "DISE report",
+   "keywords": [
+    "DISE",
+    "concentric"
+   ],
+   "source_url": "https://static.cigna.com/assets/chcp/pdf/coveragePolicies/medical/mm_0158_coveragepositioncriteria_obstructive_sleep_apnea_diag_trtment_svc.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "pap",
+   "text": "PAP failure (AHI 15+ despite use), intolerance (can't use over 4 h a night, 5 nights a week) or unwillingness (e.g. returned the machine)",
+   "field": "pap_failed",
+   "op": "is_true",
+   "cite": "inability to use PAP > 4 hours of use per night, 5 nights per week",
+   "doc": "PAP records or notes",
+   "keywords": [
+    "PAP",
+    "CPAP",
+    "intoleran",
+    "unwilling"
+   ],
+   "source_url": "https://static.cigna.com/assets/chcp/pdf/coveragePolicies/medical/mm_0158_coveragepositioncriteria_obstructive_sleep_apnea_diag_trtment_svc.pdf",
+   "last_updated": "2026-12-03"
+  }
+ ],
+ "documents": [
+  "Sleep study report with AHI and central + mixed %",
+  "PAP usage records or notes",
+  "DISE report",
+  "Current height, weight and BMI"
+ ],
+ "notes": [
+  "For the Genio device Cigna uses age 22+, AHI 15-65 and BMI 32 or under.",
+  "Cigna's sleep test and CPAP rules sit in a separate eviCore guideline that we could not read yet."
+ ],
+ "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
+}
