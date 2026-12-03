@@ -12,7 +12,8 @@
   "medicare": {
    "name": "Medicare (traditional)",
    "uses": {},
-   "plan_type": "medicare"
+   "plan_type": "medicare",
+   "policy_index": "https://www.cms.gov/medicare-coverage-database/search.aspx"
   },
   "medicare-advantage": {
    "name": "Medicare Advantage plan",
@@ -20,13 +21,15 @@
     "*": "medicare"
    },
    "plan_type": "medicare-advantage",
+   "policy_index": "https://www.cms.gov/medicare-coverage-database/search.aspx",
    "notes": [
     "Medicare Advantage plans must cover what traditional Medicare covers, but many use their own criteria and prior approval. Check the plan's own policy; these are the traditional Medicare rules for the state."
    ]
   },
   "uhc": {
    "name": "UnitedHealthcare (commercial / Exchange)",
-   "uses": {}
+   "uses": {},
+   "policy_index": "https://www.uhcprovider.com/en/policies-protocols/commercial-policies/commercial-medical-drug-policies.html"
   },
   "anthem": {
    "name": "Anthem / Elevance",
@@ -35,6 +38,7 @@
     "in-lab": "carelon",
     "pap": "carelon"
    },
+   "policy_index": "https://guidelines.carelonmedicalbenefitsmanagement.com/",
    "notes": [
     "Anthem sleep tests and CPAP are reviewed by Carelon; check that the patient's Anthem plan uses Carelon."
    ]
@@ -46,18 +50,21 @@
     "in-lab": "carelon",
     "pap": "carelon"
    },
+   "policy_index": "https://medpolicy.ibx.com/",
    "notes": [
     "IBX posts Carelon's Sleep Disorder Management guideline on its policy site; check the plan's own page for its dates."
    ]
   },
   "cigna": {
    "name": "Cigna (commercial)",
-   "uses": {}
+   "uses": {},
+   "policy_index": "https://www.evicore.com/cigna"
   },
   "ambetter": {
    "name": "Ambetter / Centene",
    "uses": {},
-   "plan_type": "individual"
+   "plan_type": "individual",
+   "policy_index": "https://ambetterhealth.com/en/employers/pharmacy-resources/clinical-payment-policies"
   }
  },
  "files": [
@@ -227,6 +234,13 @@
    "service": "in-lab",
    "insurer": "cigna",
    "path": "rules/in-lab/cigna.json",
+   "states": [],
+   "policy_date": "effective 2026-11-05"
+  },
+  {
+   "service": "pap",
+   "insurer": "cigna",
+   "path": "rules/pap/cigna.json",
    "states": [],
    "policy_date": "effective 2026-11-05"
   },

@@ -111,6 +111,13 @@
    "last_checked": "2026-12-03"
   },
   {
+   "service": "pap",
+   "insurer": "cigna",
+   "path": "rules/pap/cigna.json",
+   "policy_date": "effective 2026-11-05",
+   "last_checked": "2026-12-03"
+  },
+  {
    "service": "in-lab",
    "insurer": "ambetter",
    "path": "rules/in-lab/ambetter.json",
