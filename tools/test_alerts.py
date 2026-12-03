@@ -75,13 +75,14 @@ class TestBuild(unittest.TestCase):
         self.assertIn("3 updates", subject)
         self.assertEqual(preview, "Headline 1")
         self.assertIn("{% assign sds_state = subscriber.state | strip | upcase %}", html)
-        self.assertIn('{% if sds_state == "AR" %}', html)
-        self.assertIn('{% elsif sds_state == "TX" %}', html)
-        tx = html.split('{% elsif sds_state == "TX" %}')[1].split("{% elsif")[0]
-        self.assertIn("BCBS Texas", tx)
-        self.assertIn("Medicare", tx)
-        self.assertNotIn("Headline 1", tx)  # national items are not repeated per state
-        self.assertEqual(html.count("{% endif %}"), 1)
+        self.assertIn('{% assign sds_changed = "AR,CO,LA,MS,NM,OK,TX" | split: "," %}', html)
+        self.assertIn('{% assign sds_e0 = "AR,CO,LA,MS,NM,OK,TX" | split: "," %}', html)
+        self.assertIn('{% assign sds_e1 = "TX" | split: "," %}', html)
+        self.assertEqual(html.count("Headline 2"), 1)  # each change written once
+        local = html.split("Your state")[1]
+        self.assertNotIn("Headline 1", local)  # national items are not repeated per state
+        self.assertIn("{% unless sds_changed contains sds_state %}", local)
+        self.assertEqual(html.count("{% if"), html.count("{% endif %}"))
         self.assertIn("sleep-show.com", html)
 
     def test_render_with_only_national(self):

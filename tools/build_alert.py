@@ -90,6 +90,9 @@ def render_entry(e):
     return "\n".join(parts)
 
 
+NO_STATE = "<p>Tell us your state to see local Medicare and insurer changes: just reply to this email with it.</p>"
+
+
 def render(entries, cfg, macs, names, skills, today):
     national = [e for e in entries if entry_states(e, macs) == ["*"]]
     by_state = {}
@@ -111,22 +114,24 @@ def render(entries, cfg, macs, names, skills, today):
     out += [render_entry(e) for e in national] or ["<p>No national changes this week.</p>"]
     out.append('<h2 style="margin:24px 0 4px">Your state</h2>')
     out.append(f'{{% assign sds_state = subscriber.{field} | strip | upcase %}}')
-    if by_state:
-        first = True
-        for s in sorted(by_state):
-            tag = "if" if first else "elsif"
-            first = False
-            out.append(f'{{% {tag} sds_state == "{s}" %}}')
-            out.append(f"<p>Changes for {esc(names[s])} (Medicare contractor and local insurers):</p>")
-            out += [render_entry(e) for e in by_state[s]]
-        out.append('{% elsif sds_state == blank %}')
-        out.append("<p>Tell us your state to see local Medicare and insurer changes: just reply to this email with it.</p>")
-        out.append("{% else %}")
+    local = [e for e in entries if entry_states(e, macs) != ["*"]]
+    if local:
+        # Each local change is written once and shown to readers whose state is in its list.
+        all_states = sorted(by_state)
+        out.append(f'{{% assign sds_changed = "{",".join(all_states)}" | split: "," %}}')
+        for i, e in enumerate(local):
+            out.append(f'{{% assign sds_e{i} = "{",".join(entry_states(e, macs))}" | split: "," %}}')
+            out.append(f"{{% if sds_e{i} contains sds_state %}}")
+            out.append(render_entry(e))
+            out.append("{% endif %}")
+        out.append("{% if sds_state == blank %}")
+        out.append(NO_STATE)
+        out.append("{% else %}{% unless sds_changed contains sds_state %}")
         out.append("<p>No changes for your state this week.</p>")
-        out.append("{% endif %}")
+        out.append("{% endunless %}{% endif %}")
     else:
-        out.append('{% if sds_state == blank %}')
-        out.append("<p>Tell us your state to see local Medicare and insurer changes: just reply to this email with it.</p>")
+        out.append("{% if sds_state == blank %}")
+        out.append(NO_STATE)
         out.append("{% else %}")
         out.append("<p>No changes for your state this week.</p>")
         out.append("{% endif %}")
