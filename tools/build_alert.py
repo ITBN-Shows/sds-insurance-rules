@@ -2,7 +2,8 @@
 """Build the weekly rule-change alert email from alerts/changes.json and save it as a Kit broadcast DRAFT.
 
 Each email has a national section (changes for every state) and a "Your state" section that Kit fills in per
-reader from the subscriber's `state` custom field (two-letter code), using Liquid. Medicare local changes are
+reader from the subscriber's `state` custom field (two-letter code), using Liquid. Readers whose `country`
+field is set to anything but "United States" get a one-line note instead. Medicare local changes are
 listed under every state their Medicare contractor (MAC) covers (alerts/state_mac.json).
 
 Usage:
@@ -90,6 +91,8 @@ def render_entry(e):
     return "\n".join(parts)
 
 
+NON_US = ("<p>State-by-state changes cover the US only. The changes above are for US insurers and Medicare, "
+          "so they may not apply where you work.</p>")
 NO_STATE = "<p>Tell us your state to see local Medicare and insurer changes: just reply to this email with it.</p>"
 
 
@@ -114,6 +117,10 @@ def render(entries, cfg, macs, names, skills, today):
     out += [render_entry(e) for e in national] or ["<p>No national changes this week.</p>"]
     out.append('<h2 style="margin:24px 0 4px">Your state</h2>')
     out.append(f'{{% assign sds_state = subscriber.{field} | strip | upcase %}}')
+    out.append('{% assign sds_country = subscriber.country | strip %}')
+    out.append('{% if sds_country != blank and sds_country != "United States" %}')
+    out.append(NON_US)
+    out.append("{% else %}")
     local = [e for e in entries if entry_states(e, macs) != ["*"]]
     if local:
         # Each local change is written once and shown to readers whose state is in its list.
@@ -135,6 +142,7 @@ def render(entries, cfg, macs, names, skills, today):
         out.append("{% else %}")
         out.append("<p>No changes for your state this week.</p>")
         out.append("{% endif %}")
+    out.append("{% endif %}")
     out += [
         '<h2 style="margin:24px 0 4px">Check a case against the new rules</h2>',
         f'<p>Our free AI skills already use the latest rules: <strong>Prior Approvals</strong> checks a case and '
