@@ -36,6 +36,9 @@ Each skill fetches the latest file from this repository every time it runs. If i
 | `SOURCES.md` | Every official source read, with dates and known gaps |
 | `tools/validate.py` | Checks every file is complete (runs on every change) |
 | `tools/check_links.py` | Weekly: checks every policy link still opens and flags rules not re-checked for 120 days |
+| `tools/watch_sources.py` | Weekly: spots changes to the official policy pages and opens a review issue |
+| `alerts/` | The weekly rule-change alert email: change log, state-to-Medicare-contractor map, settings ([how it works](alerts/README.md)) |
+| `tools/build_alert.py` | Builds the alert email from `alerts/changes.json` and saves it as a Kit draft |
 
 ## How each rules file is built
 

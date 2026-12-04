@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+"""Build the weekly rule-change alert email from alerts/changes.json and save it as a Kit broadcast DRAFT.
+
+Each email has a national section (changes for every state) and a "Your state" section that Kit fills in per
+reader from the subscriber's `state` custom field (two-letter code), using Liquid. Medicare local changes are
+listed under every state their Medicare contractor (MAC) covers (alerts/state_mac.json).
+
+Usage:
+  python3 tools/build_alert.py --preview alerts/preview.html   # render only, no Kit calls
+  KIT_API_KEY=... python3 tools/build_alert.py --kit            # create or update the Kit draft
+
+With --kit:
+  1. Entries already in a broadcast that Kit has since sent (or scheduled) are marked "sent".
+  2. All unsent entries go into ONE draft. If last week's draft was never sent, it is updated in place.
+  3. Nothing is ever sent unless alerts/config.json has "auto_send": true (then it is scheduled for today
+     at auto_send_hour_utc, or one hour from now if that has passed).
+  4. alerts/changes.json is rewritten with each entry's status and broadcast id.
+Weeks with no unsent entries create no email.
+"""
+import argparse, datetime, html, json, os, sys, urllib.error, urllib.request
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+ALERTS = os.path.join(ROOT, "alerts")
+KIT = "https://api.kit.com/v4"
+SERVICES = {"hst": "Home sleep test", "in-lab": "In-lab sleep study", "pap": "CPAP",
+            "hgns": "Inspire implant", "all": "All sleep services"}
+
+
+def load(name):
+    with open(os.path.join(ALERTS, name)) as f:
+        return json.load(f)
+
+
+def esc(s):
+    """HTML-escape and neutralise Liquid tags, so entry text can't break the email."""
+    return html.escape(str(s or "")).replace("{{", "{ {").replace("{%", "{ %").replace("%}", "% }").replace("}}", "} }")
+
+
+def entry_states(e, macs):
+    """Two-letter states an entry applies to; ['*'] means every state."""
+    states = set(s.upper() for s in e.get("states", []))
+    for m in e.get("macs", []):
+        if m not in macs:
+            raise ValueError(f"{e.get('id')}: unknown MAC '{m}' (see alerts/state_mac.json)")
+        states.update(macs[m])
+    if "*" in states or not states:
+        return ["*"]
+    return sorted(states)
+
+
+def validate(entries, macs, names):
+    bad = []
+    seen = set()
+    for e in entries:
+        eid = e.get("id")
+        if not eid or eid in seen:
+            bad.append(f"entry id missing or repeated: {eid}")
+        seen.add(eid)
+        for k in ("date", "insurer", "service", "headline", "what_changed", "what_to_do", "source_url"):
+            if not e.get(k):
+                bad.append(f"{eid}: missing {k}")
+        if e.get("service") and e["service"] not in SERVICES:
+            bad.append(f"{eid}: unknown service {e['service']}")
+        if not str(e.get("source_url", "")).startswith("https://"):
+            bad.append(f"{eid}: source_url must be an https link to the official policy")
+        if "*" in e.get("states", []) and (e.get("macs") or len(e["states"]) > 1):
+            bad.append(f"{eid}: use either states ['*'] (every state) or a list of states/macs, not both")
+        if e.get("status", "new") not in ("new", "drafted", "sent"):
+            bad.append(f"{eid}: bad status {e.get('status')}")
+        try:
+            for s in entry_states(e, macs):
+                if s != "*" and s not in names:
+                    bad.append(f"{eid}: unknown state {s}")
+        except ValueError as x:
+            bad.append(str(x))
+    return bad
+
+
+def render_entry(e):
+    title = f"{esc(e['insurer'])}: {esc(SERVICES[e['service']])}"
+    parts = [f'<h3 style="margin:18px 0 4px">{title}</h3>',
+             f'<p style="margin:0 0 6px"><strong>{esc(e["headline"])}</strong></p>',
+             f'<p style="margin:0 0 6px"><strong>What changed:</strong> {esc(e["what_changed"])}</p>',
+             f'<p style="margin:0 0 6px"><strong>What to do:</strong> {esc(e["what_to_do"])}</p>']
+    meta = []
+    if e.get("effective"):
+        meta.append(f"Effective {esc(e['effective'])}.")
+    meta.append(f'<a href="{esc(e["source_url"])}">Read the official policy</a>')
+    parts.append(f'<p style="margin:0 0 12px;font-size:14px">{" ".join(meta)}</p>')
+    return "\n".join(parts)
+
+
+NO_STATE = "<p>Tell us your state to see local Medicare and insurer changes: just reply to this email with it.</p>"
+
+
+def render(entries, cfg, macs, names, skills, today):
+    national = [e for e in entries if entry_states(e, macs) == ["*"]]
+    by_state = {}
+    for e in entries:
+        st = entry_states(e, macs)
+        if st != ["*"]:
+            for s in st:
+                by_state.setdefault(s, []).append(e)
+    n = len(entries)
+    subject = f"Sleep insurance rule changes: {n} update{'s' if n != 1 else ''} this week"
+    preview = entries[0]["headline"] if entries else ""
+    field = cfg["kit_state_field"]
+    out = [
+        '<p>Hi {{ subscriber.first_name | default: "Doctor" }},</p>',
+        "<p>Here's what changed this week in insurer rules for sleep testing, CPAP and Inspire. "
+        "Every item links to the insurer's own published policy.</p>",
+        '<h2 style="margin:24px 0 4px">All states</h2>',
+    ]
+    out += [render_entry(e) for e in national] or ["<p>No national changes this week.</p>"]
+    out.append('<h2 style="margin:24px 0 4px">Your state</h2>')
+    out.append(f'{{% assign sds_state = subscriber.{field} | strip | upcase %}}')
+    local = [e for e in entries if entry_states(e, macs) != ["*"]]
+    if local:
+        # Each local change is written once and shown to readers whose state is in its list.
+        all_states = sorted(by_state)
+        out.append(f'{{% assign sds_changed = "{",".join(all_states)}" | split: "," %}}')
+        for i, e in enumerate(local):
+            out.append(f'{{% assign sds_e{i} = "{",".join(entry_states(e, macs))}" | split: "," %}}')
+            out.append(f"{{% if sds_e{i} contains sds_state %}}")
+            out.append(render_entry(e))
+            out.append("{% endif %}")
+        out.append("{% if sds_state == blank %}")
+        out.append(NO_STATE)
+        out.append("{% else %}{% unless sds_changed contains sds_state %}")
+        out.append("<p>No changes for your state this week.</p>")
+        out.append("{% endunless %}{% endif %}")
+    else:
+        out.append("{% if sds_state == blank %}")
+        out.append(NO_STATE)
+        out.append("{% else %}")
+        out.append("<p>No changes for your state this week.</p>")
+        out.append("{% endif %}")
+    out += [
+        '<h2 style="margin:24px 0 4px">Check a case against the new rules</h2>',
+        f'<p>Our free AI skills already use the latest rules: <strong>Prior Approvals</strong> checks a case and '
+        f'drafts the request letter, and <strong>Denial Appeals</strong> explains a refusal and drafts the appeal. '
+        f'<a href="{esc(skills["prior-approvals"]["download"])}">Get the latest downloads</a> '
+        f'(Prior Approvals v{esc(skills["prior-approvals"]["latest"])}, '
+        f'Denial Appeals v{esc(skills["denial-appeals"]["latest"])}).</p>',
+        '<p style="font-size:13px;color:#555">This is a plain-English summary from the Sleep Doctors Show, not legal, '
+        "medical or billing advice. The insurer decides coverage; always check the linked policy. "
+        f"Week of {today.isoformat()}.</p>",
+    ]
+    return subject, preview, "\n".join(out)
+
+
+class Kit:
+    def __init__(self, key):
+        self.key = key
+
+    def call(self, method, path, body=None, missing_ok=False):
+        data = json.dumps(body).encode() if body is not None else None
+        req = urllib.request.Request(KIT + path, data=data, method=method, headers={
+            "X-Kit-Api-Key": self.key, "Content-Type": "application/json", "Accept": "application/json",
+            "User-Agent": "sds-insurance-rules alert builder"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.loads(r.read() or b"{}")
+        except urllib.error.HTTPError as e:
+            if missing_ok and e.code == 404:
+                return {}
+            raise SystemExit(f"Kit API {method} {path} failed: {e.code} {e.read()[:500]!r}")
+
+    def status(self, bid):
+        try:
+            return self.call("GET", f"/broadcasts/{bid}", missing_ok=True)["broadcast"]["status"]
+        except KeyError:
+            return "missing"  # deleted in Kit: its entries go into a new draft
+
+    def save(self, bid, body):
+        if bid:
+            return self.call("PUT", f"/broadcasts/{bid}", body)["broadcast"]["id"]
+        return self.call("POST", "/broadcasts", body)["broadcast"]["id"]
+
+
+def send_time(cfg, now):
+    if not cfg.get("auto_send"):
+        return None
+    t = now.replace(hour=cfg.get("auto_send_hour_utc", 14), minute=0, second=0, microsecond=0)
+    if t <= now:
+        t = now + datetime.timedelta(hours=1)
+    return t.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def run(kit, changes, cfg, macs, names, skills, now):
+    """Update statuses from Kit, then create/update one draft. Returns (broadcast_id or None, log lines)."""
+    log = []
+    entries = changes["entries"]
+    status_cache = {}
+    for e in entries:
+        bid = e.get("broadcast_id")
+        if e.get("status") == "drafted" and bid and kit:
+            if bid not in status_cache:
+                status_cache[bid] = kit.status(bid)
+            if status_cache[bid] in ("completed", "sending", "scheduled"):
+                e["status"] = "sent"
+                e["sent_on"] = now.date().isoformat()
+                log.append(f"{e['id']}: sent in broadcast {bid}")
+    todo = [e for e in entries if e.get("status", "new") != "sent"]
+    if not todo:
+        log.append("No unsent changes: no email this week.")
+        return None, log
+    subject, preview, content = render(todo, cfg, macs, names, skills, now.date())
+    if not kit:
+        return None, log + [f"Preview only: {len(todo)} changes. Subject: {subject}"]
+    drafts = [b for b in status_cache if status_cache[b] == "draft"]
+    bid = drafts[0] if drafts else None
+    body = {
+        "subject": subject, "preview_text": preview, "content": content,
+        "description": f"SDS rule-change alert {now.date().isoformat()}",
+        "public": False, "published_at": None, "send_at": send_time(cfg, now),
+        "email_template_id": cfg["kit_email_template_id"], "email_address": cfg["kit_from_address"],
+        "subscriber_filter": [{"all": [{"type": "tag", "ids": [cfg["kit_tag_id"]]}], "any": None, "none": None}],
+    }
+    bid = kit.save(bid, body)
+    for e in todo:
+        e["status"] = "drafted"
+        e["broadcast_id"] = bid
+    log.append(f"{'Scheduled' if body['send_at'] else 'Draft saved'}: broadcast {bid}, {len(todo)} changes. "
+               "Review it in Kit under Send > Broadcasts.")
+    return bid, log
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--kit", action="store_true", help="create/update the Kit draft (needs KIT_API_KEY)")
+    ap.add_argument("--preview", help="write the email HTML (all unsent entries) to this file")
+    ap.add_argument("--check", action="store_true", help="only validate alerts/changes.json")
+    a = ap.parse_args(argv)
+    cfg, changes, mac = load("config.json"), load("changes.json"), load("state_mac.json")
+    names = mac["state_names"]
+    skills = json.load(open(os.path.join(ROOT, "rules", "index.json")))["skill_versions"]
+    bad = validate(changes["entries"], mac["macs"], names)
+    if bad:
+        print("Problems in alerts/changes.json:\n- " + "\n- ".join(bad))
+        return 1
+    if a.check:
+        print(f"OK: {len(changes['entries'])} change entries valid")
+        return 0
+    now = datetime.datetime.now(datetime.timezone.utc)
+    if a.preview:
+        todo = [e for e in changes["entries"] if e.get("status", "new") != "sent"]
+        subject, preview, content = render(todo, cfg, mac["macs"], names, skills, now.date())
+        with open(a.preview, "w") as f:
+            f.write(f"<!-- Subject: {html.escape(subject)} | Preview: {html.escape(preview)} -->\n{content}\n")
+        print(f"Preview written to {a.preview}: {len(todo)} changes")
+    if a.kit:
+        key = os.environ.get("KIT_API_KEY")
+        if not key:
+            print("KIT_API_KEY is not set: add it under the repo's Settings > Secrets and variables > Actions.")
+            return 1
+        bid, log = run(Kit(key), changes, cfg, mac["macs"], names, skills, now)
+        print("\n".join(log))
+        with open(os.path.join(ALERTS, "changes.json"), "w") as f:
+            json.dump(changes, f, indent=1)
+            f.write("\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

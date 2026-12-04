@@ -1,0 +1,4 @@
+{
+ "about": "One entry per rule change doctors should know about. Written when a rules file is updated. The weekly alert email is built from entries that are not yet sent. See alerts/README.md.",
+ "entries": []
+}
