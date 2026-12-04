@@ -2,7 +2,7 @@
 
 Doctors sign up on sleep-show.com (Kit form, tag **SDS Alerts**, with their state). Each week they get one
 email listing insurer rule changes for sleep testing, CPAP and Inspire: a national section plus a "Your state"
-section that Kit fills in for each reader.
+section that Kit fills in for each reader. Readers outside the US (Kit `country` field) get a one-line note instead of the state section.
 
 ## How a week works
 

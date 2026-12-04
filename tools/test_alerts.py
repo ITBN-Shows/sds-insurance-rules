@@ -85,6 +85,15 @@ class TestBuild(unittest.TestCase):
         self.assertEqual(html.count("{% if"), html.count("{% endif %}"))
         self.assertIn("sleep-show.com", html)
 
+    def test_non_us_readers_get_a_note(self):
+        es = [entry(1), entry(2, states=["TX"])]
+        _, _, html = B.render(es, CFG, MAC["macs"], MAC["state_names"], SKILLS, NOW.date())
+        local = html.split("Your state")[1]
+        self.assertIn('{% if sds_country != blank and sds_country != "United States" %}', local)
+        self.assertIn("cover the US only", local)
+        self.assertLess(local.index("cover the US only"), local.index("Headline 2"))
+        self.assertEqual(html.count("{% if"), html.count("{% endif %}"))
+
     def test_render_with_only_national(self):
         _, _, html = B.render([entry(1)], CFG, MAC["macs"], MAC["state_names"], SKILLS, NOW.date())
         self.assertIn("{% if sds_state == blank %}", html)
