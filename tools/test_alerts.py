@@ -132,6 +132,13 @@ class TestBuild(unittest.TestCase):
         self.assertIsNone(B.send_time(CFG, NOW))
         self.assertEqual(B.send_time(dict(CFG, auto_send=True), NOW), "2026-12-08T14:00:00Z")
 
+    def test_no_key_needed_when_nothing_to_send(self):
+        with mock.patch.dict(os.environ, {}, clear=True), \
+                mock.patch.object(B, "load", side_effect=lambda n: {"entries": []} if n == "changes.json" else json.load(open(os.path.join(ROOT, "alerts", n)))):
+            self.assertEqual(B.main(["--kit"]), 0)
+            with mock.patch.object(B, "load", side_effect=lambda n: {"entries": [entry(1)]} if n == "changes.json" else json.load(open(os.path.join(ROOT, "alerts", n)))):
+                self.assertEqual(B.main(["--kit"]), 1)
+
     def test_changes_file_is_valid(self):
         self.assertEqual(B.main(["--check"]), 0)
 
