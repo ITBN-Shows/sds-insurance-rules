@@ -251,6 +251,10 @@ def main(argv=None):
         print(f"Preview written to {a.preview}: {len(todo)} changes")
     if a.kit:
         key = os.environ.get("KIT_API_KEY")
+        pending = [e for e in changes["entries"] if e.get("status", "new") != "sent"]
+        if not pending:
+            print("No changes waiting to be emailed: nothing to draft.")
+            return 0
         if not key:
             print("KIT_API_KEY is not set: add it under the repo's Settings > Secrets and variables > Actions.")
             return 1
