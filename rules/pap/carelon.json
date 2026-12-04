@@ -124,14 +124,14 @@
  ],
  "skill_versions": {
   "prior-approvals": {
-   "latest": "1.0",
+   "latest": "1.1",
    "download": "https://sleep-show.com",
-   "what": ""
+   "what": "offers a ready-made request email when an insurer or treatment isn't covered"
   },
   "denial-appeals": {
-   "latest": "1.0",
+   "latest": "1.1",
    "download": "https://sleep-show.com",
-   "what": ""
+   "what": "offers a ready-made request email when an insurer or treatment isn't covered"
   }
  },
  "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."

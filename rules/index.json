@@ -4,14 +4,14 @@
  "updated": "2026-12-03",
  "skill_versions": {
   "prior-approvals": {
-   "latest": "1.0",
+   "latest": "1.1",
    "download": "https://sleep-show.com",
-   "what": ""
+   "what": "offers a ready-made request email when an insurer or treatment isn't covered"
   },
   "denial-appeals": {
-   "latest": "1.0",
+   "latest": "1.1",
    "download": "https://sleep-show.com",
-   "what": ""
+   "what": "offers a ready-made request email when an insurer or treatment isn't covered"
   }
  },
  "services": {
@@ -25,7 +25,14 @@
    "name": "Medicare (traditional)",
    "uses": {},
    "plan_type": "medicare",
-   "policy_index": "https://www.cms.gov/medicare-coverage-database/search.aspx"
+   "policy_index": "https://www.cms.gov/medicare-coverage-database/search.aspx",
+   "aliases": [
+    "Traditional Medicare",
+    "Original Medicare",
+    "Medicare Part B",
+    "Medicare fee-for-service",
+    "Medicare FFS"
+   ]
   },
   "medicare-advantage": {
    "name": "Medicare Advantage plan",
@@ -36,12 +43,26 @@
    "policy_index": "https://www.cms.gov/medicare-coverage-database/search.aspx",
    "notes": [
     "Medicare Advantage plans must cover what traditional Medicare covers, but many use their own criteria and prior approval. Check the plan's own policy; these are the traditional Medicare rules for the state."
+   ],
+   "aliases": [
+    "MA",
+    "MAPD",
+    "Medicare Advantage",
+    "Medicare Part C"
    ]
   },
   "uhc": {
    "name": "UnitedHealthcare (commercial / Exchange)",
    "uses": {},
-   "policy_index": "https://www.uhcprovider.com/en/policies-protocols/commercial-policies/commercial-medical-drug-policies.html"
+   "policy_index": "https://www.uhcprovider.com/en/policies-protocols/commercial-policies/commercial-medical-drug-policies.html",
+   "aliases": [
+    "UHC",
+    "United Healthcare",
+    "United",
+    "UnitedHealth",
+    "UHC commercial",
+    "UHC Exchange"
+   ]
   },
   "anthem": {
    "name": "Anthem / Elevance",
@@ -53,6 +74,13 @@
    "policy_index": "https://guidelines.carelonmedicalbenefitsmanagement.com/",
    "notes": [
     "Anthem sleep tests and CPAP are reviewed by Carelon; check that the patient's Anthem plan uses Carelon."
+   ],
+   "aliases": [
+    "Elevance",
+    "Elevance Health",
+    "Anthem Blue Cross",
+    "Anthem Blue Cross Blue Shield",
+    "Anthem BCBS"
    ]
   },
   "ibx": {
@@ -65,33 +93,62 @@
    "policy_index": "https://medpolicy.ibx.com/",
    "notes": [
     "IBX posts Carelon's Sleep Disorder Management guideline on its policy site; check the plan's own page for its dates."
+   ],
+   "aliases": [
+    "Independence",
+    "Independence Blue Cross",
+    "IBC"
    ]
   },
   "cigna": {
    "name": "Cigna (commercial)",
    "uses": {},
-   "policy_index": "https://www.evicore.com/cigna"
+   "policy_index": "https://www.evicore.com/cigna",
+   "aliases": [
+    "Cigna Healthcare",
+    "Evernorth",
+    "eviCore"
+   ]
   },
   "ambetter": {
    "name": "Ambetter / Centene",
    "uses": {},
    "plan_type": "individual",
-   "policy_index": "https://ambetterhealth.com/en/employers/pharmacy-resources/clinical-payment-policies"
+   "policy_index": "https://ambetterhealth.com/en/employers/pharmacy-resources/clinical-payment-policies",
+   "aliases": [
+    "Centene",
+    "Ambetter Health"
+   ]
   },
   "aetna": {
    "name": "Aetna (commercial)",
    "uses": {},
-   "policy_index": "https://www.aetna.com/cpb/medical/data/cpb_num.html"
+   "policy_index": "https://www.aetna.com/cpb/medical/data/cpb_num.html",
+   "aliases": [
+    "Aetna commercial",
+    "Aetna CVS Health"
+   ]
   },
   "bcbstx": {
    "name": "Blue Cross Blue Shield of Texas",
    "uses": {},
-   "policy_index": "https://medicalpolicy.bcbstx.com/"
+   "policy_index": "https://medicalpolicy.bcbstx.com/",
+   "aliases": [
+    "BCBSTX",
+    "BCBS TX",
+    "BCBS Texas",
+    "BCBS of Texas",
+    "Blue Cross Texas",
+    "Blue Cross and Blue Shield of Texas"
+   ]
   },
   "humana": {
    "name": "Humana (commercial)",
    "uses": {},
-   "policy_index": "https://mcp.humana.com/tad/tad_new/Home.aspx"
+   "policy_index": "https://mcp.humana.com/tad/tad_new/Home.aspx",
+   "aliases": [
+    "Humana commercial"
+   ]
   },
   "humana-medicare-advantage": {
    "name": "Humana Medicare Advantage",
@@ -102,6 +159,10 @@
    "policy_index": "https://mcp.humana.com/tad/tad_new/Home.aspx",
    "notes": [
     "Humana's own sleep policies say their criteria may not apply to Medicare members, so these are the traditional Medicare rules for the state. Check Humana's Medicare prior authorization list and the plan's own policy."
+   ],
+   "aliases": [
+    "Humana MA",
+    "Humana Medicare"
    ]
   },
   "priority-health": {
@@ -110,6 +171,9 @@
    "policy_index": "https://www.priorityhealth.com/provider/manual/medical-policies",
    "notes": [
     "Priority Health uses InterQual (licensed criteria) for in-lab sleep studies and CPAP, so those aren't covered here."
+   ],
+   "aliases": [
+    "Priority"
    ]
   }
  },
@@ -409,5 +473,6 @@
    "states": [],
    "policy_date": "effective 2026-01-01 (reissued 2026-07-22)"
   }
- ]
+ ],
+ "request_email": "sleep@it-bn.com"
 }
