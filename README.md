@@ -51,9 +51,13 @@ Each skill fetches the latest file from this repository every time it runs. If i
 
 Official sources only: CMS (Medicare Coverage Database, LCDs, NCDs and articles), insurers' and their review companies' published medical policies, FDA, and federal regulations. We do not include AASM content, AMA CPT code descriptions, X12 claim adjustment reason text, or proprietary criteria such as InterQual.
 
+## Insurer names and requests
+
+Each insurer in `rules/index.json` has `aliases` (other names doctors use, e.g. "BCBS Texas"); add more there and every skill picks them up live. When a doctor names an insurer or treatment we don't cover, the skills (v1.1+) stop and offer a pre-drafted email to `request_email` (sleep@it-bn.com) naming only the insurer, treatment and plan state.
+
 ## Skill updates
 
-Rules files carry `skill_versions`: the latest download of each skill (both 1.0, December 2026). To release a new skill version, raise `latest` in `authoring/author_rules.py` (and set `what` and the `download` link), regenerate, and merge. Every skill run then tells the doctor, in one line after the answer, that a newer download exists. It never blocks the answer, and if the skill can't reach GitHub it carries on.
+Rules files carry `skill_versions`: the latest download of each skill (both 1.1, December 2026). To release a new skill version, raise `latest` in `authoring/author_rules.py` (and set `what` and the `download` link), regenerate, and merge. Every skill run then tells the doctor, in one line after the answer, that a newer download exists. It never blocks the answer, and if the skill can't reach GitHub it carries on.
 
 ## Important
 
