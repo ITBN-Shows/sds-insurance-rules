@@ -123,6 +123,118 @@
    "path": "rules/in-lab/ambetter.json",
    "policy_date": "last revised 2025-10",
    "last_checked": "2026-12-03"
+  },
+  {
+   "service": "hst",
+   "insurer": "aetna",
+   "path": "rules/hst/aetna.json",
+   "policy_date": "last review 2026-10-06 (next review 2027-01-14)",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "service": "in-lab",
+   "insurer": "aetna",
+   "path": "rules/in-lab/aetna.json",
+   "policy_date": "last review 2026-10-06 (next review 2027-01-14)",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "service": "pap",
+   "insurer": "aetna",
+   "path": "rules/pap/aetna.json",
+   "policy_date": "last review 2026-10-06 (next review 2027-01-14)",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "service": "hgns",
+   "insurer": "aetna",
+   "path": "rules/hgns/aetna.json",
+   "policy_date": "last review 2026-10-06 (next review 2027-01-14)",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "service": "hst",
+   "insurer": "bcbstx",
+   "path": "rules/hst/bcbstx.json",
+   "policy_date": "effective 2026-10-01",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "service": "in-lab",
+   "insurer": "bcbstx",
+   "path": "rules/in-lab/bcbstx.json",
+   "policy_date": "effective 2026-10-01",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "service": "pap",
+   "insurer": "bcbstx",
+   "path": "rules/pap/bcbstx.json",
+   "policy_date": "effective 2026-05-15",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "service": "hgns",
+   "insurer": "bcbstx",
+   "path": "rules/hgns/bcbstx.json",
+   "policy_date": "effective 2026-01-01",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "service": "hst",
+   "insurer": "humana",
+   "path": "rules/hst/humana.json",
+   "policy_date": "effective 2024-02-29 (as posted)",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "service": "in-lab",
+   "insurer": "humana",
+   "path": "rules/in-lab/humana.json",
+   "policy_date": "effective 2024-02-29 (as posted)",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "service": "pap",
+   "insurer": "humana",
+   "path": "rules/pap/humana.json",
+   "policy_date": "effective 2024-04-25 (as posted)",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "service": "hgns",
+   "insurer": "humana",
+   "path": "rules/hgns/humana.json",
+   "policy_date": "effective 2023-06-22 (as posted)",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "service": "hgns",
+   "insurer": "ambetter",
+   "path": "rules/hgns/ambetter.json",
+   "policy_date": "last revised 2026-01",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "service": "hgns",
+   "insurer": "priority-health",
+   "path": "rules/hgns/priority-health.json",
+   "policy_date": "effective 2024-02-21 (reviewed 2025-02)",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "service": "hst",
+   "insurer": "priority-health",
+   "path": "rules/hst/priority-health.json",
+   "policy_date": "page updated 2025-05-29",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "service": "hgns",
+   "insurer": "ibx",
+   "path": "rules/hgns/ibx.json",
+   "policy_date": "effective 2026-01-01 (reissued 2026-07-22)",
+   "last_checked": "2026-12-03"
   }
  ]
 }

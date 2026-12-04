@@ -1,0 +1,203 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "file_updated": "2026-12-03",
+ "last_checked": "2026-12-03",
+ "service": "hgns",
+ "service_name": "Inspire implant (hypoglossal nerve stimulation)",
+ "insurer_id": "ambetter",
+ "insurer": "Ambetter / Centene (non-Medicare plans)",
+ "policy": "Clinical Policy CP.MP.180, Implantable Hypoglossal Nerve Stimulation for OSA (Inspire section)",
+ "policy_number": "CP.MP.180",
+ "policy_date": "last revised 2026-01",
+ "source_url": "https://www.ambetterhealth.com/content/dam/centene/iowa-total-care/Ambetter/clinical-policies/CP.MP.180.pdf",
+ "prior_auth": "Check the state Ambetter plan's prior authorization list.",
+ "questions": {
+  "age": {
+   "q": "Patient's age in years (enter 90 if 90 or older)",
+   "type": "number"
+  },
+  "tonsils_not_option": {
+   "q": "Only for ages 18 to 21: is tonsil/adenoid removal not possible or did it not work, and were all other standard treatments considered?",
+   "type": "yesno"
+  },
+  "bmi": {
+   "q": "BMI (body mass index)",
+   "type": "number"
+  },
+  "test_months": {
+   "q": "Months between the qualifying sleep test and the first implant consult",
+   "type": "number"
+  },
+  "ahi": {
+   "q": "AHI from the qualifying sleep test (breathing pauses + shallow breaths per hour; RDI/REI on a home test)",
+   "type": "number"
+  },
+  "pap_failed": {
+   "q": "CPAP failed or was not tolerated, as the rule text defines it?",
+   "type": "yesno"
+  },
+  "central_mixed_pct": {
+   "q": "Central + mixed apneas as a % of the total AHI",
+   "type": "number"
+  },
+  "dise_no_ccc": {
+   "q": "Does the sleep endoscopy (DISE: a camera look at the throat while sedated) show NO complete concentric (ring-shaped) collapse at the soft palate?",
+   "type": "yesno"
+  },
+  "no_contraindication": {
+   "q": "Do none of the policy's listed exclusions apply (see the rule text)?",
+   "type": "yesno"
+  }
+ },
+ "criteria": [
+  {
+   "id": "age",
+   "text": "Age 22 or older; OR age 18 to 21 when tonsil/adenoid removal isn't possible or didn't work and other standard treatments were considered",
+   "op": "any_of",
+   "conds": [
+    {
+     "field": "age",
+     "op": ">=",
+     "value": 22
+    },
+    {
+     "op": "all_of",
+     "conds": [
+      {
+       "field": "age",
+       "op": "between",
+       "min": 18,
+       "max": 21.99
+      },
+      {
+       "field": "tonsils_not_option",
+       "op": "is_true"
+      }
+     ]
+    }
+   ],
+   "keywords": [
+    "age"
+   ],
+   "source_url": "https://www.ambetterhealth.com/content/dam/centene/iowa-total-care/Ambetter/clinical-policies/CP.MP.180.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "bmi",
+   "text": "BMI 40 or under",
+   "field": "bmi",
+   "op": "<=",
+   "value": 40,
+   "doc": "Current height, weight and BMI",
+   "keywords": [
+    "BMI"
+   ],
+   "source_url": "https://www.ambetterhealth.com/content/dam/centene/iowa-total-care/Ambetter/clinical-policies/CP.MP.180.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "recent",
+   "text": "Sleep study within 24 months of the first implant consultation",
+   "field": "test_months",
+   "op": "<=",
+   "value": 24,
+   "doc": "Sleep study report with date",
+   "keywords": [
+    "24 months"
+   ],
+   "source_url": "https://www.ambetterhealth.com/content/dam/centene/iowa-total-care/Ambetter/clinical-policies/CP.MP.180.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "ahi",
+   "text": "AHI 15 to 100",
+   "field": "ahi",
+   "op": "between",
+   "min": 15,
+   "max": 100,
+   "doc": "Sleep study report",
+   "keywords": [
+    "AHI"
+   ],
+   "source_url": "https://www.ambetterhealth.com/content/dam/centene/iowa-total-care/Ambetter/clinical-policies/CP.MP.180.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "pap",
+   "text": "PAP failed (AHI over 15 despite use), couldn't be used (over 4 hours a night, 5+ nights a week), or the patient returned the machine after trying it",
+   "field": "pap_failed",
+   "op": "is_true",
+   "doc": "PAP download or notes",
+   "keywords": [
+    "PAP",
+    "CPAP",
+    "intoleran",
+    "unwilling"
+   ],
+   "source_url": "https://www.ambetterhealth.com/content/dam/centene/iowa-total-care/Ambetter/clinical-policies/CP.MP.180.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "central",
+   "text": "Central + mixed apneas 25% or less of total AHI",
+   "field": "central_mixed_pct",
+   "op": "<=",
+   "value": 25,
+   "doc": "Sleep study report",
+   "keywords": [
+    "central",
+    "mixed"
+   ],
+   "source_url": "https://www.ambetterhealth.com/content/dam/centene/iowa-total-care/Ambetter/clinical-policies/CP.MP.180.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "dise",
+   "text": "No complete concentric collapse of the soft palate (DISE is covered to check this)",
+   "field": "dise_no_ccc",
+   "op": "is_true",
+   "doc": "DISE report",
+   "keywords": [
+    "DISE",
+    "concentric"
+   ],
+   "source_url": "https://www.ambetterhealth.com/content/dam/centene/iowa-total-care/Ambetter/clinical-policies/CP.MP.180.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "contra",
+   "text": "None of the other exclusions: compromised nerve control of the airway, can't use the remote, pregnancy, interacting implanted device, MRI needs outside the labeling, rhabdomyolysis",
+   "field": "no_contraindication",
+   "op": "is_true",
+   "keywords": [
+    "contraindication"
+   ],
+   "source_url": "https://www.ambetterhealth.com/content/dam/centene/iowa-total-care/Ambetter/clinical-policies/CP.MP.180.pdf",
+   "last_updated": "2026-12-03"
+  }
+ ],
+ "documents": [
+  "Sleep study report (AHI, central + mixed %, date)",
+  "PAP download or notes",
+  "DISE report",
+  "Current height, weight and BMI"
+ ],
+ "notes": [
+  "Genio device has its own criteria (age 22+, BMI 32 or under, AHI 15-65); Down syndrome age 13-18 has separate criteria (AHI 10-50); not covered by this check.",
+  "Ambetter plans are state-specific; some states post their own copy of this policy."
+ ],
+ "skill_versions": {
+  "prior-approvals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  },
+  "denial-appeals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  }
+ },
+ "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
+}

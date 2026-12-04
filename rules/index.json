@@ -77,6 +77,40 @@
    "uses": {},
    "plan_type": "individual",
    "policy_index": "https://ambetterhealth.com/en/employers/pharmacy-resources/clinical-payment-policies"
+  },
+  "aetna": {
+   "name": "Aetna (commercial)",
+   "uses": {},
+   "policy_index": "https://www.aetna.com/cpb/medical/data/cpb_num.html"
+  },
+  "bcbstx": {
+   "name": "Blue Cross Blue Shield of Texas",
+   "uses": {},
+   "policy_index": "https://medicalpolicy.bcbstx.com/"
+  },
+  "humana": {
+   "name": "Humana (commercial)",
+   "uses": {},
+   "policy_index": "https://mcp.humana.com/tad/tad_new/Home.aspx"
+  },
+  "humana-medicare-advantage": {
+   "name": "Humana Medicare Advantage",
+   "uses": {
+    "*": "medicare"
+   },
+   "plan_type": "medicare-advantage",
+   "policy_index": "https://mcp.humana.com/tad/tad_new/Home.aspx",
+   "notes": [
+    "Humana's own sleep policies say their criteria may not apply to Medicare members, so these are the traditional Medicare rules for the state. Check Humana's Medicare prior authorization list and the plan's own policy."
+   ]
+  },
+  "priority-health": {
+   "name": "Priority Health",
+   "uses": {},
+   "policy_index": "https://www.priorityhealth.com/provider/manual/medical-policies",
+   "notes": [
+    "Priority Health uses InterQual (licensed criteria) for in-lab sleep studies and CPAP, so those aren't covered here."
+   ]
   }
  },
  "files": [
@@ -262,6 +296,118 @@
    "path": "rules/in-lab/ambetter.json",
    "states": [],
    "policy_date": "last revised 2025-10"
+  },
+  {
+   "service": "hst",
+   "insurer": "aetna",
+   "path": "rules/hst/aetna.json",
+   "states": [],
+   "policy_date": "last review 2026-10-06 (next review 2027-01-14)"
+  },
+  {
+   "service": "in-lab",
+   "insurer": "aetna",
+   "path": "rules/in-lab/aetna.json",
+   "states": [],
+   "policy_date": "last review 2026-10-06 (next review 2027-01-14)"
+  },
+  {
+   "service": "pap",
+   "insurer": "aetna",
+   "path": "rules/pap/aetna.json",
+   "states": [],
+   "policy_date": "last review 2026-10-06 (next review 2027-01-14)"
+  },
+  {
+   "service": "hgns",
+   "insurer": "aetna",
+   "path": "rules/hgns/aetna.json",
+   "states": [],
+   "policy_date": "last review 2026-10-06 (next review 2027-01-14)"
+  },
+  {
+   "service": "hst",
+   "insurer": "bcbstx",
+   "path": "rules/hst/bcbstx.json",
+   "states": [],
+   "policy_date": "effective 2026-10-01"
+  },
+  {
+   "service": "in-lab",
+   "insurer": "bcbstx",
+   "path": "rules/in-lab/bcbstx.json",
+   "states": [],
+   "policy_date": "effective 2026-10-01"
+  },
+  {
+   "service": "pap",
+   "insurer": "bcbstx",
+   "path": "rules/pap/bcbstx.json",
+   "states": [],
+   "policy_date": "effective 2026-05-15"
+  },
+  {
+   "service": "hgns",
+   "insurer": "bcbstx",
+   "path": "rules/hgns/bcbstx.json",
+   "states": [],
+   "policy_date": "effective 2026-01-01"
+  },
+  {
+   "service": "hst",
+   "insurer": "humana",
+   "path": "rules/hst/humana.json",
+   "states": [],
+   "policy_date": "effective 2024-02-29 (as posted)"
+  },
+  {
+   "service": "in-lab",
+   "insurer": "humana",
+   "path": "rules/in-lab/humana.json",
+   "states": [],
+   "policy_date": "effective 2024-02-29 (as posted)"
+  },
+  {
+   "service": "pap",
+   "insurer": "humana",
+   "path": "rules/pap/humana.json",
+   "states": [],
+   "policy_date": "effective 2024-04-25 (as posted)"
+  },
+  {
+   "service": "hgns",
+   "insurer": "humana",
+   "path": "rules/hgns/humana.json",
+   "states": [],
+   "policy_date": "effective 2023-06-22 (as posted)"
+  },
+  {
+   "service": "hgns",
+   "insurer": "ambetter",
+   "path": "rules/hgns/ambetter.json",
+   "states": [],
+   "policy_date": "last revised 2026-01"
+  },
+  {
+   "service": "hgns",
+   "insurer": "priority-health",
+   "path": "rules/hgns/priority-health.json",
+   "states": [],
+   "policy_date": "effective 2024-02-21 (reviewed 2025-02)"
+  },
+  {
+   "service": "hst",
+   "insurer": "priority-health",
+   "path": "rules/hst/priority-health.json",
+   "states": [],
+   "policy_date": "page updated 2025-05-29"
+  },
+  {
+   "service": "hgns",
+   "insurer": "ibx",
+   "path": "rules/hgns/ibx.json",
+   "states": [],
+   "policy_date": "effective 2026-01-01 (reissued 2026-07-22)"
   }
  ]
 }

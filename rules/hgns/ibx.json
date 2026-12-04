@@ -1,0 +1,168 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "file_updated": "2026-12-03",
+ "last_checked": "2026-12-03",
+ "service": "hgns",
+ "service_name": "Inspire implant (hypoglossal nerve stimulation)",
+ "insurer_id": "ibx",
+ "insurer": "Independence Blue Cross (commercial)",
+ "policy": "Medical Policy 11.00.06w, Treatment of Obstructive Sleep Apnea (OSA) and Primary Snoring",
+ "policy_number": "11.00.06w",
+ "policy_date": "effective 2026-01-01 (reissued 2026-07-22)",
+ "source_url": "https://medpolicy.ibx.com/ibc/Commercial/Pages/Policy/69c3c2f7-c384-42c2-9789-edd01774f747.aspx",
+ "prior_auth": "Check IBX's precertification list for the patient's plan.",
+ "questions": {
+  "age": {
+   "q": "Patient's age in years (enter 90 if 90 or older)",
+   "type": "number"
+  },
+  "ahi": {
+   "q": "AHI from the qualifying sleep test (breathing pauses + shallow breaths per hour; RDI/REI on a home test)",
+   "type": "number"
+  },
+  "central_mixed_pct": {
+   "q": "Central + mixed apneas as a % of the total AHI",
+   "type": "number"
+  },
+  "pap_failed": {
+   "q": "CPAP failed or was not tolerated, as the rule text defines it?",
+   "type": "yesno"
+  },
+  "shared_decision": {
+   "q": "Is a shared decision-making conversation documented (patient and doctors agreed CPAP isn't working and discussed options)?",
+   "type": "yesno"
+  },
+  "bmi": {
+   "q": "BMI (body mass index)",
+   "type": "number"
+  },
+  "dise_no_ccc": {
+   "q": "Does the sleep endoscopy (DISE: a camera look at the throat while sedated) show NO complete concentric (ring-shaped) collapse at the soft palate?",
+   "type": "yesno"
+  }
+ },
+ "criteria": [
+  {
+   "id": "age",
+   "text": "Age 18 or older",
+   "field": "age",
+   "op": ">=",
+   "value": 18,
+   "cite": "Age ≥18 years",
+   "keywords": [
+    "age"
+   ],
+   "source_url": "https://medpolicy.ibx.com/ibc/Commercial/Pages/Policy/69c3c2f7-c384-42c2-9789-edd01774f747.aspx",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "ahi",
+   "text": "AHI 15 or more",
+   "field": "ahi",
+   "op": ">=",
+   "value": 15,
+   "doc": "Sleep study report",
+   "keywords": [
+    "AHI"
+   ],
+   "source_url": "https://medpolicy.ibx.com/ibc/Commercial/Pages/Policy/69c3c2f7-c384-42c2-9789-edd01774f747.aspx",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "central",
+   "text": "Mostly obstructive: central + mixed apneas under 25% of total AHI",
+   "field": "central_mixed_pct",
+   "op": "<",
+   "value": 25,
+   "cite": "central and mixed apneas <25% of the total AHI",
+   "doc": "Sleep study report",
+   "keywords": [
+    "central",
+    "mixed"
+   ],
+   "source_url": "https://medpolicy.ibx.com/ibc/Commercial/Pages/Policy/69c3c2f7-c384-42c2-9789-edd01774f747.aspx",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "pap",
+   "text": "CPAP failure (AHI over 15 despite use) or intolerance (under 4 hours a night, 5 nights a week, or machine returned)",
+   "field": "pap_failed",
+   "op": "is_true",
+   "cite": "CPAP failure (defined as AHI >15 despite CPAP usage)",
+   "doc": "CPAP download or notes",
+   "keywords": [
+    "CPAP",
+    "PAP",
+    "intoleran"
+   ],
+   "source_url": "https://medpolicy.ibx.com/ibc/Commercial/Pages/Policy/69c3c2f7-c384-42c2-9789-edd01774f747.aspx",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "shared",
+   "text": "Shared decision-making documented that the patient couldn't tolerate CPAP despite seeing a sleep expert",
+   "field": "shared_decision",
+   "op": "is_true",
+   "doc": "Sleep specialist note",
+   "keywords": [
+    "shared decision"
+   ],
+   "source_url": "https://medpolicy.ibx.com/ibc/Commercial/Pages/Policy/69c3c2f7-c384-42c2-9789-edd01774f747.aspx",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "bmi",
+   "text": "BMI under 35",
+   "field": "bmi",
+   "op": "<",
+   "value": 35,
+   "cite": "Body mass index <35 kg/m2",
+   "doc": "Current height, weight and BMI",
+   "keywords": [
+    "BMI"
+   ],
+   "source_url": "https://medpolicy.ibx.com/ibc/Commercial/Pages/Policy/69c3c2f7-c384-42c2-9789-edd01774f747.aspx",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "dise",
+   "text": "No complete concentric collapse at the soft palate",
+   "field": "dise_no_ccc",
+   "op": "is_true",
+   "cite": "Absence of complete concentric collapse at the soft palate",
+   "doc": "DISE report",
+   "keywords": [
+    "DISE",
+    "concentric"
+   ],
+   "source_url": "https://medpolicy.ibx.com/ibc/Commercial/Pages/Policy/69c3c2f7-c384-42c2-9789-edd01774f747.aspx",
+   "last_updated": "2026-12-03"
+  }
+ ],
+ "documents": [
+  "Sleep study report (AHI, central + mixed %)",
+  "CPAP download or intolerance notes",
+  "Sleep specialist shared decision note",
+  "DISE report",
+  "Current height, weight and BMI"
+ ],
+ "notes": [
+  "When these criteria are not met, IBX treats the implant as experimental (not covered).",
+  "Down syndrome, age 13-18: separate criteria (AHI over 10 and under 50); not covered by this check.",
+  "IBX Medicare Advantage uses a separate policy."
+ ],
+ "skill_versions": {
+  "prior-approvals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  },
+  "denial-appeals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  }
+ },
+ "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
+}

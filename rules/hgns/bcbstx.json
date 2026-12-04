@@ -1,0 +1,149 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "file_updated": "2026-12-03",
+ "last_checked": "2026-12-03",
+ "service": "hgns",
+ "service_name": "Inspire implant (hypoglossal nerve stimulation)",
+ "insurer_id": "bcbstx",
+ "insurer": "Blue Cross Blue Shield of Texas (commercial)",
+ "policy": "Medical Policy SUR706.009, Sleep Related Breathing Disorders: Surgical Management",
+ "policy_number": "SUR706.009",
+ "policy_date": "effective 2026-01-01",
+ "source_url": "https://medicalpolicy.bcbstx.com/content/dam/bcbs/medicalpolicy/pdf/surgery/SUR706.009_2026-01-01.pdf",
+ "prior_auth": "Check BCBSTX's prior authorization list for the patient's plan; the policy itself does not say.",
+ "questions": {
+  "age": {
+   "q": "Patient's age in years (enter 90 if 90 or older)",
+   "type": "number"
+  },
+  "ahi": {
+   "q": "AHI from the qualifying sleep test (breathing pauses + shallow breaths per hour; RDI/REI on a home test)",
+   "type": "number"
+  },
+  "central_mixed_pct": {
+   "q": "Central + mixed apneas as a % of the total AHI",
+   "type": "number"
+  },
+  "pap_failed": {
+   "q": "CPAP failed or was not tolerated, as the rule text defines it?",
+   "type": "yesno"
+  },
+  "bmi": {
+   "q": "BMI (body mass index)",
+   "type": "number"
+  },
+  "dise_no_ccc": {
+   "q": "Does the sleep endoscopy (DISE: a camera look at the throat while sedated) show NO complete concentric (ring-shaped) collapse at the soft palate?",
+   "type": "yesno"
+  }
+ },
+ "criteria": [
+  {
+   "id": "age",
+   "text": "Age 18 or older",
+   "field": "age",
+   "op": ">=",
+   "value": 18,
+   "cite": "Age ≥18 years",
+   "keywords": [
+    "age"
+   ],
+   "source_url": "https://medicalpolicy.bcbstx.com/content/dam/bcbs/medicalpolicy/pdf/surgery/SUR706.009_2026-01-01.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "ahi",
+   "text": "AHI 15 to 100",
+   "field": "ahi",
+   "op": "between",
+   "min": 15,
+   "max": 100,
+   "cite": "AHI ≥15 and ≤100 with ≤25% central apneas",
+   "doc": "Sleep study report",
+   "keywords": [
+    "AHI"
+   ],
+   "source_url": "https://medicalpolicy.bcbstx.com/content/dam/bcbs/medicalpolicy/pdf/surgery/SUR706.009_2026-01-01.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "central",
+   "text": "Central apneas 25% or less",
+   "field": "central_mixed_pct",
+   "op": "<=",
+   "value": 25,
+   "cite": "AHI ≥15 and ≤100 with ≤25% central apneas",
+   "doc": "Sleep study report",
+   "keywords": [
+    "central"
+   ],
+   "source_url": "https://medicalpolicy.bcbstx.com/content/dam/bcbs/medicalpolicy/pdf/surgery/SUR706.009_2026-01-01.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "pap",
+   "text": "CPAP failure (leftover AHI 15+, or under 4 hours a night on 5+ nights a week) or can't tolerate CPAP",
+   "field": "pap_failed",
+   "op": "is_true",
+   "cite": "CPAP failure (residual AHI ≥15 or failure to use CPAP ≥4 hours per night for ≥5 nights per week)",
+   "doc": "CPAP download or intolerance notes",
+   "keywords": [
+    "CPAP",
+    "PAP",
+    "intoleran"
+   ],
+   "source_url": "https://medicalpolicy.bcbstx.com/content/dam/bcbs/medicalpolicy/pdf/surgery/SUR706.009_2026-01-01.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "bmi",
+   "text": "BMI 40 or under",
+   "field": "bmi",
+   "op": "<=",
+   "value": 40,
+   "cite": "Body mass index ≤40 kg/m2",
+   "doc": "Current height, weight and BMI",
+   "keywords": [
+    "BMI"
+   ],
+   "source_url": "https://medicalpolicy.bcbstx.com/content/dam/bcbs/medicalpolicy/pdf/surgery/SUR706.009_2026-01-01.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "dise",
+   "text": "No complete concentric collapse at the soft palate",
+   "field": "dise_no_ccc",
+   "op": "is_true",
+   "doc": "DISE report",
+   "keywords": [
+    "DISE",
+    "concentric"
+   ],
+   "source_url": "https://medicalpolicy.bcbstx.com/content/dam/bcbs/medicalpolicy/pdf/surgery/SUR706.009_2026-01-01.pdf",
+   "last_updated": "2026-12-03"
+  }
+ ],
+ "documents": [
+  "Sleep study report (AHI, central %)",
+  "CPAP download or intolerance notes",
+  "DISE report",
+  "Current height, weight and BMI"
+ ],
+ "notes": [
+  "Down syndrome, age 13-18: AHI over 10 and under 50 after tonsil/adenoid removal, tracheotomy or CPAP not working due to non-use, BMI at or under 95th percentile, no concentric collapse; not covered by this check."
+ ],
+ "skill_versions": {
+  "prior-approvals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  },
+  "denial-appeals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  }
+ },
+ "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
+}

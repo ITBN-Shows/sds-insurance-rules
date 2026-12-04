@@ -1,0 +1,183 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "file_updated": "2026-12-03",
+ "last_checked": "2026-12-03",
+ "service": "hgns",
+ "service_name": "Inspire implant (hypoglossal nerve stimulation)",
+ "insurer_id": "aetna",
+ "insurer": "Aetna (commercial)",
+ "policy": "Clinical Policy Bulletin 0004, Obstructive Sleep Apnea in Adults",
+ "policy_number": "CPB 0004",
+ "policy_date": "last review 2026-10-06 (next review 2027-01-14)",
+ "source_url": "https://www.aetna.com/cpb/medical/data/1_99/0004.html",
+ "prior_auth": "Check Aetna's precertification list for the patient's plan; the policy bulletin itself does not say.",
+ "questions": {
+  "age": {
+   "q": "Patient's age in years (enter 90 if 90 or older)",
+   "type": "number"
+  },
+  "bmi": {
+   "q": "BMI (body mass index)",
+   "type": "number"
+  },
+  "test_months": {
+   "q": "Months between the qualifying sleep test and the first implant consult",
+   "type": "number"
+  },
+  "central_mixed_pct": {
+   "q": "Central + mixed apneas as a % of the total AHI",
+   "type": "number"
+  },
+  "ahi": {
+   "q": "AHI from the qualifying sleep test (breathing pauses + shallow breaths per hour; RDI/REI on a home test)",
+   "type": "number"
+  },
+  "pap_failed": {
+   "q": "CPAP failed or was not tolerated, as the rule text defines it?",
+   "type": "yesno"
+  },
+  "dise_no_ccc": {
+   "q": "Does the sleep endoscopy (DISE: a camera look at the throat while sedated) show NO complete concentric (ring-shaped) collapse at the soft palate?",
+   "type": "yesno"
+  },
+  "anatomy_ok": {
+   "q": "Is there no anatomy that would stop the implant working (e.g. tonsils size 3 or 4)?",
+   "type": "yesno"
+  }
+ },
+ "criteria": [
+  {
+   "id": "age",
+   "text": "Age 18 or older",
+   "field": "age",
+   "op": ">=",
+   "value": 18,
+   "keywords": [
+    "age"
+   ],
+   "source_url": "https://www.aetna.com/cpb/medical/data/1_99/0004.html",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "bmi",
+   "text": "BMI under 40",
+   "field": "bmi",
+   "op": "<",
+   "value": 40,
+   "doc": "Current height, weight and BMI",
+   "keywords": [
+    "BMI"
+   ],
+   "source_url": "https://www.aetna.com/cpb/medical/data/1_99/0004.html",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "recent",
+   "text": "Sleep study within 24 months of the first implant consultation",
+   "field": "test_months",
+   "op": "<=",
+   "value": 24,
+   "doc": "Sleep study report with date",
+   "fix": "Repeat the study if it is older than 24 months.",
+   "keywords": [
+    "24 months",
+    "recent"
+   ],
+   "source_url": "https://www.aetna.com/cpb/medical/data/1_99/0004.html",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "central",
+   "text": "Central + mixed apneas under 25% of total AHI",
+   "field": "central_mixed_pct",
+   "op": "<",
+   "value": 25,
+   "doc": "Sleep study report",
+   "keywords": [
+    "central",
+    "mixed"
+   ],
+   "source_url": "https://www.aetna.com/cpb/medical/data/1_99/0004.html",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "ahi",
+   "text": "AHI 15 to 100",
+   "field": "ahi",
+   "op": "between",
+   "min": 15,
+   "max": 100,
+   "doc": "Sleep study report",
+   "keywords": [
+    "AHI"
+   ],
+   "source_url": "https://www.aetna.com/cpb/medical/data/1_99/0004.html",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "pap",
+   "text": "At least 1 month of CPAP monitoring showing failure (AHI over 15 despite use) or intolerance (under 4 hours a night, 5 nights a week)",
+   "field": "pap_failed",
+   "op": "is_true",
+   "doc": "CPAP download covering at least 1 month",
+   "keywords": [
+    "CPAP",
+    "PAP",
+    "intoleran"
+   ],
+   "source_url": "https://www.aetna.com/cpb/medical/data/1_99/0004.html",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "dise",
+   "text": "No complete concentric collapse at the soft palate on DISE (or flexible laryngoscopy)",
+   "field": "dise_no_ccc",
+   "op": "is_true",
+   "doc": "DISE report",
+   "keywords": [
+    "DISE",
+    "concentric"
+   ],
+   "source_url": "https://www.aetna.com/cpb/medical/data/1_99/0004.html",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "anatomy",
+   "text": "No other anatomy that would stop the device working (e.g. tonsils size 3 or 4)",
+   "field": "anatomy_ok",
+   "op": "is_true",
+   "doc": "Exam note",
+   "keywords": [
+    "tonsil",
+    "anatomy"
+   ],
+   "source_url": "https://www.aetna.com/cpb/medical/data/1_99/0004.html",
+   "last_updated": "2026-12-03"
+  }
+ ],
+ "documents": [
+  "Sleep study report (AHI, central + mixed %, date)",
+  "CPAP download covering 1+ month",
+  "DISE report",
+  "Current height, weight and BMI"
+ ],
+ "notes": [
+  "Aetna also covers an attended in-lab sleep study for patients who meet these criteria.",
+  "Adolescents with Down syndrome: see Aetna CPB 0752 instead.",
+  "Only FDA-approved devices; others are experimental."
+ ],
+ "skill_versions": {
+  "prior-approvals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  },
+  "denial-appeals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  }
+ },
+ "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
+}

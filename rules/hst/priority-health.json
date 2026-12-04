@@ -1,0 +1,83 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "file_updated": "2026-12-03",
+ "last_checked": "2026-12-03",
+ "service": "hst",
+ "service_name": "Home sleep test",
+ "insurer_id": "priority-health",
+ "insurer": "Priority Health (Michigan)",
+ "policy": "Provider manual: Sleep studies (Medical Policy 91333)",
+ "policy_number": "91333",
+ "policy_date": "page updated 2025-05-29",
+ "source_url": "https://www.priorityhealth.com/provider/manual/services/medical/sleep-studies",
+ "prior_auth": "No: Priority Health does not require authorization for home sleep tests.",
+ "questions": {
+  "suspected_osa": {
+   "q": "Do the notes document symptoms or findings that suggest obstructive sleep apnea (e.g. snoring, witnessed pauses, daytime sleepiness)?",
+   "type": "yesno"
+  }
+ },
+ "criteria": [
+  {
+   "id": "signs",
+   "text": "Used to diagnose obstructive sleep apnea (not general screening of people without symptoms)",
+   "field": "suspected_osa",
+   "op": "is_true",
+   "doc": "Visit note with symptoms",
+   "keywords": [
+    "suspected",
+    "screening"
+   ],
+   "source_url": "https://www.priorityhealth.com/provider/manual/services/medical/sleep-studies",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "device",
+   "text": "Device records more than 3 body signals (3 or fewer is not covered)",
+   "op": "manual",
+   "doc": "Test report",
+   "keywords": [
+    "device",
+    "channel",
+    "parameter"
+   ],
+   "source_url": "https://www.priorityhealth.com/provider/manual/services/medical/sleep-studies",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "reader",
+   "text": "Read by a certified sleep specialist",
+   "op": "manual",
+   "doc": "Signed report",
+   "keywords": [
+    "sleep specialist",
+    "certified"
+   ],
+   "source_url": "https://www.priorityhealth.com/provider/manual/services/medical/sleep-studies",
+   "last_updated": "2026-12-03"
+  }
+ ],
+ "documents": [
+  "Visit note with symptoms",
+  "Home test report read by a certified sleep specialist"
+ ],
+ "notes": [
+  "No prior authorization is needed for home sleep tests.",
+  "In-lab studies and CPAP need prior authorization; their medical criteria are InterQual (licensed), so this check doesn't cover them.",
+  "From 1 Jan 2027 Medicare deleted the old home sleep test codes (95800, 95801, 95806, G0398, G0399, G0400); home tests are billed with the new device and reading codes 95843-95849 (CMS 2027 physician fee schedule file RVU27A). Requests and claims for 2027 dates should use the new codes."
+ ],
+ "skill_versions": {
+  "prior-approvals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  },
+  "denial-appeals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  }
+ },
+ "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
+}

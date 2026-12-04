@@ -1,0 +1,141 @@
+{
+ "fetch_check": "SDS-RULES-OK-7Q4M",
+ "schema_version": 2,
+ "file_updated": "2026-12-03",
+ "last_checked": "2026-12-03",
+ "service": "in-lab",
+ "service_name": "In-lab sleep study (including split-night)",
+ "insurer_id": "bcbstx",
+ "insurer": "Blue Cross Blue Shield of Texas (commercial)",
+ "policy": "Medical Policy MED204.005, Diagnosis of Obstructive Sleep Apnea Syndrome",
+ "policy_number": "MED204.005",
+ "policy_date": "effective 2026-10-01",
+ "source_url": "https://medicalpolicy.bcbstx.com/content/dam/bcbs/medicalpolicy/pdf/medicine/MED204.005_2026-10-01.pdf",
+ "prior_auth": "Check BCBSTX's prior authorization list for the patient's plan; the policy itself does not say.",
+ "questions": {
+  "age": {
+   "q": "Patient's age in years (enter 90 if 90 or older)",
+   "type": "number"
+  },
+  "suspected_osa": {
+   "q": "Do the notes document symptoms or findings that suggest obstructive sleep apnea (e.g. snoring, witnessed pauses, daytime sleepiness)?",
+   "type": "yesno"
+  },
+  "hcsc_high_risk": {
+   "q": "Does the patient have ALL four: habitual snoring, witnessed breathing pauses, excessive daytime sleepiness, AND BMI over 35?",
+   "type": "yesno"
+  },
+  "hcsc_comorbid": {
+   "q": "Does ANY of these apply: central sleep apnea, heart failure, chronic lung disease, obesity hypoventilation, nerve-muscle disorder with sleep symptoms, harmful parasomnia, or narcolepsy?",
+   "type": "yesno"
+  },
+  "prior_hst_negative": {
+   "q": "Did a home sleep test in the last 12 months come back negative or inconclusive?",
+   "type": "yesno"
+  },
+  "symptoms_recur": {
+   "q": "Have symptoms failed to improve, or come back, during treatment (e.g. on CPAP)?",
+   "type": "yesno"
+  },
+  "other_sleep_disorder": {
+   "q": "Is a sleep problem OTHER than obstructive apnea suspected (e.g. narcolepsy, central apnea, periodic limb movements, harmful sleep behaviours, seizures at night)?",
+   "type": "yesno"
+  }
+ },
+ "criteria": [
+  {
+   "id": "adult",
+   "text": "Adult (18 or older)",
+   "field": "age",
+   "op": ">=",
+   "value": 18,
+   "keywords": [
+    "age"
+   ],
+   "source_url": "https://medicalpolicy.bcbstx.com/content/dam/bcbs/medicalpolicy/pdf/medicine/MED204.005_2026-10-01.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "signs",
+   "text": "Moderate or high chance of sleep apnea",
+   "field": "suspected_osa",
+   "op": "is_true",
+   "doc": "Visit note with symptoms",
+   "keywords": [
+    "suspected",
+    "pretest"
+   ],
+   "source_url": "https://medicalpolicy.bcbstx.com/content/dam/bcbs/medicalpolicy/pdf/medicine/MED204.005_2026-10-01.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "reason",
+   "text": "A reason for an in-lab study: doesn't meet the home test criteria (not all four high-risk findings); a condition that changes breathing or lowers home test accuracy (e.g. heart failure, nerve-muscle disease, chronic lung disease, obesity hypoventilation); prior home test failed or was technically inadequate; symptoms not improving or returning during treatment; or ruling out central apnea, harmful parasomnia or narcolepsy",
+   "op": "any_of",
+   "conds": [
+    {
+     "field": "hcsc_high_risk",
+     "op": "is_false"
+    },
+    {
+     "field": "hcsc_comorbid",
+     "op": "is_true"
+    },
+    {
+     "field": "prior_hst_negative",
+     "op": "is_true"
+    },
+    {
+     "field": "symptoms_recur",
+     "op": "is_true"
+    },
+    {
+     "field": "other_sleep_disorder",
+     "op": "is_true"
+    }
+   ],
+   "cite": "When individuals do not meet criteria for an unattended home sleep apnea test",
+   "doc": "Notes showing which reason applies",
+   "keywords": [
+    "home",
+    "attended",
+    "in-lab",
+    "setting",
+    "comorbid"
+   ],
+   "source_url": "https://medicalpolicy.bcbstx.com/content/dam/bcbs/medicalpolicy/pdf/medicine/MED204.005_2026-10-01.pdf",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "id": "split",
+   "text": "Split-night (policy guidance): AHI at least 40 over at least 2 hours of diagnostic recording (20-40 by clinical judgment), and over 3 hours of CPAP titration",
+   "op": "manual",
+   "keywords": [
+    "split",
+    "titration"
+   ],
+   "source_url": "https://medicalpolicy.bcbstx.com/content/dam/bcbs/medicalpolicy/pdf/medicine/MED204.005_2026-10-01.pdf",
+   "last_updated": "2026-12-03"
+  }
+ ],
+ "documents": [
+  "Visit note with symptoms",
+  "Notes showing the reason (prior home test report, comorbidity records)"
+ ],
+ "notes": [
+  "Repeat in-lab study (if in-lab criteria are met): CPAP titration (AHI 15+, or 5+ with symptoms), checking surgery or an oral appliance, or clinically significant weight gain or loss."
+ ],
+ "skill_versions": {
+  "prior-approvals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  },
+  "denial-appeals": {
+   "latest": "1.0",
+   "download": "https://sleep-show.com",
+   "what": ""
+  }
+ },
+ "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."
+}
