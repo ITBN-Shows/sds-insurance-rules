@@ -168,12 +168,12 @@
   "prior-approvals": {
    "latest": "1.1",
    "download": "https://sleep-show.com",
-   "what": "offers a ready-made request email when an insurer or treatment isn't covered"
+   "what": "offers a ready-made request email when an insurer isn't covered"
   },
   "denial-appeals": {
    "latest": "1.1",
    "download": "https://sleep-show.com",
-   "what": "offers a ready-made request email when an insurer or treatment isn't covered"
+   "what": "offers a ready-made request email when an insurer isn't covered"
   }
  },
  "disclaimer": "Screening aid only. The insurer decides coverage. Always confirm against the linked official policy."

@@ -53,7 +53,7 @@ Official sources only: CMS (Medicare Coverage Database, LCDs, NCDs and articles)
 
 ## Insurer names and requests
 
-Each insurer in `rules/index.json` has `aliases` (other names doctors use, e.g. "BCBS Texas"); add more there and every skill picks them up live. When a doctor names an insurer or treatment we don't cover, the skills (v1.1+) stop and offer a pre-drafted email to `request_email` (sleep@it-bn.com) naming only the insurer, treatment and plan state.
+Each insurer in `rules/index.json` has `aliases` (other names doctors use, e.g. "BCBS Texas"); add more there and every skill picks them up live. When a doctor names an insurer we don't cover, the skills (v1.1+) stop and offer a pre-drafted email to `request_email` (sleep@it-bn.com) naming only the insurer, treatment and plan state. For a covered insurer whose rules we don't have for one treatment, the skills say so (never that the insurer won't cover it) and link the insurer's policy list.
 
 ## Skill updates
 
