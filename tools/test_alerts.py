@@ -101,6 +101,15 @@ class TestBuild(unittest.TestCase):
         self.assertIn("{% if sds_state == blank %}", html)
         self.assertIn("No changes for your state this week.", html)
 
+    def test_update_details_link(self):
+        _, _, html = B.render([entry(1), entry(2, states=["TX"])], CFG, MAC["macs"], MAC["state_names"], SKILLS,
+                              NOW.date())
+        link = "?email={{ subscriber.email_address | url_encode }}#update-details"
+        self.assertIn("set your state", html)
+        self.assertIn("Update your details", html)
+        self.assertIn(link, html)
+        self.assertNotIn("reply to this email", html)
+
     def test_card_fields(self):
         e = entry(1, effective="2027-01-01")
         _, _, html = B.render([e, entry(2, what_to_do="", states=["TX"])], CFG, MAC["macs"], MAC["state_names"],
@@ -117,7 +126,7 @@ class TestBuild(unittest.TestCase):
         e = entry(1, what_changed="<script>x</script> {{ subscriber.email_address }} {% if %}")
         _, _, html = B.render([e], CFG, MAC["macs"], MAC["state_names"], SKILLS, NOW.date())
         self.assertNotIn("<script>", html)
-        self.assertNotIn("{{ subscriber.email_address", html)
+        self.assertNotIn("{{ subscriber.email_address }}", html)
         self.assertNotIn("{% if %}", html)
 
     def test_draft_lifecycle(self):

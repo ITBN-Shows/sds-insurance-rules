@@ -6,5 +6,7 @@
  "auto_send": false,
  "auto_send_note": "Leave false: Swapnil approves and sends each draft in Kit for the first 5 weeks. Set true later to schedule each alert automatically.",
  "auto_send_hour_utc": 14,
- "skills_page": "https://sleep-show.com"
+ "skills_page": "https://sleep-show.com",
+ "update_details_page": "https://sds-test.carrd.co/",
+ "update_details_note": "TEST page. At go-live change to the live page (see go-live-links.md in project files)."
 }
