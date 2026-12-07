@@ -190,7 +190,15 @@ def render_card(e, macs, names):
 
 NON_US = ("<p>State-by-state changes cover the US only. The changes above are for US insurers and Medicare, "
           "so they may not apply where you work.</p>")
-NO_STATE = "<p>Tell us your state to see local Medicare and insurer changes: just reply to this email with it.</p>"
+def no_state(url):
+    return (f'<p>Tell us your state to see local Medicare and insurer changes: '
+            f'<a href="{esc(url)}?email={{{{ subscriber.email_address | url_encode }}}}#update-details">set your state</a> '
+            f'(takes 10 seconds).</p>')
+
+
+def change_state(url):
+    return (f'<p style="font-size:12px">Showing changes for {{{{ sds_state }}}}. Wrong state? '
+            f'<a href="{esc(url)}?email={{{{ subscriber.email_address | url_encode }}}}#update-details">Update your details</a>.</p>')
 
 
 GMAIL_CSS = ('<style data-no-inline="true">u + div .sds-gmail-screen{background:#000;mix-blend-mode:screen}'
@@ -227,6 +235,7 @@ def render(entries, cfg, macs, names, skills, today):
     out.append('{% if sds_country != blank and sds_country != "United States" %}')
     out.append(NON_US)
     out.append("{% else %}")
+    upd = cfg.get("update_details_page", "https://sds-test.carrd.co/")
     local = [e for e in entries if entry_states(e, macs) != ["*"]]
     if local:
         # Each local change is written once and shown to readers whose state is in its list.
@@ -238,15 +247,18 @@ def render(entries, cfg, macs, names, skills, today):
             out.append(card(e))
             out.append("{% endif %}")
         out.append("{% if sds_state == blank %}")
-        out.append(NO_STATE)
+        out.append(no_state(upd))
         out.append("{% else %}{% unless sds_changed contains sds_state %}")
         out.append("<p>No changes for your state this week.</p>")
-        out.append("{% endunless %}{% endif %}")
+        out.append("{% endunless %}")
+        out.append(change_state(upd))
+        out.append("{% endif %}")
     else:
         out.append("{% if sds_state == blank %}")
-        out.append(NO_STATE)
+        out.append(no_state(upd))
         out.append("{% else %}")
         out.append("<p>No changes for your state this week.</p>")
+        out.append(change_state(upd))
         out.append("{% endif %}")
     out.append("{% endif %}")
     out += [
