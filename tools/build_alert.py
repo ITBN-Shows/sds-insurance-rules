@@ -245,7 +245,7 @@ def run(kit, changes, cfg, macs, names, skills, now):
     bid = drafts[0] if drafts else None
     body = {
         "subject": subject, "preview_text": preview, "content": content,
-        "description": f"SDS rule-change alert {now.date().isoformat()}",
+        "description": f"SDS rule-change alert {now.date().isoformat()}. BEFORE SENDING: Continue > From address > Sleep Doctors Show",
         "public": False, "published_at": None, "send_at": send_time(cfg, now),
         "email_template_id": cfg["kit_email_template_id"], "email_address": cfg["kit_from_address"],
         "subscriber_filter": [{"all": [{"type": "tag", "ids": [cfg["kit_tag_id"]]}], "any": None, "none": None}],
@@ -255,7 +255,8 @@ def run(kit, changes, cfg, macs, names, skills, now):
         e["status"] = "drafted"
         e["broadcast_id"] = bid
     log.append(f"{'Scheduled' if body['send_at'] else 'Draft saved'}: broadcast {bid}, {len(todo)} changes. "
-               "Review it in Kit under Send > Broadcasts.")
+               "Review it in Kit under Send > Broadcasts. Before sending, click Continue and set "
+               "From address to Sleep Doctors Show (Kit resets it to The Snooze on every API save).")
     return bid, log
 
 

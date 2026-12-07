@@ -16,8 +16,15 @@ section that Kit fills in for each reader. Readers outside the US (Kit `country`
 3. **Merging that pull request** (and every Tuesday at 13:00 UTC) runs `.github/workflows/alert-draft.yml`.
    `tools/build_alert.py` puts every change not yet sent into ONE Kit draft broadcast to the SDS Alerts tag. If
    last week's draft was never sent, it is updated instead of making a second one.
-4. **Approve and send in Kit.** For the first 5 weeks Swapnil reviews and sends each draft. After that,
-   `"auto_send": true` in `alerts/config.json` schedules each alert automatically.
+4. **Approve and send in Kit.** For the first 5 weeks Swapnil reviews and sends each draft:
+   - Read the draft (Send > Broadcasts).
+   - Click **Continue** and set **From address** to **Sleep Doctors Show**. Kit's API can't pick a sender
+     name, so every draft the builder creates or updates starts as "The Snooze". Do this after the last
+     builder run, just before sending.
+   - Send (or schedule).
+
+   `"auto_send": true` in `alerts/config.json` would schedule alerts without this check, so they would go out
+   as "The Snooze". Keep it off unless that sender name is acceptable.
 5. Next run, the builder sees the broadcast was sent and marks those entries `"sent"`.
 
 No unsent changes means no email that week.
