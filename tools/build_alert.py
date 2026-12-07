@@ -134,7 +134,7 @@ def render(entries, cfg, macs, names, skills, today):
     preview = entries[0]["headline"] if entries else ""
     field = cfg["kit_state_field"]
     out = [
-        '<p>Hi {{ subscriber.first_name | default: "Doctor" }},</p>',
+        '<p>Hi{% if subscriber.first_name != blank %} {{ subscriber.first_name }}{% endif %},</p>',
         "<p>Here's what changed this week in insurer rules for sleep testing, CPAP and Inspire. "
         "Every item links to the insurer's own published policy.</p>",
         '<h2 style="margin:24px 0 4px">All states</h2>',
