@@ -286,6 +286,9 @@ def main(argv=None):
         print(f"Preview written to {a.preview}: {len(todo)} changes")
     if a.kit:
         key = os.environ.get("KIT_API_KEY")
+        if key:  # read-only check, so every run shows whether the key works
+            acct = Kit(key).call("GET", "/account").get("account", {})
+            print(f"Kit API key works (account: {acct.get('name', '?')}).")
         pending = [e for e in changes["entries"] if e.get("status", "new") != "sent"]
         if not pending:
             print("No changes waiting to be emailed: nothing to draft.")
