@@ -27,6 +27,8 @@ ALERTS = os.path.join(ROOT, "alerts")
 KIT = "https://api.kit.com/v4"
 SERVICES = {"hst": "Home sleep test", "in-lab": "In-lab sleep study", "pap": "CPAP",
             "hgns": "Inspire implant", "all": "All sleep services"}
+PLANS = {"commercial": "Commercial", "medicare": "Medicare", "medicare-advantage": "Medicare Advantage",
+         "medicaid": "Medicaid", "all": "All plan types"}
 
 
 def load(name):
@@ -59,9 +61,17 @@ def validate(entries, macs, names):
         if not eid or eid in seen:
             bad.append(f"entry id missing or repeated: {eid}")
         seen.add(eid)
-        for k in ("date", "insurer", "service", "headline", "what_changed", "what_to_do", "source_url"):
+        for k in ("date", "insurer", "service", "plan_type", "policy_name", "what_changed", "before", "now",
+                  "source_url"):
             if not e.get(k):
                 bad.append(f"{eid}: missing {k}")
+        if e.get("plan_type") and e["plan_type"] not in PLANS:
+            bad.append(f"{eid}: unknown plan_type {e['plan_type']} (use one of {', '.join(PLANS)})")
+        if e.get("effective"):
+            try:
+                datetime.date.fromisoformat(e["effective"])
+            except ValueError:
+                bad.append(f"{eid}: effective must be a date like 2027-01-01")
         if e.get("service") and e["service"] not in SERVICES:
             bad.append(f"{eid}: unknown service {e['service']}")
         if not str(e.get("source_url", "")).startswith("https://"):
@@ -103,23 +113,88 @@ def plain_style(body):
             '<div style="max-width:640px;margin:0 auto;text-align:left">' + body + "</div></td></tr></tbody></table>")
 
 
-def render_entry(e):
-    title = f"{esc(e['insurer'])}: {esc(SERVICES[e['service']])}"
-    parts = [f'<h3 style="margin:18px 0 4px">{title}</h3>',
-             f'<p style="margin:0 0 6px"><strong>{esc(e["headline"])}</strong></p>',
-             f'<p style="margin:0 0 6px"><strong>What changed:</strong> {esc(e["what_changed"])}</p>',
-             f'<p style="margin:0 0 6px"><strong>What to do:</strong> {esc(e["what_to_do"])}</p>']
-    meta = []
+# Newsletter-issue card (Swapnil, 7 Dec): one framed card per change, like The Snooze story cards.
+# Tag = insurer + service; headline = policy name and number; body = what changed, before -> now,
+# effective date, where it applies, plan type; then the official link; then "What to do" (only when the
+# policy itself states the step).
+BLUE, NAVY, ORANGE = "#004cf0", "#010723", "#fd4912"
+TXT = "font-family:Verdana, sans-serif;font-size:14px;color:#ffffff;line-height:1.5;margin:0"
+GAP = '<p style="font-size:14px;line-height:1.5;margin:0">&#8203;</p>'
+
+
+def bg(c):
+    return f"background-color:{c};background-image:linear-gradient({c},{c});"
+
+
+def white(inner):
+    """Keep text white in Gmail dark mode (same trick as the newsletter)."""
+    return ('<span class="sds-gmail-screen" style="display:block"><span class="sds-gmail-difference" '
+            f'style="display:block">{inner}</span></span>')
+
+
+def nice_date(iso):
+    d = datetime.date.fromisoformat(iso)
+    return f"{d.strftime('%B')} {d.day}, {d.year}"
+
+
+def where(e, macs, names):
+    st = entry_states(e, macs)
+    if st == ["*"]:
+        return "All states"
+    label = ", ".join(names.get(s, s) for s in st)
+    if e.get("macs"):
+        return f"Medicare region {', '.join(e['macs'])}: {label}"
+    return label
+
+
+def bullet(label, text):
+    return ('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+            f'<td width="40" valign="top" align="right" style="padding-right:12px;vertical-align:top;{TXT}">'
+            f'{white("&bull;")}</td><td valign="top" align="left" style="vertical-align:top;{TXT}">'
+            f'{white(f"<strong>{label}:</strong> {text}")}</td></tr></table>')
+
+
+def render_card(e, macs, names):
+    tag = f"{esc(e['insurer'].upper())} &middot; {esc(SERVICES[e['service']].upper())}"
+    head = esc(e["policy_name"]) + (f" ({esc(e['policy_number'])})" if e.get("policy_number") else "")
+    rows = [bullet("Before &rarr; now", f"{esc(e['before'])} &rarr; {esc(e['now'])}")]
     if e.get("effective"):
-        meta.append(f"Effective {esc(e['effective'])}.")
-    meta.append(f'<a href="{esc(e["source_url"])}">Read the official policy</a>')
-    parts.append(f'<p style="margin:0 0 12px;font-size:14px">{" ".join(meta)}</p>')
-    return "\n".join(parts)
+        rows.append(bullet("Effective", esc(nice_date(e["effective"]))))
+    rows.append(bullet("Applies in", esc(where(e, macs, names))))
+    rows.append(bullet("Plan type", esc(PLANS[e["plan_type"]])))
+    body = [f'<p style="{TXT}">{white(esc(e["what_changed"]))}</p>', GAP]
+    for r in rows:
+        body += [r, GAP]
+    body.append(f'<p style="{TXT}">{white("<em>Source:</em> &#128279; " + f"<a href=\"{esc(e['source_url'])}\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:#ffffff;text-decoration:underline;font-style:italic\">Official policy</a>")}</p>')
+    if e.get("what_to_do"):
+        body += [GAP, f'<p style="{TXT};font-size:14px;color:{ORANGE};font-weight:700">WHAT TO DO</p>',
+                 f'<p style="{TXT}">{white(esc(e["what_to_do"]))}</p>']
+    return (
+        '<div style="margin:24px auto 24px auto"><center><table cellPadding="0" cellSpacing="0" '
+        f'style="width:100%;margin:0 auto;max-width:640px;{bg(NAVY)}" bgcolor="{NAVY}"><tbody><tr>'
+        f'<td width="640" style="border-radius:12px;padding:4px;box-sizing:border-box;{bg(BLUE)}color:#ffffff;" bgcolor="{BLUE}">'
+        f'<table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation" '
+        f'style="width:100%;border-radius:0 0 8px 8px;{bg(NAVY)}" bgcolor="{NAVY}"><tr>'
+        f'<td style="border-radius:0 0 8px 8px;{bg(NAVY)}color:#ffffff;" bgcolor="{NAVY}">'
+        f'<table width="100%" border="0" cellPadding="0" cellSpacing="0" bgcolor="{BLUE}" '
+        f'style="{bg(BLUE)}padding:18px;margin:0"><tbody><tr><td width="100%" style="vertical-align:top;{bg(BLUE)}color:#ffffff;" bgcolor="{BLUE}">'
+        f'<h3 style="font-family:Verdana, sans-serif;font-size:14px;color:#ffffff;font-weight:700;line-height:1.5;margin:0">{white(tag)}</h3>'
+        f'<h2 style="font-family:Verdana, sans-serif;font-size:20px;color:#ffffff;font-weight:700;line-height:1.5;margin-top:14px;margin-bottom:0">{white(head)}</h2>'
+        '</td></tr></tbody></table>'
+        f'<table width="100%" border="0" cellPadding="0" cellSpacing="0" bgcolor="{NAVY}" '
+        f'style="padding:18px;margin:0;border-radius:0 0 8px 8px;{bg(NAVY)}"><tbody><tr>'
+        f'<td width="100%" style="border-radius:0 0 8px 8px;vertical-align:top;{bg(NAVY)}color:#ffffff;" bgcolor="{NAVY}">'
+        + "".join(body) +
+        '</td></tr></tbody></table></td></tr></table></td></tr></tbody></table></center></div>')
 
 
 NON_US = ("<p>State-by-state changes cover the US only. The changes above are for US insurers and Medicare, "
           "so they may not apply where you work.</p>")
 NO_STATE = "<p>Tell us your state to see local Medicare and insurer changes: just reply to this email with it.</p>"
+
+
+GMAIL_CSS = ('<style data-no-inline="true">u + div .sds-gmail-screen{background:#000;mix-blend-mode:screen}'
+             'u + div .sds-gmail-difference{background:#000;mix-blend-mode:difference}</style>\n')
 
 
 def render(entries, cfg, macs, names, skills, today):
@@ -132,7 +207,12 @@ def render(entries, cfg, macs, names, skills, today):
                 by_state.setdefault(s, []).append(e)
     n = len(entries)
     subject = f"Sleep insurance rule changes: {n} update{'s' if n != 1 else ''} this week"
-    preview = entries[0]["headline"] if entries else ""
+    preview = (entries[0].get("headline") or f"{entries[0]['insurer']}: {entries[0]['what_changed']}") if entries else ""
+    cards = []
+
+    def card(e):
+        cards.append(render_card(e, macs, names))
+        return f"@@CARD{len(cards) - 1}@@"
     field = cfg["kit_state_field"]
     out = [
         '<p>Hi{% if subscriber.first_name != blank %} {{ subscriber.first_name }}{% endif %},</p>',
@@ -140,7 +220,7 @@ def render(entries, cfg, macs, names, skills, today):
         "Every item links to the insurer's own published policy.</p>",
         '<h2 style="margin:24px 0 4px">All states</h2>',
     ]
-    out += [render_entry(e) for e in national] or ["<p>No national changes this week.</p>"]
+    out += [card(e) for e in national] or ["<p>No national changes this week.</p>"]
     out.append('<h2 style="margin:24px 0 4px">Your state</h2>')
     out.append(f'{{% assign sds_state = subscriber.{field} | strip | upcase %}}')
     out.append('{% assign sds_country = subscriber.country | strip %}')
@@ -155,7 +235,7 @@ def render(entries, cfg, macs, names, skills, today):
         for i, e in enumerate(local):
             out.append(f'{{% assign sds_e{i} = "{",".join(entry_states(e, macs))}" | split: "," %}}')
             out.append(f"{{% if sds_e{i} contains sds_state %}}")
-            out.append(render_entry(e))
+            out.append(card(e))
             out.append("{% endif %}")
         out.append("{% if sds_state == blank %}")
         out.append(NO_STATE)
@@ -180,7 +260,10 @@ def render(entries, cfg, macs, names, skills, today):
         "medical or billing advice. The insurer decides coverage; always check the linked policy. "
         f"Week of {(today + dt.timedelta(days=(7 - today.weekday()) % 7)).isoformat()}.</p>",
     ]
-    return subject, preview, plain_style("\n".join(out))
+    content = plain_style("\n".join(out))
+    for i, c in enumerate(cards):
+        content = content.replace(f"@@CARD{i}@@", c)
+    return subject, preview, GMAIL_CSS + content
 
 
 class Kit:

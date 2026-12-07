@@ -17,6 +17,8 @@ NOW = datetime.datetime(2026, 12, 8, 13, 0, tzinfo=datetime.timezone.utc)
 def entry(i, **kw):
     e = {"id": f"e{i}", "date": "2026-12-07", "insurer": "Cigna", "service": "hst",
          "headline": f"Headline {i}", "what_changed": "Age limit moved from 18 to 13.",
+         "plan_type": "commercial", "policy_name": f"Home sleep testing {i}", "policy_number": "CMM-0303",
+         "before": "Age 18+", "now": "Age 13+",
          "what_to_do": "Use the new form.", "source_url": "https://www.evicore.com/x.pdf", "states": ["*"]}
     e.update(kw)
     return e
@@ -78,7 +80,7 @@ class TestBuild(unittest.TestCase):
         self.assertIn('{% assign sds_changed = "AR,CO,LA,MS,NM,OK,TX" | split: "," %}', html)
         self.assertIn('{% assign sds_e0 = "AR,CO,LA,MS,NM,OK,TX" | split: "," %}', html)
         self.assertIn('{% assign sds_e1 = "TX" | split: "," %}', html)
-        self.assertEqual(html.count("Headline 2"), 1)  # each change written once
+        self.assertEqual(html.count("Home sleep testing 2"), 1)  # each change written once
         local = html.split("Your state")[1]
         self.assertNotIn("Headline 1", local)  # national items are not repeated per state
         self.assertIn("{% unless sds_changed contains sds_state %}", local)
@@ -91,13 +93,25 @@ class TestBuild(unittest.TestCase):
         local = html.split("Your state")[1]
         self.assertIn('{% if sds_country != blank and sds_country != "United States" %}', local)
         self.assertIn("cover the US only", local)
-        self.assertLess(local.index("cover the US only"), local.index("Headline 2"))
+        self.assertLess(local.index("cover the US only"), local.index("Home sleep testing 2"))
         self.assertEqual(html.count("{% if"), html.count("{% endif %}"))
 
     def test_render_with_only_national(self):
         _, _, html = B.render([entry(1)], CFG, MAC["macs"], MAC["state_names"], SKILLS, NOW.date())
         self.assertIn("{% if sds_state == blank %}", html)
         self.assertIn("No changes for your state this week.", html)
+
+    def test_card_fields(self):
+        e = entry(1, effective="2027-01-01")
+        _, _, html = B.render([e, entry(2, what_to_do="", states=["TX"])], CFG, MAC["macs"], MAC["state_names"],
+                              SKILLS, NOW.date())
+        for want in ["CIGNA &middot; HOME SLEEP TEST", "Home sleep testing 1 (CMM-0303)", "Age 18+ &rarr; Age 13+",
+                     "January 1, 2027", "All states", "Plan type:</strong> Commercial", "Official policy",
+                     "WHAT TO DO", "Texas"]:
+            self.assertIn(want, html)
+        self.assertEqual(html.count("WHAT TO DO"), 1)
+        self.assertNotIn("@@CARD", html)
+        self.assertIn("missing before", " ".join(B.validate([entry(1, before="")], MAC["macs"], MAC["state_names"])))
 
     def test_text_is_escaped(self):
         e = entry(1, what_changed="<script>x</script> {{ subscriber.email_address }} {% if %}")
