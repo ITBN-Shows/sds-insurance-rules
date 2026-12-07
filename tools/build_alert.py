@@ -18,6 +18,7 @@ With --kit:
   4. alerts/changes.json is rewritten with each entry's status and broadcast id.
 Weeks with no unsent entries create no email.
 """
+import re
 import argparse, datetime, html, json, os, sys, urllib.error, urllib.request
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -75,6 +76,30 @@ def validate(entries, macs, names):
         except ValueError as x:
             bad.append(str(x))
     return bad
+
+
+# Plain Snooze-welcome style (Swapnil, 7 Dec): no bordered cards; those are only for Snooze issues.
+FONT = "font-family:Verdana, -apple-system, BlinkMacSystemFont, sans-serif;"
+STYLES = {
+    "h2": FONT + "font-size:20px;color:#fdf2dc;font-weight:700;line-height:1.5;margin:24px 0 8px",
+    "h3": FONT + "font-size:16px;color:#fdf2dc;font-weight:700;line-height:1.5;margin:18px 0 4px",
+    "p": FONT + "font-size:14px;color:#999ca7;font-weight:400;line-height:1.5;margin:0 0 8px",
+    "a": "color:#fdf2dc;text-decoration:underline",
+}
+
+
+def plain_style(body):
+    """Give every h2/h3/p/a the plain style, keeping any extra inline style after it."""
+    def fix(m):
+        tag, rest = m.group(1), m.group(2) or ""
+        extra = re.search(r'style="([^"]*)"', rest)
+        rest = re.sub(r'\s*style="[^"]*"', "", rest)
+        style = STYLES[tag] + (";" + extra.group(1) if extra else "")
+        return f'<{tag} style="{style}"{rest}>'
+    body = re.sub(r"<(h2|h3|p|a)(\s[^>]*)?>", fix, body)
+    return ('<table cellPadding="0" cellSpacing="0" bgcolor="#010723" style="width:100%;margin:0 auto;'
+            'background-color:#010723"><tbody><tr><td align="center" style="padding:0 16px">'
+            '<div style="max-width:640px;margin:0 auto;text-align:left">' + body + "</div></td></tr></tbody></table>")
 
 
 def render_entry(e):
@@ -150,11 +175,11 @@ def render(entries, cfg, macs, names, skills, today):
         f'<a href="{esc(skills["prior-approvals"]["download"])}">Get the latest downloads</a> '
         f'(Prior Approvals v{esc(skills["prior-approvals"]["latest"])}, '
         f'Denial Appeals v{esc(skills["denial-appeals"]["latest"])}).</p>',
-        '<p style="font-size:13px;color:#555">This is a plain-English summary from the Sleep Doctors Show, not legal, '
+        '<p style="font-size:12px">This is a plain-English summary from the Sleep Doctors Show, not legal, '
         "medical or billing advice. The insurer decides coverage; always check the linked policy. "
         f"Week of {today.isoformat()}.</p>",
     ]
-    return subject, preview, "\n".join(out)
+    return subject, preview, plain_style("\n".join(out))
 
 
 class Kit:
