@@ -6,14 +6,14 @@ section that Kit fills in for each reader. Readers outside the US (Kit `country`
 
 ## How a week works
 
-1. **Monday 13:00 UTC: page check** (`.github/workflows/weekly-check.yml`, job `watch`).
+1. **Wednesday 13:00 UTC: page check** (`.github/workflows/weekly-check.yml`, job `watch`).
    `tools/watch_sources.py` reads every official policy page the rules link to and compares it with last week.
    Changed or unreadable pages are listed in a GitHub issue ("Policy pages to review"). The full line-by-line
    differences are in the run's `watch-report` download. Only fingerprints and date phrases are stored in the
    repo (`alerts/watch_state.json`), never policy text.
 2. **Review.** For each real change: update the rules file (via `authoring/author_rules.py`) and add an entry to
    `alerts/changes.json` (below), in one pull request. Formatting-only page changes need nothing.
-3. **Merging that pull request** (and every Tuesday at 13:00 UTC) runs `.github/workflows/alert-draft.yml`.
+3. **Merging that pull request** (and every Friday at 13:00 UTC) runs `.github/workflows/alert-draft.yml`.
    `tools/build_alert.py` puts every change not yet sent into ONE Kit draft broadcast to the SDS Alerts tag. If
    last week's draft was never sent, it is updated instead of making a second one.
 4. **Approve and send in Kit.** For the first 5 weeks Swapnil reviews and sends each draft:
@@ -21,7 +21,10 @@ section that Kit fills in for each reader. Readers outside the US (Kit `country`
    - Click **Continue** and set **From address** to **Sleep Doctors Show**. Kit's API can't pick a sender
      name, so every draft the builder creates or updates starts as "The Snooze". Do this after the last
      builder run, just before sending.
-   - Send (or schedule).
+   - Schedule it for **Monday 9:00 AM New York time** (the send time; Swapnil 7 Dec).
+
+   A weekly Claude task (Fridays) posts the draft summary in the project; when Swapnil replies "send", Claude
+   switches the sender and schedules it for Monday 9:00 AM New York time.
 
    `"auto_send": true` in `alerts/config.json` would schedule alerts without this check, so they would go out
    as "The Snooze". Keep it off unless that sender name is acceptable.
@@ -60,7 +63,7 @@ No unsent changes means no email that week.
 | `config.json` | Kit tag, state field, template, from address, auto-send switch, skills download page |
 | `changes.json` | The change log the email is built from |
 | `state_mac.json` | Each state's Medicare contractor (CMS "Who are the MACs") and state names |
-| `watch_state.json` | Fingerprints of each policy page (written by the Monday check) |
+| `watch_state.json` | Fingerprints of each policy page (written by the Wednesday check) |
 
 ## Secrets
 

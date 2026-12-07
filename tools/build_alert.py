@@ -18,6 +18,7 @@ With --kit:
   4. alerts/changes.json is rewritten with each entry's status and broadcast id.
 Weeks with no unsent entries create no email.
 """
+import datetime as dt
 import re
 import argparse, datetime, html, json, os, sys, urllib.error, urllib.request
 
@@ -177,7 +178,7 @@ def render(entries, cfg, macs, names, skills, today):
         f'Denial Appeals v{esc(skills["denial-appeals"]["latest"])}).</p>',
         '<p style="font-size:12px">This is a plain-English summary from the Sleep Doctors Show, not legal, '
         "medical or billing advice. The insurer decides coverage; always check the linked policy. "
-        f"Week of {today.isoformat()}.</p>",
+        f"Week of {(today + dt.timedelta(days=(7 - today.weekday()) % 7)).isoformat()}.</p>",
     ]
     return subject, preview, plain_style("\n".join(out))
 

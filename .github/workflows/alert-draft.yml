@@ -3,7 +3,7 @@ name: Weekly alert email draft
 # to subscribers tagged "SDS Alerts". Nothing is sent unless alerts/config.json has "auto_send": true.
 on:
   schedule:
-    - cron: "0 13 * * 2"   # Tuesdays 13:00 UTC (8am Eastern)
+    - cron: "0 13 * * 5"   # Fridays 13:00 UTC, so the alert is approved before its Monday 9am New York send
   workflow_dispatch:
   push:
     branches: [main]
