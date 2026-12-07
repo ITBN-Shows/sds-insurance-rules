@@ -40,20 +40,39 @@ No unsent changes means no email that week.
  "date": "2026-12-08",
  "insurer": "Cigna",
  "service": "hst",
+ "plan_type": "commercial",
+ "policy_name": "Home Sleep Testing",
+ "policy_number": "CMM-0303",
  "states": ["*"],
  "macs": [],
  "headline": "Cigna now allows home sleep tests from age 13",
  "what_changed": "The minimum age for a home sleep test dropped from 18 to 13.",
- "what_to_do": "For patients aged 13 to 17, you can now request a home test instead of an in-lab study.",
+ "before": "Age 18 and over",
+ "now": "Age 13 and over",
  "effective": "2027-01-01",
- "source_url": "https://www.evicore.com/..."
+ "source_url": "https://www.evicore.com/...",
+ "what_to_do": "Policy now requires ..."
 }
 ```
 
+Each change becomes one card in the email (newsletter-issue style, Swapnil 7 Dec):
+
+| Card part | Fields |
+|---|---|
+| Category tag | `insurer` + `service` |
+| Headline | `policy_name` (+ `policy_number` when the policy has one) |
+| Body | `what_changed`, `before` → `now`, `effective`, where it applies (from `states`/`macs`), `plan_type` |
+| Source | `source_url` (official policy link) |
+| What to do | `what_to_do`, after the link, **only when the policy itself states the step**. Word it as the policy's requirement ("Policy now requires ..."). Leave it out otherwise. Swapnil checks it in the Thursday review. |
+
+- Required: `id`, `date`, `insurer`, `service`, `plan_type`, `policy_name`, `what_changed`, `before`, `now`,
+  `source_url`. Optional: `policy_number`, `effective` (YYYY-MM-DD), `what_to_do`, `headline` (used only as the
+  inbox preview text).
 - `service`: `hst`, `in-lab`, `pap`, `hgns`, or `all`.
+- `plan_type`: `commercial`, `medicare`, `medicare-advantage`, `medicaid`, or `all`.
 - Where it applies: `"states": ["*"]` for every state, or a list of two-letter states (e.g. `["TX"]`), and/or
   `"macs"` for a Medicare local rule (names as in `state_mac.json`, e.g. `"Novitas JH"`). Not both `*` and a list.
-- Plain English, numbers stated exactly, one action. Official sources only; no AASM or CPT text.
+- Plain English, numbers stated exactly. Official sources only; no AASM or CPT text.
 - `status` and `broadcast_id` are filled in by the builder. Leave them out.
 
 ## Files
