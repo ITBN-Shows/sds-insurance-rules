@@ -1,7 +1,7 @@
 {
  "kit_tag_id": 26829133,
  "kit_state_field": "state",
- "kit_email_template_id": 5263416,
+ "kit_email_template_id": 5759854,
  "kit_from_address": "sleep@it-bn.com",
  "auto_send": false,
  "auto_send_note": "Leave false: Swapnil approves and sends each draft in Kit for the first 5 weeks. Set true later to schedule each alert automatically.",

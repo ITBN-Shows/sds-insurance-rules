@@ -18,6 +18,7 @@ With --kit:
   4. alerts/changes.json is rewritten with each entry's status and broadcast id.
 Weeks with no unsent entries create no email.
 """
+import re
 import argparse, datetime, html, json, os, sys, urllib.error, urllib.request
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -77,6 +78,30 @@ def validate(entries, macs, names):
     return bad
 
 
+# Plain Snooze-welcome style (Swapnil, 7 Dec): no bordered cards; those are only for Snooze issues.
+FONT = "font-family:Verdana, -apple-system, BlinkMacSystemFont, sans-serif;"
+STYLES = {
+    "h2": FONT + "font-size:20px;color:#fdf2dc;font-weight:700;line-height:1.5;margin:24px 0 8px",
+    "h3": FONT + "font-size:16px;color:#fdf2dc;font-weight:700;line-height:1.5;margin:18px 0 4px",
+    "p": FONT + "font-size:14px;color:#999ca7;font-weight:400;line-height:1.5;margin:0 0 8px",
+    "a": "color:#fdf2dc;text-decoration:underline",
+}
+
+
+def plain_style(body):
+    """Give every h2/h3/p/a the plain style, keeping any extra inline style after it."""
+    def fix(m):
+        tag, rest = m.group(1), m.group(2) or ""
+        extra = re.search(r'style="([^"]*)"', rest)
+        rest = re.sub(r'\s*style="[^"]*"', "", rest)
+        style = STYLES[tag] + (";" + extra.group(1) if extra else "")
+        return f'<{tag} style="{style}"{rest}>'
+    body = re.sub(r"<(h2|h3|p|a)(\s[^>]*)?>", fix, body)
+    return ('<table cellPadding="0" cellSpacing="0" bgcolor="#010723" style="width:100%;margin:0 auto;'
+            'background-color:#010723"><tbody><tr><td align="center" style="padding:0 16px">'
+            '<div style="max-width:640px;margin:0 auto;text-align:left">' + body + "</div></td></tr></tbody></table>")
+
+
 def render_entry(e):
     title = f"{esc(e['insurer'])}: {esc(SERVICES[e['service']])}"
     parts = [f'<h3 style="margin:18px 0 4px">{title}</h3>',
@@ -109,7 +134,7 @@ def render(entries, cfg, macs, names, skills, today):
     preview = entries[0]["headline"] if entries else ""
     field = cfg["kit_state_field"]
     out = [
-        '<p>Hi {{ subscriber.first_name | default: "Doctor" }},</p>',
+        '<p>Hi{% if subscriber.first_name != blank %} {{ subscriber.first_name }}{% endif %},</p>',
         "<p>Here's what changed this week in insurer rules for sleep testing, CPAP and Inspire. "
         "Every item links to the insurer's own published policy.</p>",
         '<h2 style="margin:24px 0 4px">All states</h2>',
@@ -150,11 +175,11 @@ def render(entries, cfg, macs, names, skills, today):
         f'<a href="{esc(skills["prior-approvals"]["download"])}">Get the latest downloads</a> '
         f'(Prior Approvals v{esc(skills["prior-approvals"]["latest"])}, '
         f'Denial Appeals v{esc(skills["denial-appeals"]["latest"])}).</p>',
-        '<p style="font-size:13px;color:#555">This is a plain-English summary from the Sleep Doctors Show, not legal, '
+        '<p style="font-size:12px">This is a plain-English summary from the Sleep Doctors Show, not legal, '
         "medical or billing advice. The insurer decides coverage; always check the linked policy. "
         f"Week of {today.isoformat()}.</p>",
     ]
-    return subject, preview, "\n".join(out)
+    return subject, preview, plain_style("\n".join(out))
 
 
 class Kit:
@@ -220,7 +245,7 @@ def run(kit, changes, cfg, macs, names, skills, now):
     bid = drafts[0] if drafts else None
     body = {
         "subject": subject, "preview_text": preview, "content": content,
-        "description": f"SDS rule-change alert {now.date().isoformat()}",
+        "description": f"SDS rule-change alert {now.date().isoformat()}. BEFORE SENDING: Continue > From address > Sleep Doctors Show",
         "public": False, "published_at": None, "send_at": send_time(cfg, now),
         "email_template_id": cfg["kit_email_template_id"], "email_address": cfg["kit_from_address"],
         "subscriber_filter": [{"all": [{"type": "tag", "ids": [cfg["kit_tag_id"]]}], "any": None, "none": None}],
@@ -230,7 +255,8 @@ def run(kit, changes, cfg, macs, names, skills, now):
         e["status"] = "drafted"
         e["broadcast_id"] = bid
     log.append(f"{'Scheduled' if body['send_at'] else 'Draft saved'}: broadcast {bid}, {len(todo)} changes. "
-               "Review it in Kit under Send > Broadcasts.")
+               "Review it in Kit under Send > Broadcasts. Before sending, click Continue and set "
+               "From address to Sleep Doctors Show (Kit resets it to The Snooze on every API save).")
     return bid, log
 
 
