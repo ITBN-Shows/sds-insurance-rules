@@ -1,10 +1,10 @@
 {
- "last_run": "2026-12-07",
+ "last_run": "2026-12-09",
  "pages": {
   "https://ambetterhealth.com/en/employers/pharmacy-resources/clinical-payment-policies": {
-   "changed": "2026-12-07",
-   "checked": "2026-12-07",
-   "hash": "bb2212f5c1fed7a9b568735c20cca497c45ff230ebbccede9fdc29966390d931",
+   "changed": "2026-12-09",
+   "checked": "2026-12-09",
+   "hash": "c9a75503fb09f4cf4b3e8e71507e231bc6aae482a5df2ce50fc2757d7fe09f5c",
    "id": "5323c99375477a39",
    "signals": [],
    "used_by": [
@@ -13,7 +13,7 @@
   },
   "https://guidelines.carelonmedicalbenefitsmanagement.com/": {
    "changed": "2026-12-07",
-   "checked": "2026-12-07",
+   "checked": "2026-12-09",
    "hash": "622ae7d44cb5f22e826bfce120886a476054f7fcaa08807650c220c681c1cc40",
    "id": "a185ae62637d56d9",
    "signals": [],
@@ -23,7 +23,7 @@
   },
   "https://guidelines.carelonmedicalbenefitsmanagement.com/sleep-disorder-management-2026-11-15/": {
    "changed": "2026-12-07",
-   "checked": "2026-12-07",
+   "checked": "2026-12-09",
    "hash": "e9711a38466ca2604fe27dd2d97cc06dadfbff265fb87d5b0bcb1a330fe2cf60",
    "id": "5ddf8758bc00cfd4",
    "signals": [
@@ -43,7 +43,7 @@
   },
   "https://mcp.humana.com/tad/tad_new/Home.aspx": {
    "changed": "2026-12-07",
-   "checked": "2026-12-07",
+   "checked": "2026-12-09",
    "hash": "304255276feca7072d72c7c07acfd0994516b88717877f3e70bdaacfa64475ea",
    "id": "52ab2ed1c1a1d16f",
    "signals": [],
@@ -54,7 +54,7 @@
   },
   "https://medicalpolicy.bcbstx.com/": {
    "changed": "2026-12-07",
-   "checked": "2026-12-07",
+   "checked": "2026-12-09",
    "hash": "32b4c10fd1364309187038901091a70812692a3663ed8b292441d90c1f473af6",
    "id": "8a0e7bb1257c1533",
    "signals": [],
@@ -64,7 +64,7 @@
   },
   "https://medicalpolicy.bcbstx.com/content/dam/bcbs/medicalpolicy/pdf/medicine/MED204.005_2026-10-01.pdf": {
    "changed": "2026-12-07",
-   "checked": "2026-12-07",
+   "checked": "2026-12-09",
    "hash": "01daf29ddf65d1ed0d49fa6b7e1cd70e31478493bfc9ff719179dbebc0c9e0ee",
    "id": "7fa7ce6a5ca2d5e5",
    "signals": [
@@ -77,7 +77,7 @@
   },
   "https://medicalpolicy.bcbstx.com/content/dam/bcbs/medicalpolicy/pdf/medicine/MED204.006_2026-05-15.pdf": {
    "changed": "2026-12-07",
-   "checked": "2026-12-07",
+   "checked": "2026-12-09",
    "hash": "b2be7a0ad9a3669a17db6077c0a262e5da08782fd2f6bdb6f371f0f86fbee63a",
    "id": "1ed76d650cd68466",
    "signals": [
@@ -89,9 +89,9 @@
    ]
   },
   "https://medicalpolicy.bcbstx.com/content/dam/bcbs/medicalpolicy/pdf/surgery/SUR706.009_2026-01-01.pdf": {
-   "changed": "2026-12-07",
-   "checked": "2026-12-07",
-   "hash": "58c1aa9b3c4814e18ccd3d325bba23b31d7c74962679e9a0ec4b388097ab9827",
+   "changed": "2026-12-09",
+   "checked": "2026-12-09",
+   "hash": "ef7675a67202d0ddd497a2e6da952d8772f007c7efd8b6a5944c80c02e61df20",
    "id": "5e49fbb855a86a23",
    "signals": [
     "Effective Date 01/01/2026",
@@ -103,7 +103,7 @@
   },
   "https://medpolicy.ibx.com/": {
    "changed": "2026-12-07",
-   "checked": "2026-12-07",
+   "checked": "2026-12-09",
    "hash": "39459ba95dfc61bf35ef4b5d18dad897ee4e8edd54bcdd45e93997c30095a25f",
    "id": "1488011470186795",
    "signals": [],
@@ -113,7 +113,7 @@
   },
   "https://medpolicy.ibx.com/ibc/Commercial/Pages/Policy/69c3c2f7-c384-42c2-9789-edd01774f747.aspx": {
    "changed": "2026-12-07",
-   "checked": "2026-12-07",
+   "checked": "2026-12-09",
    "hash": "cd2042b67f77ff44ac3e372708b8b3979c106e74cb5c0780ff06fb4c6a49d81a",
    "id": "de8c5f6e679d92d3",
    "signals": [
@@ -132,7 +132,7 @@
   },
   "https://static.cigna.com/assets/chcp/pdf/coveragePolicies/medical/mm_0158_coveragepositioncriteria_obstructive_sleep_apnea_diag_trtment_svc.pdf": {
    "changed": "2026-12-07",
-   "checked": "2026-12-07",
+   "checked": "2026-12-09",
    "hash": "b95d5676359e063f2a45e3ae150c160d786af976e46f7b24553e4cb0bd59d34c",
    "id": "7cedbe944319e685",
    "signals": [
@@ -145,7 +145,7 @@
   },
   "https://uhcprovider.com/content/dam/provider/docs/public/policies/index/commercial/obstructive-sleep-apnea-treatment-11012026.pdf": {
    "changed": "2026-12-07",
-   "checked": "2026-12-07",
+   "checked": "2026-12-09",
    "hash": "64ca2dd8540a7c5f77ffae32606cb5b4e2ee82645e570f0b3d81dd1665c0ba73",
    "id": "203a460961706022",
    "signals": [
@@ -159,7 +159,7 @@
   },
   "https://www.aetna.com/cpb/medical/data/1_99/0004.html": {
    "changed": "2026-12-07",
-   "checked": "2026-12-07",
+   "checked": "2026-12-09",
    "hash": "96c5e6112a76f05d455838b0bdc9f4949e58dd468ba1d45a0eb6d8383544cc8f",
    "id": "b0839560a0beb5f6",
    "signals": [
@@ -181,7 +181,7 @@
   },
   "https://www.ambetterhealth.com/content/dam/centene/iowa-total-care/Ambetter/clinical-policies/CP.MP.180.pdf": {
    "changed": "2026-12-07",
-   "checked": "2026-12-07",
+   "checked": "2026-12-09",
    "hash": "e6d191df42983baab88395cc44020496b4cb45412d379410178f5f268c62f2de",
    "id": "51f2714e64c3a6ff",
    "signals": [
@@ -200,7 +200,7 @@
   },
   "https://www.ambetterhealth.com/content/dam/centene/iowa-total-care/Ambetter/clinical-policies/CP.MP.248.pdf": {
    "changed": "2026-12-07",
-   "checked": "2026-12-07",
+   "checked": "2026-12-09",
    "hash": "fcd9f6ea3a0e80be86d3d8508d7baf6ff6fc4e0b5c141c8d1ee33458703468cb",
    "id": "a70486dba6b9b522",
    "signals": [
@@ -219,7 +219,7 @@
   },
   "https://www.anthem.com/medpolicies/abc/active/mp_pw_a050503.html": {
    "changed": "2026-12-07",
-   "checked": "2026-12-07",
+   "checked": "2026-12-09",
    "hash": "06ffb47a4d1769a12798edc9c4dd99bce7c48c0530bc2f380497bf053ae4c209",
    "id": "ba198c74e9363315",
    "signals": [
@@ -238,7 +238,7 @@
   },
   "https://www.cms.gov/medicare-coverage-database/search.aspx": {
    "changed": "2026-12-07",
-   "checked": "2026-12-07",
+   "checked": "2026-12-09",
    "hash": "c6e4f927276c7f333d43579fa28413c76c820e9798dbc23daa1bcfe19ece235e",
    "id": "3e452332e569dc57",
    "signals": [],
@@ -249,7 +249,7 @@
   },
   "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?LCDId=33718": {
    "changed": "2026-12-07",
-   "checked": "2026-12-07",
+   "checked": "2026-12-09",
    "hash": "e971f773a2eb5e54ae31b6ce3ca324e33de5658eb311b0e1363de90417cafef8",
    "id": "e4452936b61a5cd6",
    "signals": [
@@ -268,7 +268,7 @@
   },
   "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?LCDId=38385": {
    "changed": "2026-12-07",
-   "checked": "2026-12-07",
+   "checked": "2026-12-09",
    "hash": "7fc1ce3585ec39aba4112feceee71c5e5c5d5b246510daa9030a55d7a0631947",
    "id": "266d618c9f2e7bf6",
    "signals": [
@@ -281,7 +281,7 @@
   },
   "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdId=33405": {
    "changed": "2026-12-07",
-   "checked": "2026-12-07",
+   "checked": "2026-12-09",
    "hash": "be4fb4784c71c6734150b1c3aaef8b6dd4b41f19c1fcb1ddc106a5abc1ba2049",
    "id": "4acc2555ce1b93e8",
    "signals": [
@@ -295,7 +295,7 @@
   },
   "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdId=35050": {
    "changed": "2026-12-07",
-   "checked": "2026-12-07",
+   "checked": "2026-12-09",
    "hash": "f6013b0d51afe4e2a29bf91012386ed1b43a19c33188cf18226b1b9e5dc515eb",
    "id": "104a351b5adc129f",
    "signals": [
@@ -315,7 +315,7 @@
   },
   "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdId=36839": {
    "changed": "2026-12-07",
-   "checked": "2026-12-07",
+   "checked": "2026-12-09",
    "hash": "c763b8b72832c8fece49edb4c5ac3fedcd83392f3c0a738326914c6101bbe378",
    "id": "0ab8ba7d8e6dcbfb",
    "signals": [
@@ -329,7 +329,7 @@
   },
   "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdId=36902": {
    "changed": "2026-12-07",
-   "checked": "2026-12-07",
+   "checked": "2026-12-09",
    "hash": "baf00eb9e30d334cf677cad5a6d7a2c4508d3c108b4f120a90d52973217269ab",
    "id": "36a6954d174781cd",
    "signals": [
@@ -349,7 +349,7 @@
   },
   "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdid=36593": {
    "changed": "2026-12-07",
-   "checked": "2026-12-07",
+   "checked": "2026-12-09",
    "hash": "0800bf1c5a507f75a16435dfdbc22cab095f87a26d35df0f34289e867960ac28",
    "id": "a614a96f5519297f",
    "signals": [
@@ -365,7 +365,7 @@
   },
   "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdid=38276": {
    "changed": "2026-12-07",
-   "checked": "2026-12-07",
+   "checked": "2026-12-09",
    "hash": "382a7488f0c11649f604f1c8d5337765f5f72129f05056085624d527d7187ac2",
    "id": "224b80141211b168",
    "signals": [],
@@ -375,7 +375,7 @@
   },
   "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=330": {
    "changed": "2026-12-07",
-   "checked": "2026-12-07",
+   "checked": "2026-12-09",
    "hash": "54d5b6e74d0bf4090e11e4e741c51f8aa5bda7fbd7730c02934aaed78010ac60",
    "id": "1ebcdbd84d86e930",
    "signals": [
@@ -387,13 +387,12 @@
    ]
   },
   "https://www.evicore.com/cigna": {
-   "changed": "2026-12-07",
-   "checked": "2026-12-07",
-   "hash": "4a1c9a262001cacc8be760e044c72cc990697590216b55e0f9c481ad7251b997",
+   "changed": "2026-12-09",
+   "checked": "2026-12-09",
+   "hash": "1a6edb3d2df5dba3b6b893c4a575b652f10eb3b562913099bb7a8cd83aaba943",
    "id": "a539f1dc9a1d0df5",
    "signals": [
     "Effective 02/02/2027",
-    "Effective 12/08/2026",
     "Effective 01/01/2027"
    ],
    "used_by": [
@@ -402,7 +401,7 @@
   },
   "https://www.evicore.com/sites/default/files/clinical-guidelines/2026-07/Cigna_Sleep%20Disordered%20Breathing%20Diagnosis%20and%20Treatment%20Guidelines_%20V2.0.2026_eff11.05.2026_Pub07.20.2026.pdf": {
    "changed": "2026-12-07",
-   "checked": "2026-12-07",
+   "checked": "2026-12-09",
    "hash": "b4bc35c6dd394067511a13a4767c724ddb1296a2f040bb122e1f3d2adcd90d9d",
    "id": "21917d5ea445b17d",
    "signals": [
@@ -419,7 +418,7 @@
   },
   "https://www.priorityhealth.com/-/media/priorityhealth/documents/medical-policies/91333.pdf?la=en": {
    "changed": "2026-12-07",
-   "checked": "2026-12-07",
+   "checked": "2026-12-09",
    "hash": "a2eb81322f04055abba80c0f7206e3f17f67e2746a5fdfef13c63710dd8ace9f",
    "id": "cb59436a16911324",
    "signals": [
@@ -436,7 +435,7 @@
   },
   "https://www.priorityhealth.com/provider/manual/medical-policies": {
    "changed": "2026-12-07",
-   "checked": "2026-12-07",
+   "checked": "2026-12-09",
    "hash": "d31ba60dada6ba008c32d5ca807c2ee7a23adadebb6e3dfbc52af28e2a4dee9a",
    "id": "3f524888008fcb81",
    "signals": [
@@ -448,7 +447,7 @@
   },
   "https://www.priorityhealth.com/provider/manual/services/medical/sleep-studies": {
    "changed": "2026-12-07",
-   "checked": "2026-12-07",
+   "checked": "2026-12-09",
    "hash": "3e5194f69ca9d770dd9db40e562c41be24d6a15bded37ca2b86a16ac217a169c",
    "id": "50147fd6d7e2edcd",
    "signals": [
@@ -460,7 +459,7 @@
   },
   "https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-medical-drug/sleep-studies.pdf": {
    "changed": "2026-12-07",
-   "checked": "2026-12-07",
+   "checked": "2026-12-09",
    "hash": "33b11602b6c02a1eed96cc5e0ee04e9b766d9e390070f60256f60c39128e5acf",
    "id": "9893c671ef166dac",
    "signals": [
@@ -473,9 +472,9 @@
    ]
   },
   "https://www.uhcprovider.com/en/policies-protocols/commercial-policies/commercial-medical-drug-policies.html": {
-   "changed": "2026-12-07",
-   "checked": "2026-12-07",
-   "hash": "99ae3a9f47a8eb6243da55d24b7e54f2b41d211e500c8d73d6088e9b83453a21",
+   "changed": "2026-12-09",
+   "checked": "2026-12-09",
+   "hash": "a51200cd70466cf6caae0734716ee3fc8dd494f25415776eb4bf022d67381947",
    "id": "115a30d3b7b6dbed",
    "signals": [
     "Published 10.01.2026",
