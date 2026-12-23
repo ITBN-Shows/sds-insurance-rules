@@ -1,15 +1,15 @@
 {
  "fetch_check": "SDS-RULES-OK-7Q4M",
  "schema_version": 2,
- "file_updated": "2026-12-03",
- "last_checked": "2026-12-03",
+ "file_updated": "2026-12-23",
+ "last_checked": "2026-12-23",
  "service": "hgns",
  "service_name": "Inspire implant (hypoglossal nerve stimulation)",
  "insurer_id": "ambetter",
  "insurer": "Ambetter / Centene (non-Medicare plans)",
  "policy": "Clinical Policy CP.MP.180, Implantable Hypoglossal Nerve Stimulation for OSA (Inspire section)",
  "policy_number": "CP.MP.180",
- "policy_date": "last revised 2026-01",
+ "policy_date": "last revised 2026-10",
  "source_url": "https://www.ambetterhealth.com/content/dam/centene/iowa-total-care/Ambetter/clinical-policies/CP.MP.180.pdf",
  "prior_auth": "Check the state Ambetter plan's prior authorization list.",
  "questions": {
@@ -184,7 +184,7 @@
   "Current height, weight and BMI"
  ],
  "notes": [
-  "Genio device has its own criteria (age 22+, BMI 32 or under, AHI 15-65); Down syndrome age 13-18 has separate criteria (AHI 10-50); not covered by this check.",
+  "Genio device has its own criteria (age 22+, BMI 32 or under, AHI 15-65); Down syndrome age 13-18 has separate criteria (AHI over 10 and under 50); not covered by this check.",
   "Ambetter plans are state-specific; some states post their own copy of this policy."
  ],
  "skill_versions": {

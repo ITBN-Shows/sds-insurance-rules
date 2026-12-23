@@ -358,8 +358,22 @@
    "service": "in-lab",
    "insurer": "ambetter",
    "path": "rules/in-lab/ambetter.json",
-   "states": [],
+   "states": [
+    "*"
+   ],
    "policy_date": "last revised 2025-10"
+  },
+  {
+   "service": "in-lab",
+   "insurer": "ambetter",
+   "path": "rules/in-lab/ambetter-2026-10.json",
+   "states": [
+    "AL",
+    "IA",
+    "NJ",
+    "PA"
+   ],
+   "policy_date": "last revised 2026-10 (AL, IA, NJ and PA copies)"
   },
   {
    "service": "hst",
@@ -450,7 +464,7 @@
    "insurer": "ambetter",
    "path": "rules/hgns/ambetter.json",
    "states": [],
-   "policy_date": "last revised 2026-01"
+   "policy_date": "last revised 2026-10"
   },
   {
    "service": "hgns",
