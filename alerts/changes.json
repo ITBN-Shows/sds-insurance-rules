@@ -1,4 +1,46 @@
 {
  "about": "One entry per rule change doctors should know about. Written when a rules file is updated. The weekly alert email is built from entries that are not yet sent. See alerts/README.md.",
- "entries": []
+ "entries": [
+  {
+   "id": "2026-12-16-cigna-hgns-policy-0158",
+   "date": "2026-12-16",
+   "insurer": "Cigna",
+   "service": "hgns",
+   "plan_type": "commercial",
+   "policy_name": "Surgical Treatments for Obstructive Sleep Apnea",
+   "policy_number": "0158",
+   "states": [
+    "*"
+   ],
+   "macs": [],
+   "headline": "Cigna published a new version of its Inspire policy",
+   "what_changed": "Cigna published a new version of policy 0158, effective 15 Dec 2026, and says it revised its Inspire (hypoglossal nerve stimulation) statements. The numbers for Inspire are the same: age 18 or older, AHI 15 to 100, BMI 40 or under, central and mixed apneas 25% or less of the AHI. The current version asks for documentation that names the specific device to be implanted.",
+   "before": "Version effective 15 Jun 2026",
+   "now": "Version effective 15 Dec 2026",
+   "effective": "2026-12-15",
+   "source_url": "https://static.cigna.com/assets/chcp/pdf/coveragePolicies/medical/mm_0158_coveragepositioncriteria_obstructive_sleep_apnea_diag_trtment_svc.pdf",
+   "what_to_do": "Policy now requires documentation that identifies the specific Inspire (HGNS) device or system to be implanted."
+  },
+  {
+   "id": "2026-12-23-ambetter-in-lab-cp-mp-248",
+   "date": "2026-12-23",
+   "insurer": "Ambetter",
+   "service": "in-lab",
+   "plan_type": "commercial",
+   "policy_name": "Facility-based Sleep Studies for Obstructive Sleep Apnea",
+   "policy_number": "CP.MP.248",
+   "states": [
+    "AL",
+    "IA",
+    "NJ",
+    "PA"
+   ],
+   "macs": [],
+   "headline": "Ambetter lowers the BMI cutoff for an in-lab sleep study to 45",
+   "what_changed": "In Ambetter's new version of CP.MP.248 (last revised October 2026), an adult with suspected sleep apnea and a BMI of 45 or more can go straight to an in-lab study instead of a home test. The cutoff was 50. The lung disease risk factor is now wider: significant heart or lung disease, such as heart failure or COPD. The policy also adds rules for a repeat CPAP or BiPAP titration in the lab.",
+   "before": "BMI 50 or more",
+   "now": "BMI 45 or more",
+   "source_url": "https://www.ambetterhealth.com/content/dam/centene/iowa-total-care/Ambetter/clinical-policies/CP.MP.248.pdf"
+  }
+ ]
 }
