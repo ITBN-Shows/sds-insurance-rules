@@ -1,4 +1,25 @@
 {
  "about": "One entry per rule change doctors should know about. Written when a rules file is updated. The weekly alert email is built from entries that are not yet sent. See alerts/README.md.",
- "entries": []
+ "entries": [
+  {
+   "id": "2026-12-16-cigna-hgns-policy-0158",
+   "date": "2026-12-16",
+   "insurer": "Cigna",
+   "service": "hgns",
+   "plan_type": "commercial",
+   "policy_name": "Surgical Treatments for Obstructive Sleep Apnea",
+   "policy_number": "0158",
+   "states": [
+    "*"
+   ],
+   "macs": [],
+   "headline": "Cigna published a new version of its Inspire policy",
+   "what_changed": "Cigna published a new version of policy 0158, effective 15 Dec 2026, and says it revised its Inspire (hypoglossal nerve stimulation) statements. The numbers for Inspire are the same: age 18 or older, AHI 15 to 100, BMI 40 or under, central and mixed apneas 25% or less of the AHI. The current version asks for documentation that names the specific device to be implanted.",
+   "before": "Version effective 15 Jun 2026",
+   "now": "Version effective 15 Dec 2026",
+   "effective": "2026-12-15",
+   "source_url": "https://static.cigna.com/assets/chcp/pdf/coveragePolicies/medical/mm_0158_coveragepositioncriteria_obstructive_sleep_apnea_diag_trtment_svc.pdf",
+   "what_to_do": "Policy now requires documentation that identifies the specific Inspire (HGNS) device or system to be implanted."
+  }
+ ]
 }
