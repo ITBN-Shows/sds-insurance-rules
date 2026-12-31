@@ -1,16 +1,16 @@
 {
  "fetch_check": "SDS-RULES-OK-7Q4M",
  "schema_version": 2,
- "file_updated": "2026-12-03",
- "last_checked": "2026-12-03",
+ "file_updated": "2026-12-31",
+ "last_checked": "2026-12-31",
  "service": "hgns",
  "service_name": "Inspire implant (hypoglossal nerve stimulation)",
  "insurer_id": "uhc",
  "insurer": "UnitedHealthcare (commercial and Individual Exchange)",
- "policy": "Medical Policy 2026T0525VV, Obstructive and Central Sleep Apnea Treatment",
- "policy_number": "2026T0525VV",
- "policy_date": "2026-11-01",
- "source_url": "https://uhcprovider.com/content/dam/provider/docs/public/policies/index/commercial/obstructive-sleep-apnea-treatment-11012026.pdf",
+ "policy": "Medical Policy 0116.UHC.NATL.MED.50, Obstructive and Central Sleep Apnea Treatment",
+ "policy_number": "0116.UHC.NATL.MED.50",
+ "policy_date": "2027-01-01",
+ "source_url": "https://www.uhcprovider.com/content/dam/provider/docs/public/policies/index/commercial/obstructive-sleep-apnea-treatment-01012027.pdf",
  "prior_auth": "Check UHC's prior authorization list for the patient's plan; the policy itself does not say.",
  "questions": {
   "age": {
@@ -45,15 +45,15 @@
  "criteria": [
   {
    "id": "adult",
-   "text": "Adult (policy says 'adult'; 18+ assumed)",
+   "text": "Adult (policy says 'adults'; 18+ assumed, see the note on ages 18-21)",
    "field": "age",
    "op": ">=",
    "value": 18,
    "keywords": [
     "adult"
    ],
-   "source_url": "https://uhcprovider.com/content/dam/provider/docs/public/policies/index/commercial/obstructive-sleep-apnea-treatment-11012026.pdf",
-   "last_updated": "2026-12-03"
+   "source_url": "https://www.uhcprovider.com/content/dam/provider/docs/public/policies/index/commercial/obstructive-sleep-apnea-treatment-01012027.pdf",
+   "last_updated": "2026-12-31"
   },
   {
    "id": "bmi",
@@ -66,8 +66,8 @@
    "keywords": [
     "BMI"
    ],
-   "source_url": "https://uhcprovider.com/content/dam/provider/docs/public/policies/index/commercial/obstructive-sleep-apnea-treatment-11012026.pdf",
-   "last_updated": "2026-12-03"
+   "source_url": "https://www.uhcprovider.com/content/dam/provider/docs/public/policies/index/commercial/obstructive-sleep-apnea-treatment-01012027.pdf",
+   "last_updated": "2026-12-31"
   },
   {
    "id": "ahi",
@@ -81,8 +81,8 @@
    "keywords": [
     "AHI"
    ],
-   "source_url": "https://uhcprovider.com/content/dam/provider/docs/public/policies/index/commercial/obstructive-sleep-apnea-treatment-11012026.pdf",
-   "last_updated": "2026-12-03"
+   "source_url": "https://www.uhcprovider.com/content/dam/provider/docs/public/policies/index/commercial/obstructive-sleep-apnea-treatment-01012027.pdf",
+   "last_updated": "2026-12-31"
   },
   {
    "id": "psg",
@@ -96,8 +96,8 @@
     "polysomnograph",
     "in-lab"
    ],
-   "source_url": "https://uhcprovider.com/content/dam/provider/docs/public/policies/index/commercial/obstructive-sleep-apnea-treatment-11012026.pdf",
-   "last_updated": "2026-12-03"
+   "source_url": "https://www.uhcprovider.com/content/dam/provider/docs/public/policies/index/commercial/obstructive-sleep-apnea-treatment-01012027.pdf",
+   "last_updated": "2026-12-31"
   },
   {
    "id": "central",
@@ -111,8 +111,8 @@
     "central",
     "mixed"
    ],
-   "source_url": "https://uhcprovider.com/content/dam/provider/docs/public/policies/index/commercial/obstructive-sleep-apnea-treatment-11012026.pdf",
-   "last_updated": "2026-12-03"
+   "source_url": "https://www.uhcprovider.com/content/dam/provider/docs/public/policies/index/commercial/obstructive-sleep-apnea-treatment-01012027.pdf",
+   "last_updated": "2026-12-31"
   },
   {
    "id": "dise",
@@ -124,8 +124,8 @@
     "DISE",
     "concentric"
    ],
-   "source_url": "https://uhcprovider.com/content/dam/provider/docs/public/policies/index/commercial/obstructive-sleep-apnea-treatment-11012026.pdf",
-   "last_updated": "2026-12-03"
+   "source_url": "https://www.uhcprovider.com/content/dam/provider/docs/public/policies/index/commercial/obstructive-sleep-apnea-treatment-01012027.pdf",
+   "last_updated": "2026-12-31"
   },
   {
    "id": "pap",
@@ -140,8 +140,8 @@
     "intoleran",
     "refus"
    ],
-   "source_url": "https://uhcprovider.com/content/dam/provider/docs/public/policies/index/commercial/obstructive-sleep-apnea-treatment-11012026.pdf",
-   "last_updated": "2026-12-03"
+   "source_url": "https://www.uhcprovider.com/content/dam/provider/docs/public/policies/index/commercial/obstructive-sleep-apnea-treatment-01012027.pdf",
+   "last_updated": "2026-12-31"
   }
  ],
  "documents": [
@@ -151,8 +151,12 @@
   "Current height, weight and BMI"
  ],
  "notes": [
+  "For the Genio device UHC uses age 22+, BMI 32 or under, AHI 15-65, central + mixed apneas under 25%, no complete concentric collapse on DISE, and PAP that failed or was refused or not tolerated. Any other hypoglossal nerve device counts as unproven, so it isn't covered.",
+  "Age 18-21: UHC's policy text says only 'adults' for Inspire, but its December 2026 bulletin says 22 and over. Confirm with UHC before sending a request for this age group.",
+  "Down syndrome, age 10-18 (Inspire only): separate criteria; not covered by this check.",
   "UHC Medicare Advantage uses a different policy.",
-  "Repeat the sleep study after big weight change, heart changes or returning symptoms."
+  "Repeat the in-lab sleep study if weight has changed by 10% or more since the last one.",
+  "UHC's current copy of this policy (check for newer versions): https://www.uhcprovider.com/content/dam/provider/docs/public/policies/comm-medical-drug/obstructive-sleep-apnea-treatment.pdf"
  ],
  "skill_versions": {
   "prior-approvals": {

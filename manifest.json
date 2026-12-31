@@ -45,21 +45,21 @@
    "insurer": "uhc",
    "path": "rules/hst/uhc.json",
    "policy_date": "2026-07-01",
-   "last_checked": "2026-12-03"
+   "last_checked": "2026-12-31"
   },
   {
    "service": "in-lab",
    "insurer": "uhc",
    "path": "rules/in-lab/uhc.json",
    "policy_date": "2026-07-01",
-   "last_checked": "2026-12-03"
+   "last_checked": "2026-12-31"
   },
   {
    "service": "hgns",
    "insurer": "uhc",
    "path": "rules/hgns/uhc.json",
-   "policy_date": "2026-11-01",
-   "last_checked": "2026-12-03"
+   "policy_date": "2027-01-01",
+   "last_checked": "2026-12-31"
   },
   {
    "service": "hst",

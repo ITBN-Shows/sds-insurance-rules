@@ -1,8 +1,8 @@
 {
  "fetch_check": "SDS-RULES-OK-7Q4M",
  "schema_version": 2,
- "file_updated": "2026-12-03",
- "last_checked": "2026-12-03",
+ "file_updated": "2026-12-31",
+ "last_checked": "2026-12-31",
  "service": "in-lab",
  "service_name": "In-lab sleep study (including split-night)",
  "insurer_id": "uhc",
@@ -144,6 +144,7 @@
   "Visit note with symptoms"
  ],
  "notes": [
+  "From 1 Feb 2027 a new version applies (policy 0098.UHC.NATL.MED.47): a patient without the physical or cognitive ability to do a home test also qualifies for an in-lab study. A repeat in-lab titration for ongoing symptoms or a 10% weight change is covered only if auto-adjusting CPAP has been tried and failed; it is also covered if the patient isn't a candidate for auto-adjusting CPAP. https://www.uhcprovider.com/content/dam/provider/docs/public/policies/index/commercial/sleep-studies-02012027.pdf",
   "Repeat in-lab studies: symptoms persist despite proper treatment (after fixing mask/leak/pressure problems), or weight change of 10% or more.",
   "Not covered: in-lab studies for insomnia, depression or body-clock disorders; PAP-Nap daytime studies; actigraphy."
  ],
