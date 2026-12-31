@@ -1,4 +1,84 @@
 {
  "about": "One entry per rule change doctors should know about. Written when a rules file is updated. The weekly alert email is built from entries that are not yet sent. See alerts/README.md.",
- "entries": []
+ "entries": [
+  {
+   "id": "2026-12-16-cigna-hgns-policy-0158",
+   "date": "2026-12-16",
+   "insurer": "Cigna",
+   "service": "hgns",
+   "plan_type": "commercial",
+   "policy_name": "Surgical Treatments for Obstructive Sleep Apnea",
+   "policy_number": "0158",
+   "states": [
+    "*"
+   ],
+   "macs": [],
+   "headline": "Cigna published a new version of its Inspire policy",
+   "what_changed": "Cigna published a new version of policy 0158, effective 15 Dec 2026, and says it revised its Inspire (hypoglossal nerve stimulation) statements. The numbers for Inspire are the same: age 18 or older, AHI 15 to 100, BMI 40 or under, central and mixed apneas 25% or less of the AHI. The current version asks for documentation that names the specific device to be implanted.",
+   "before": "Version effective 15 Jun 2026",
+   "now": "Version effective 15 Dec 2026",
+   "effective": "2026-12-15",
+   "source_url": "https://static.cigna.com/assets/chcp/pdf/coveragePolicies/medical/mm_0158_coveragepositioncriteria_obstructive_sleep_apnea_diag_trtment_svc.pdf",
+   "what_to_do": "Policy now requires documentation that identifies the specific Inspire (HGNS) device or system to be implanted."
+  },
+  {
+   "id": "2026-12-23-ambetter-in-lab-cp-mp-248",
+   "date": "2026-12-23",
+   "insurer": "Ambetter",
+   "service": "in-lab",
+   "plan_type": "commercial",
+   "policy_name": "Facility-based Sleep Studies for Obstructive Sleep Apnea",
+   "policy_number": "CP.MP.248",
+   "states": [
+    "AL",
+    "IA",
+    "NJ",
+    "PA"
+   ],
+   "macs": [],
+   "headline": "Ambetter lowers the BMI cutoff for an in-lab sleep study to 45",
+   "what_changed": "In Ambetter's new version of CP.MP.248 (last revised October 2026), an adult with suspected sleep apnea and a BMI of 45 or more can go straight to an in-lab study instead of a home test. The cutoff was 50. The lung disease risk factor is now wider: significant heart or lung disease, such as heart failure or COPD. The policy also adds rules for a repeat CPAP or BiPAP titration in the lab.",
+   "before": "BMI 50 or more",
+   "now": "BMI 45 or more",
+   "source_url": "https://www.ambetterhealth.com/content/dam/centene/iowa-total-care/Ambetter/clinical-policies/CP.MP.248.pdf"
+  },
+  {
+   "id": "2026-12-31-uhc-hgns-inspire-genio",
+   "date": "2026-12-31",
+   "insurer": "UnitedHealthcare",
+   "service": "hgns",
+   "plan_type": "commercial",
+   "policy_name": "Obstructive and Central Sleep Apnea Treatment",
+   "policy_number": "0116.UHC.NATL.MED.50",
+   "states": [
+    "*"
+   ],
+   "macs": [],
+   "headline": "UnitedHealthcare sets separate rules for Inspire and Genio implants",
+   "what_changed": "UnitedHealthcare's policy used to cover any FDA-approved hypoglossal nerve stimulator under one set of rules. It now names two devices. Inspire keeps the same numbers for adults: BMI 40 or under and AHI 15 to 100. Genio has its own: age 22 or older, BMI 32 or under and AHI 15 to 65. Any other hypoglossal nerve device counts as unproven, so it isn't covered. The policy text gives no exact age for adult Inspire patients, but UnitedHealthcare's December bulletin says 22 or older. Applies to commercial and Individual Exchange plans.",
+   "before": "Any FDA-approved device: BMI 40 or under, AHI 15 to 100",
+   "now": "Inspire: BMI 40 or under, AHI 15 to 100. Genio: age 22 or older, BMI 32 or under, AHI 15 to 65",
+   "effective": "2027-01-01",
+   "source_url": "https://www.uhcprovider.com/content/dam/provider/docs/public/policies/index/commercial/obstructive-sleep-apnea-treatment-01012027.pdf"
+  },
+  {
+   "id": "2026-12-31-uhc-in-lab-sleep-studies",
+   "date": "2026-12-31",
+   "insurer": "UnitedHealthcare",
+   "service": "in-lab",
+   "plan_type": "commercial",
+   "policy_name": "Sleep Studies",
+   "policy_number": "0098.UHC.NATL.MED.47",
+   "states": [
+    "*"
+   ],
+   "macs": [],
+   "headline": "UnitedHealthcare tightens repeat in-lab titration from 1 February",
+   "what_changed": "From 1 Feb 2027, a repeat in-lab CPAP titration for ongoing symptoms or a weight change of 10% or more is covered only if auto-adjusting CPAP has been tried and failed. Patients who aren't candidates for auto-adjusting CPAP also qualify for a repeat titration. Separately, suspected sleep apnea patients who don't have the physical or cognitive ability to do a home test can now go straight to an in-lab study. Applies to commercial and Individual Exchange plans.",
+   "before": "Repeat titration: ongoing symptoms or 10% weight change",
+   "now": "Repeat titration: the same reasons, plus auto-adjusting CPAP tried and failed",
+   "effective": "2027-02-01",
+   "source_url": "https://www.uhcprovider.com/content/dam/provider/docs/public/policies/index/commercial/sleep-studies-02012027.pdf"
+  }
+ ]
 }

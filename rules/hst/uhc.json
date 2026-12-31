@@ -1,8 +1,8 @@
 {
  "fetch_check": "SDS-RULES-OK-7Q4M",
  "schema_version": 2,
- "file_updated": "2026-12-03",
- "last_checked": "2026-12-03",
+ "file_updated": "2026-12-31",
+ "last_checked": "2026-12-31",
  "service": "hst",
  "service_name": "Home sleep test",
  "insurer_id": "uhc",
@@ -57,6 +57,7 @@
   "Home test report"
  ],
  "notes": [
+  "From 1 Feb 2027 a new version applies (policy 0098.UHC.NATL.MED.47). The home test rule for adults is the same. A patient without the physical or cognitive ability to do a home test qualifies for an in-lab study instead. https://www.uhcprovider.com/content/dam/provider/docs/public/policies/index/commercial/sleep-studies-02012027.pdf",
   "If the home test is negative or inconclusive, UHC wants an in-lab study next, not a second home test.",
   "From 1 Jan 2027 Medicare deleted the old home sleep test codes (95800, 95801, 95806, G0398, G0399, G0400); home tests are billed with the new device and reading codes 95843-95849 (CMS 2027 physician fee schedule file RVU27A). Requests and claims for 2027 dates should use the new codes."
  ],
