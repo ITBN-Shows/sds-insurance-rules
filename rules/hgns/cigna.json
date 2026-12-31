@@ -1,15 +1,15 @@
 {
  "fetch_check": "SDS-RULES-OK-7Q4M",
  "schema_version": 2,
- "file_updated": "2026-12-03",
- "last_checked": "2026-12-03",
+ "file_updated": "2026-12-16",
+ "last_checked": "2026-12-16",
  "service": "hgns",
  "service_name": "Inspire implant (hypoglossal nerve stimulation)",
  "insurer_id": "cigna",
  "insurer": "Cigna (commercial)",
  "policy": "Medical Coverage Policy 0158, Surgical Treatments for OSA (Inspire)",
  "policy_number": "0158",
- "policy_date": "2026-06-15 (next review 2026-12-15)",
+ "policy_date": "2026-12-15 (next review 2027-12-15)",
  "source_url": "https://static.cigna.com/assets/chcp/pdf/coveragePolicies/medical/mm_0158_coveragepositioncriteria_obstructive_sleep_apnea_diag_trtment_svc.pdf",
  "prior_auth": "Yes: Cigna sleep services go through Evernorth/eviCore review.",
  "questions": {
@@ -126,10 +126,12 @@
   "Sleep study report with AHI and central + mixed %",
   "PAP usage records or notes",
   "DISE report",
-  "Current height, weight and BMI"
+  "Current height, weight and BMI",
+  "Documentation naming the specific HGNS device to be implanted"
  ],
  "notes": [
   "For the Genio device Cigna uses age 22+, AHI 15-65 and BMI 32 or under.",
+  "Down syndrome, age 13-18 (Inspire only): separate criteria (AHI over 10 and under 50, BMI at or under 95th percentile); not covered by this check.",
   "Cigna's sleep test rules are in the eviCore Sleep Disordered Breathing guideline (see the home test and in-lab files)."
  ],
  "skill_versions": {

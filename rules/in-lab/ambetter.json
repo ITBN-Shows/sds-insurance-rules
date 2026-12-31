@@ -1,8 +1,8 @@
 {
  "fetch_check": "SDS-RULES-OK-7Q4M",
  "schema_version": 2,
- "file_updated": "2026-12-03",
- "last_checked": "2026-12-03",
+ "file_updated": "2026-12-23",
+ "last_checked": "2026-12-23",
  "service": "in-lab",
  "service_name": "In-lab sleep study (including split-night)",
  "insurer_id": "ambetter",
@@ -10,7 +10,7 @@
  "policy": "Clinical Policy CP.MP.248, Facility-based Sleep Studies for Obstructive Sleep Apnea",
  "policy_number": "CP.MP.248",
  "policy_date": "last revised 2025-10",
- "source_url": "https://www.ambetterhealth.com/content/dam/centene/iowa-total-care/Ambetter/clinical-policies/CP.MP.248.pdf",
+ "source_url": "https://www.ambetterhealth.com/content/dam/centene/Sunshine/solutions/clinical-policies/CP.MP.248.pdf",
  "prior_auth": "Check the state Ambetter plan's prior authorization list; some states route sleep studies to an outside reviewer.",
  "questions": {
   "age": {
@@ -76,7 +76,7 @@
    "keywords": [
     "age"
    ],
-   "source_url": "https://www.ambetterhealth.com/content/dam/centene/iowa-total-care/Ambetter/clinical-policies/CP.MP.248.pdf",
+   "source_url": "https://www.ambetterhealth.com/content/dam/centene/Sunshine/solutions/clinical-policies/CP.MP.248.pdf",
    "last_updated": "2026-12-03"
   },
   {
@@ -89,7 +89,7 @@
    "keywords": [
     "suspected"
    ],
-   "source_url": "https://www.ambetterhealth.com/content/dam/centene/iowa-total-care/Ambetter/clinical-policies/CP.MP.248.pdf",
+   "source_url": "https://www.ambetterhealth.com/content/dam/centene/Sunshine/solutions/clinical-policies/CP.MP.248.pdf",
    "last_updated": "2026-12-03"
   },
   {
@@ -156,7 +156,7 @@
     "setting",
     "risk factor"
    ],
-   "source_url": "https://www.ambetterhealth.com/content/dam/centene/iowa-total-care/Ambetter/clinical-policies/CP.MP.248.pdf",
+   "source_url": "https://www.ambetterhealth.com/content/dam/centene/Sunshine/solutions/clinical-policies/CP.MP.248.pdf",
    "last_updated": "2026-12-03"
   }
  ],
@@ -165,9 +165,13 @@
   "Documentation of the reason a home test isn't suitable"
  ],
  "notes": [
+  "Alabama, Iowa, New Jersey and Pennsylvania plans have a newer version (last revised 10/2026): BMI 45+ instead of 50+, and significant heart or lung disease counts as a risk factor. For those states use https://www.ambetterhealth.com/content/dam/centene/iowa-total-care/Ambetter/clinical-policies/CP.MP.248.pdf",
   "Titration in the lab: allowed if the in-lab criteria are met and home auto-CPAP titration hasn't been tried, or home auto-CPAP failed (with download).",
   "Repeat studies: no more than 2 studies per rolling year, plus a reason (e.g. 10% weight change, after airway surgery, symptoms despite 4+ h on 70% of nights).",
   "Ambetter plans are state-specific; some states post their own copy of this policy. Medicare plans use MC.CP.MP.248."
+ ],
+ "states": [
+  "*"
  ],
  "skill_versions": {
   "prior-approvals": {
