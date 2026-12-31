@@ -331,7 +331,7 @@
    "insurer": "cigna",
    "path": "rules/hgns/cigna.json",
    "states": [],
-   "policy_date": "2026-06-15 (next review 2026-12-15)"
+   "policy_date": "2026-12-15 (next review 2027-12-15)"
   },
   {
    "service": "hst",
